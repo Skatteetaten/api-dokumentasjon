@@ -216,25 +216,29 @@ Følgende praktiske regler er også definert for å hindre feilaktige innsending
 
 Følgende valideringsregler er foreløpig definert for krav om kompensasjon mva-meldinger:
 
-* Mva-meldingen kan ikke sendes inn før terminen har utløpt (R089)
+* Mva-meldingen kan ikke sendes inn før terminen har utløpt (R089)*
 * Terminlengde må være 2-månedlig (R095)
 * Merknad til beløp med motsatt fortegn som gjelder fradragsført inngående avgift mangler (R086)
 * Spesifikasjonslinjer skal ha en gyldig mva-kode i krav om kompensasjon mva-meldinger (R088)
 * Kodelinjer skal føres med grunnlag og sats (R093)
 * Det må sendes inn spesifikasjonslinjer når det er oppgitt beløp i 'fastsatt merverdiavgift' feltet (R100)
 * Virksomheter som er registrert som et kommunalt foretak kan ikke sende inn mva-meldingen (R094)
-* Mva-meldingen må sendes inn før innleveringsfristen for terminen (R096)
-* Endring av krav om kompensasjon innsendt etter innleveringsfristen kan ikke være mer til gode enn det som allerede er sendt inn (R097)
+* Mva-meldingen må sendes inn før innleveringsfristen for terminen (R096)*
+* Endring av krav om kompensasjon innsendt etter innleveringsfristen kan ikke være mer til gode enn det som allerede er sendt inn (R097)*
 * Første krav om kompensasjon for terminen kan ikke være 0 kroner (R098)
-* Første krav om kompensasjon til utbetalig for året må være på minst 20 000 kroner (R099)
+* Første krav om kompensasjon til utbetalig for året må være på minst 20 000 kroner (R099)*
 * Koder 81 og 83 kan kun brukes av registrerte virksomheter (R101)
 * Spesifikasjonslinje som gjelder justering kan kun sendes inn på mva-kode 1, 14 eller 81 (R087)
 * Spesifikasjonslinje som gjelder tap på krav, uttak eller tilbakeføring av inngående mva. er ugyldig (R091)
 * Virksomheter som er registrert som et fylkeskommunalt foretak kan ikke sende inn mva-meldingen (R128)
 * Virksomheter som er registrert som et organisasjonsledd kan ikke sende inn mva-meldingen (R129)
 * Virksomheter som er registrert som en underenhet får avvikende skattemelding (R130)
-* Første krav om kompensasjon til utbetaling for (år) må være på minst 20 000 kroner (R134)
-* Krav om kompensasjon kan ikke sendes inn før terminen har utløpt (R135)
+* Første krav om kompensasjon til utbetaling for (år) må være på minst 20 000 kroner (R134)**
+* Krav om kompensasjon kan ikke sendes inn før terminen har utløpt (R135)**
+
+\*R089, R096, R097 og R099 gjelder ikke for meldinger levert etter 01.01.2027.
+
+\*\*R134 og R135 gjelder kun for meldinger levert etter 01.01.2027.
 
 Følgende tekniske regler er også spesifisert som validerer xsd format og kodelister verdier:
 
