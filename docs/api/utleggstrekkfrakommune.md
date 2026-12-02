@@ -59,7 +59,7 @@ opp følgende tjeneste i Altinn for å delegere tilgangen: `Utleggstrekkbeslutni
 ## Teknisk spesifikasjon
 
 URL-er til API-et, beskrivelsen av parameterne, endepunkter og respons ligger som spesifikasjoner på SwaggerHub:
-* [OpenAPI spesifikasjon for Innsending av trekk fra kommune](https://app.swaggerhub.com/apis/skatteetaten/utleggsbegjaering-kommune-api/)
+* [OpenAPI spesifikasjon for Innsending av trekk fra kommune](https://app.swaggerhub.com/apis/skatteetaten/utleggstrekkbeslutning-kommune-api/1.0.0/) 
 
 ## Datakatalog
 
