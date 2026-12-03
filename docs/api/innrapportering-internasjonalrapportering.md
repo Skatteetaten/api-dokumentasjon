@@ -130,8 +130,8 @@ https://innrapporteringinternasjonalrapportering.api.{env}.no/v1/{inntektsaar}
   "leveranse": {
     "kildesystem": "Kildesystemet v2.0.5",
     "oppgavegiver": {
-      "organisasjonsnummer": "987654321",
-      "organisasjonsnavn": "FINANSINSTITUSJON 2 ASA",
+      "organisasjonsnummer": "310027499",
+      "organisasjonsnavn": "Organisasjon AS",
       "internasjonalIdentifikator": [
         {
           "identifikator": "456DEF.99999.ME.578",
@@ -140,23 +140,54 @@ https://innrapporteringinternasjonalrapportering.api.{env}.no/v1/{inntektsaar}
         }
       ],
       "kontaktinformasjon": {
-        "navn": "Kari test",
+        "navn": "Kari Kontaktperson",
         "telefonnummer": "80080000",
-        "varselEpostadresse": "kari.kontaktperson@finansinstitusjon.no",
+        "varselEpostadresse": "test3@skattetaten.no",
         "varselSmsMobilnummer": "80080000"
-      }
+      },
+      "adresse": [{
+        "landkode": "NO",
+        "adresseBrukstype": "bosted",
+        "adresseTekst": "adressetekst"
+      }]
     },
     "inntektsaar": 2024,
     "leveransetype": "ordinaer",
+    "oppgavegiversLeveranseReferanse": "leveransereferanse",
     "oppgave": [
       {
         "oppgaveeier": {
+          "adresse": [
+            {
+              "landkode": "NO",
+              "adresseBrukstype": "bosted",
+              "adresseTekst": "adressetekst"
+            }
+          ],
           "person": {
-            "fornavn": "Scott",
-            "etternavn": "Tiger",
             "foedselsnummer": "00000000000",
+            "fornavn": "Scott",
+            "mellomnavn": "Brown",
+            "etternavn": "Tiger",
+            "bostedsland": [
+              "US"
+            ],
             "foedselsdato": "1980-05-10"
           },
+          "internasjonalRapportering": [
+            {
+              "rapporteringstype": "FATCA",
+              "mottakerland": [
+                "US"
+              ],
+              "kontohavertype": "FATCA102",
+              "egenerklaering": true,
+              "egenkapitalinteressetype": [
+                "CRS401",
+                "CRS402"
+              ]
+            }
+          ],
           "alternativIdentifikator": "4545454545",
           "internasjonalIdentifikator": [
             {
@@ -164,13 +195,220 @@ https://innrapporteringinternasjonalrapportering.api.{env}.no/v1/{inntektsaar}
               "identifikatortype": "TIN",
               "utstedtAvLand": "US"
             }
-          ],
+          ]
+        },
+        "konto": {
+          "kontonummer": "NO0014437946",
+          "kontonummertype": "ISIN",
+          "udokumentertKonto": true,
+          "avsluttet": false,
+          "opphoerssaldoForFatca": {
+            "beloepINOK": "4128412.1",
+            "beloepIAnnenValuta": "12903812.2",
+            "valutakode": "USD"
+          },
+          "kontotype": "CRS1101",
+          "felleskonto": true,
+          "antallEiere": 2,
+          "dueDiligenceProsedyre": "CRS1200"
+        },
+        "reellRettighetshaver": [
+          {
+            "adresse": [
+              {
+                "landkode": "NO",
+                "adresseBrukstype": "bosted",
+                "adresseTekst": "adressetekst"
+              }
+            ],
+            "person": {
+              "foedselsnummer": "00000000000",
+              "fornavn": "Scott",
+              "mellomnavn": "Brown",
+              "etternavn": "Tiger",
+              "bostedsland": [
+                "US"
+              ],
+              "foedselsdato": "1980-05-10"
+            },
+            "internasjonalRapportering": [
+              {
+                "rapporteringstype": "FATCA",
+                "mottakerland": [
+                  "NO"
+                ],
+                "rettighetshavertype": "CRS801",
+                "egenerklaering": true
+              }
+            ],
+            "internasjonalIdentifikator": [
+              {
+                "identifikator": "id",
+                "identifikatortype": "GIIN",
+                "utstedtAvLand": "NO"
+              }
+            ]
+          }
+        ],
+        "finansprodukt": [
+          {
+            "finansprodukttype": "type",
+            "finansproduktnavn": "navn",
+            "beholdning": {
+              "formuesverdi": {
+                "beloepINOK": "4128412.1",
+                "beloepIAnnenValuta": "12903812.2",
+                "valutakode": "USD"
+              },
+              "antallEnheter": "10.444"
+            },
+            "finansproduktID": "ID",
+            "finansproduktIDType": "IdType",
+            "finansproduktOrganisasjonsnummer": "123456789",
+            "finansproduktGiin": "giin",
+            "oppgavegiverErFinansproduktetsForvalter": true,
+            "sluttsolgt": false,
+            "utbytte": {
+              "beloepINOK": "4128412.1",
+              "beloepIAnnenValuta": "12903812.2",
+              "valutakode": "USD"
+            },
+            "renteinntekt": {
+              "beloepINOK": "4128412.1",
+              "beloepIAnnenValuta": "12903812.2",
+              "valutakode": "USD"
+            },
+            "annenInntektEllerUtbetaling": {
+              "beloepINOK": "4128412.1",
+              "beloepIAnnenValuta": "12903812.2",
+              "valutakode": "USD"
+            },
+            "salgsvederlag": {
+              "beloepINOK": "4128412.1",
+              "beloepIAnnenValuta": "12903812.2",
+              "valutakode": "USD"
+            }
+          },
+          {
+            "finansprodukttype": "type",
+            "finansproduktnavn": "navn",
+            "beholdning": {
+              "formuesverdi": {
+                "beloepINOK": "4128412.1",
+                "beloepIAnnenValuta": "12903812.2",
+                "valutakode": "USD"
+              },
+              "antallEnheter": "10.555"
+            },
+            "finansproduktID": "ID",
+            "finansproduktIDType": "IdType",
+            "finansproduktOrganisasjonsnummer": "123456789",
+            "finansproduktGiin": "giin",
+            "oppgavegiverErFinansproduktetsForvalter": true,
+            "sluttsolgt": false,
+            "utbytte": {
+              "beloepINOK": "4128412.1",
+              "beloepIAnnenValuta": "12903812.2",
+              "valutakode": "USD"
+            },
+            "renteinntekt": {
+              "beloepINOK": "4128412.1",
+              "beloepIAnnenValuta": "12903812.2",
+              "valutakode": "USD"
+            },
+            "annenInntektEllerUtbetaling": {
+              "beloepINOK": "4128412.1",
+              "beloepIAnnenValuta": "12903812.2",
+              "valutakode": "USD"
+            },
+            "salgsvederlag": {
+              "beloepINOK": "4128412.1",
+              "beloepIAnnenValuta": "12903812.2",
+              "valutakode": "USD"
+            }
+          }
+        ]
+      },
+      {
+        "oppgaveeier": {
+          "organisasjon": {
+            "organisasjonsnummer": "876542310",
+            "organisasjonsnavn": "INVESTOR AS"
+          },
           "adresse": [
             {
               "landkode": "NO",
+              "adresseBrukstype": "bostedEllerVirksomhet",
               "strukturertAdresse": {
-                "byEllerStedsnavn": "Bergen"
+                "byEllerStedsnavn": "Oslo",
+                "adressenavn": "Adressenavn 123",
+                "adressenummer": "1234",
+                "bygning": "Bygning A",
+                "boenhet": "Boenhet A",
+                "etasje": "5",
+                "distriktsnavn": "Distriktet",
+                "postboks": "postboks",
+                "administrativEnhet": "Enheten",
+                "adresseTekstForUtskrift": "abcd"
               }
+            }
+          ]
+        },
+        "konto": {
+          "kontonummer": "420042004200",
+          "kontonummertype": "OBAN",
+          "kontotype": "CRS1102",
+          "felleskonto": false,
+          "antallEiere": 1,
+          "dueDiligenceProsedyre": "CRS1201"
+        },
+        "summerteVerdier": {
+          "sumFormuesverdi": {
+            "beloepINOK": "540000.0",
+            "beloepIAnnenValuta": "12312.1",
+            "valutakode": "USD"
+          },
+          "sumUtbytte": {
+            "beloepINOK": "540000.0",
+            "beloepIAnnenValuta": "12312.1",
+            "valutakode": "USD"
+          },
+          "sumRenteinntekt": {
+            "beloepINOK": "540000.0",
+            "beloepIAnnenValuta": "12312.1",
+            "valutakode": "USD"
+          },
+          "sumAnnenInntektEllerUtbetaling": {
+            "beloepINOK": "540000.0",
+            "beloepIAnnenValuta": "12312.1",
+            "valutakode": "USD"
+          },
+          "sumSalgsvederlag": {
+            "beloepINOK": "540000.0",
+            "beloepIAnnenValuta": "12312.1",
+            "valutakode": "USD"
+          }
+        }
+      },
+      {
+        "oppgaveeier": {
+          "adresse": [
+            {
+              "landkode": "BE",
+              "adresseBrukstype": "bosted",
+              "adresseTekst": "adresse 1"
+            }
+          ],
+          "organisasjon": {
+            "organisasjonsnummer": "876542310",
+            "organisasjonsnavn": "INVESTOR AS"
+          },
+          "alternativIdentifikator": "4545454545",
+          "internasjonalIdentifikator": [
+            {
+              "identifikator": "454-54-5454",
+              "identifikatortype": "TIN",
+              "utstedtAvLand": "US"
             }
           ],
           "internasjonalRapportering": [
@@ -185,19 +423,90 @@ https://innrapporteringinternasjonalrapportering.api.{env}.no/v1/{inntektsaar}
         },
         "konto": {
           "kontonummer": "NO0014437946",
-          "kontonummertype": "ISIN"
+          "kontonummertype": "ISIN",
+          "kontotype": "CRS1100"
         },
         "summerteVerdier": {
           "sumFormuesverdi": {
             "beloepINOK": "540000.0"
-          },
-          "sumUtbytte": {
-            "beloepINOK": "4000.0"
-          },
-          "sumRenteinntekt": {
-            "beloepINOK": "450.0"
           }
         }
+      },
+      {
+        "oppgaveeier": {
+          "person": {
+            "fornavn": "John",
+            "etternavn": "Normann",
+            "foedselsnummer": "30108512345",
+            "foedselsdato": "1985-10-30"
+          },
+          "internasjonalIdentifikator": [
+            {
+              "identifikator": "454-54-5545",
+              "identifikatortype": "TIN",
+              "utstedtAvLand": "US"
+            }
+          ],
+          "adresse": [
+            {
+              "landkode": "NO",
+              "strukturertAdresse": {
+                "adressenavn": "Nevadaplassen",
+                "adressenummer": "1",
+                "postkode": "1212 Stedet",
+                "byEllerStedsnavn": "Stedet"
+              },
+              "adresseBrukstype": "virksomhet"
+            }
+          ],
+          "internasjonalRapportering": [
+            {
+              "rapporteringstype": "FATCA",
+              "kontohavertype": "FATCA102",
+              "mottakerland": [
+                "US"
+              ]
+            }
+          ]
+        },
+        "konto": {
+          "kontonummer": "420042004201",
+          "kontonummertype": "OBAN",
+          "kontotype": "CRS1103",
+          "felleskonto": true,
+          "antallEiere": 3,
+          "dueDiligenceProsedyre": "CRS1202"
+        },
+        "finansprodukt": [
+          {
+            "finansprodukttype": "ETN",
+            "finansproduktnavn": "bytteavtale1",
+            "oppgavegiverErFinansproduktetsForvalter": false,
+            "beholdning": {
+              "formuesverdi": {
+                "beloepINOK": "100000",
+                "beloepIAnnenValuta": "12067.86",
+                "valutakode": "EUR"
+              },
+              "antallEnheter": "5.666"
+            },
+            "renteinntekt": {
+              "beloepINOK": "35000",
+              "beloepIAnnenValuta": "4223.75",
+              "valutakode": "EUR"
+            },
+            "annenInntektEllerUtbetaling": {
+              "beloepINOK": "35000",
+              "beloepIAnnenValuta": "4223.75",
+              "valutakode": "EUR"
+            },
+            "salgsvederlag": {
+              "beloepINOK": "45000",
+              "beloepIAnnenValuta": "5430.53",
+              "valutakode": "EUR"
+            }
+          }
+        ]
       }
     ],
     "oppgaveoppsummering": {
@@ -231,8 +540,8 @@ https://innrapporteringinternasjonalrapportering.api.{env}.no/v1/{inntektsaar}
   "leveranse": {
     "kildesystem": "Kildesystemet v2.0.5",
     "oppgavegiver": {
-      "organisasjonsnummer": "987654321",
-      "organisasjonsnavn": "FINANSINSTITUSJON 2 ASA",
+      "organisasjonsnummer": "310027499",
+      "organisasjonsnavn": "Organisasjon AS",
       "internasjonalIdentifikator": [
         {
           "identifikator": "456DEF.99999.ME.578",
@@ -241,14 +550,20 @@ https://innrapporteringinternasjonalrapportering.api.{env}.no/v1/{inntektsaar}
         }
       ],
       "kontaktinformasjon": {
-        "navn": "Kari test",
+        "navn": "Kari Kontaktperson",
         "telefonnummer": "80080000",
-        "varselEpostadresse": "kari.kontaktperson@finansinstitusjon.no",
+        "varselEpostadresse": "test3@skattetaten.no",
         "varselSmsMobilnummer": "80080000"
-      }
+      },
+      "adresse": [{
+        "landkode": "NO",
+        "adresseBrukstype": "bosted",
+        "adresseTekst": "adressetekst"
+      }]
     },
     "inntektsaar": 2024,
     "leveransetype": "ordinaer",
+    "oppgavegiversLeveranseReferanse": "leveransereferanse",
     "oppgaveoppsummering": {
       "antallOppgaver": 0,
       "sumAvSumFormuesverdi": "0.0",
@@ -260,7 +575,7 @@ https://innrapporteringinternasjonalrapportering.api.{env}.no/v1/{inntektsaar}
     "sletteoppgave": [
       {
         "kontonummer": "123456789",
-        "oppgaveeierOrganisasjonsnummer": "123456789",
+        "oppgaveeierFoedselsnummer": "12345678901",
         "oppgaveeierAlternativIdentifikator": "alternativ id"
       }
     ]
