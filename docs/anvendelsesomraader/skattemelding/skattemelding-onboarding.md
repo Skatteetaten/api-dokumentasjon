@@ -1,7 +1,7 @@
 ---
 title: Onboarding for innrapportering skattemelding API
-slug: /api/innrapportering-skattemelding-onboarding
-folder: api
+slug: /anvendelsesomraader/skattemelding-onboarding
+folder: anvendelsesomraader
 sidebar: mydoc_sidebar
 datatable: true
 tags: [API, Skattemelding]
@@ -10,8 +10,8 @@ last_updated: Oct 22, 2026
 hide_table_of_contents: true
 ---
 
-## Introduksjon
-Denne siden inneholder en onboardingsguide for innrapportering av
+## Onboardingsguide
+Resten av denne siden inneholder en onboardingsguide for innrapportering av
 skattemelding med eventuell næringsspesifikasjon for personlige og upersonlige skattepliktige fra sluttbrukersystem.
 
 Løsningen legger opp til at en innsending skal inneholde en skattemelding. For personlig skattepliktige som driver
@@ -19,18 +19,18 @@ enkeltpersonforetak (ENK), upersonlig skattepliktige (selskaper) og for selskape
 skal innsendingen også __alltid__ inneholde næringsspesifikasjon. Det er kun lønnstakere og pensjonister som kun sender inn
 skattemelding. Dette illustreres her:
 
-[![Skattemeldingsvarianter.png](../../static/download/skattemeldingupersonlig/Skattemeldingsvarianter.png)](../../static/download/skattemeldingupersonlig/Skattemeldingsvarianter.png)
+[![Skattemeldingsvarianter.png](../../../static/download/skattemeldingupersonlig/Skattemeldingsvarianter.png)](../../../static/download/skattemeldingupersonlig/Skattemeldingsvarianter.png)
 <br/>_Illustrasjon av skattemeldingsvarianter for personlige og upersonlige skattepliktige._
 
 Vi anbefaler at du leser følgende generelle sider før denne onboardingsguiden:
 
-* [Kom i gang](../komigang.md)
-* [Bruk av API-er for innrapportering](../om/bruk_innrapportering.md)
-* [Sikkerhetsmekanismer](../om/sikkerhet.md)
-* [Systembruker](../om/systembruker.md)
-* [Feilhåndtering](../om/feil.md)
-* [Versjonering](../om/versjoner.md)
-* [Teknisk spesifikasjon](../om/tekniskspesifikasjon.md)
+* [Kom i gang](../../komigang.md)
+* [Bruk av API-er for innrapportering](../../om/bruk_innrapportering.md)
+* [Sikkerhetsmekanismer](../../om/sikkerhet.md)
+* [Systembruker](../../om/systembruker.md)
+* [Feilhåndtering](../../om/feil.md)
+* [Versjonering](../../om/versjoner.md)
+* [Teknisk spesifikasjon](../../om/tekniskspesifikasjon.md)
 
 For informasjon og oppdateringer for systemleverandører med integrasjon mot skattemeldingen for person og næring, se Skatteetatens [fellessider for systemleverandører](https://www.skatteetaten.no/samarbeidspartnere/sluttbrukersystemer/skattemelding-sbs/).
 
@@ -38,15 +38,19 @@ For informasjon og oppdateringer for systemleverandører med integrasjon mot ska
 Det tilbys to sett med tjenester for innrapportering:
 
 - Skatteetaten tilbyr egne tjenester for blant annet henting og validering av skattemeldinger, eiendomskalkulator,
-  søknad om utsatt frist, m.m. Disse er dokumentert på egne sider under _API-er for innrapportering_:
-  - [Skattemelding utfyllingstjenester](../api/innrapportering-skattemelding-utfylling.md)
-  - [Skattemelding andre tjenester](../api/innrapportering-skattemelding-andre-tjenester.md)
-  - Utkast til OpenAPI-spesifikasjon for Skattemeldingen finnes [her](pathname:///download/skattemeldingupersonlig/openapi.html)
+  søknad om utsatt frist, m.m. Disse er dokumentert på egne områder under _API-er for innrapportering_:
+  - Skattemelding utfylling
+  - Skattemelding innsending
+  - Skattemelding andre tjenester
+
+  OpenAPI-spesifikasjon for Skattemeldingen finnes [her](pathname:///download/skattemeldingupersonlig/openapi.html).
+
 - Skatteetaten har opprettet en egen app i Altinn3 som håndterer innsendingen av skattemeldingen med næringsspesifikasjon,
   opplasting av vedlegg, signering av skattepliktig og eventuell revisor, og å hente ut kvittering på innsendt skattemelding i ettertid.
   Dette er dokumentert på en egen side under _API-er for innrapportering_:
-  - [Skattemelding innsendingstjenester](../api/innrapportering-skattemelding-innsending.md)
-  - Altinn3-API-ene har sin egen OpenAPI-spesifikasjon tilgjengelig på [OpenAPI-spesifikasjon for Altinn3-appen](https://skd.apps.altinn.no/skd/formueinntekt-skattemelding-v2/swagger/index.html?urls.primaryName=End+user+app+API+for+skd%2Fformueinntekt-skattemelding-v2).
+  - [Innsending av skattemelding](../../api/innrapportering-skattemelding-innsending.md)
+  
+  Altinn3-API-ene har sin egen OpenAPI-spesifikasjon tilgjengelig på [OpenAPI-spesifikasjon for Altinn3-appen](https://skd.apps.altinn.no/skd/formueinntekt-skattemelding-v2/swagger/index.html?urls.primaryName=End+user+app+API+for+skd%2Fformueinntekt-skattemelding-v2).
 
 ## Tilgang til API-ene
 Når en skattepliktig skal benytte et sluttbrukersystem for å sende inn skattemeldingen og næringsopplysninger gjennom
@@ -64,9 +68,9 @@ Autentisering skjer enten via ID-porten eller Maskinporten:
 Tilgang til API-ene kan gis til en bruker som logger inn via ID-porten, eller til en systembruker som autentiseres via Maskinporten.
 For noen tjenester er autentisering med ID-Porten påkrevd. Dette gjelder blant annet tjenesten for å bekrefte skattemeldingen i Altinn3.
 
-En mer detaljert guide for hvordan opprette en systembruker finnes under [Systembruker](../om/systembruker.md).
+En mer detaljert guide for hvordan opprette en systembruker finnes under [Systembruker](../../om/systembruker.md).
 I likhet med Maskinporten-integrasjon benyttes Samarbeidsportalen til å opprette en ID-Porten-integrasjon.
-For mer informasjon om autentisering og autorisasjon, inkludert hvordan komme i gang med ID-Porten, se [Sikkerhet](../om/sikkerhet.md).
+For mer informasjon om autentisering og autorisasjon, inkludert hvordan komme i gang med ID-Porten, se [Sikkerhet](../../om/sikkerhet.md).
 
 ### Tilgang til Altinn3 App API
 Access-tokenet fra ID-porten eller Maskinporten må veksles til et Altinn-token for å autentisere seg mot Altinn3 API-et for innsending av skattemeldingen.
@@ -116,16 +120,17 @@ rollen brukeren har i Altinn.
 | **Skatteforhold for privatpersoner**        | `urn:altinn:accesspackage:innbygger-skatteforhold-privatpersoner`  | For fullmakt til skatteforhold for privatpersoner. Kan bekrefte i signeringssteget for privatpersoner.                               |
 
 Alle tilgangspakkene gir også tilgang til å opprette og lese en instans i Altinn og arbeide med skattemeldingen og næringsspesifikasjonen.
-Bare **Ansvarlig revisor** og **Revisorattesterer** kan bekrefte i revisors signeringssteg, ikke **Revisormedarbeider**. Se [kapittel 5 Sende videre til revisors signering](../api/innrapportering-skattemelding-innsending#5--sende-videre-til-revisors-signering) for den detaljerte flyten.
+Bare **Ansvarlig revisor** og **Revisorattesterer** kan bekrefte i revisors signeringssteg, ikke **Revisormedarbeider**.
+Detaljert beskrivelse av Altinn-roller, tilgangspakker og flyten for innsending finnes i [API-beskrivelsen for innsending](../../api/innrapportering-skattemelding-innsending).
 
 Felles for alle tilgangspakkene er at de også gir tilgang til ressursen `app_skd_formueinntekt-skattemelding-v2`.
 Denne ressursen er påkrevd både for Skatteetatens og Altinns tjenester.
 Ved bruk av standard systembruker kan dere også få delegert tilgang til enkelttjenester direkte på ressursen `app_skd_formueinntekt-skattemelding-v2` uten bruk av tilgangspakker.
 
-[Tjenesteoversikten utviklet av Altinn](https://tjenesteoversikten.no/resource/app_skd_formueinntekt-skattemelding-v2) gir også en oversikt over tilganspakker og roller i Altinn3-appen.
+[Tjenesteoversikten](https://tjenesteoversikten.no/resource/app_skd_formueinntekt-skattemelding-v2) utviklet av Altinn gir også en oversikt over tilganspakker og roller i Altinn3-appen.
 Merk at dette er en uoffisiell tjeneste fra Altinn, og endringer kan forekomme.
 
-Ved bruk av systembruker må systemleverandøren oppgi de aktuelle pakkenes _URN_ i `accessPackages` ved [registrering av systemet og opprettelse av forespørsel om systembruker](../om/systembruker.md#steg-for-steg).
+Ved bruk av systembruker må systemleverandøren oppgi de aktuelle pakkenes _URN_ i `accessPackages` ved [registrering av systemet og opprettelse av forespørsel om systembruker](../../om/systembruker.md#steg-for-steg).
 Den som skal gi systembrukeren tilgang, må godkjenne forespørselen i Altinn. For klientsystembruker knyttes aktuelle klienter til systemtilgangen.
 Ved bruk av ID-porten må den innloggede brukeren ha de aktuelle tilgangene i Altinn.
 
@@ -133,7 +138,7 @@ Ved bruk av ID-porten må den innloggede brukeren ha de aktuelle tilgangene i Al
 For å kunne bruke Skatteetatens API-er må Skatteetaten gi din virksomhet tilgang til Skatteetatens tjenester og scopes.
 [Bestill tilgang til API-et](https://www.skatteetaten.no/samarbeidspartnere/sluttbrukersystemer/skattemelding-sbs/#trenger-du-hjelp).
 
-Tilgang til Altinns API-er og scopes må bestilles av Digdir. Se [systembruker](../om/systembruker.md) og [sikkerhet](../om/sikkerhet.md) for mer informasjon om hvordan bestille tilgang til Altinns API-er
+Tilgang til Altinns API-er og scopes må bestilles av Digdir. Se [systembruker](../../om/systembruker.md) og [sikkerhet](../../om/sikkerhet.md) for mer informasjon om hvordan bestille tilgang til Altinns API-er
 og tilgangspakker.
 
 ### Bruksvilkår
@@ -151,7 +156,7 @@ på vegne av den skattepliktige. For selskaper representerer daglig leder eller 
 
 Følgende figur gir en en overordnet flyt med aktører og komponenter for innsending av skattemelding med næringsspesifikasjon:
 
-[![Overordnet løsningsoversikt](../../static/download/skattemeldingupersonlig/Komponentoversikt%20skattemelding%20næring%20for%20SBS.png)](../../static/download/skattemeldingupersonlig/Komponentoversikt%20skattemelding%20næring%20for%20SBS.png)
+[![Overordnet løsningsoversikt](../../../static/download/skattemeldingupersonlig/Komponentoversikt%20skattemelding%20næring%20for%20SBS.png)](../../../static/download/skattemeldingupersonlig/Komponentoversikt%20skattemelding%20næring%20for%20SBS.png)
 <br/> _Overordnet løsningsoversikt for innrapportering av skattemelding med næringsspesifikasjon fra sluttbrukersystem._
 
 Som det fremkommer av figuren kan skattemeldingen med tilhørende næringsspesifikasjon sendes inn som _komplett_ eller _ikke-komplett_.
@@ -193,8 +198,7 @@ nyttig bakgrunnsinformasjon.
 Skattemeldingen og næringsopplysninger skal leveres som XML-filer. Innhold og format på XML-filene er spesifisert gjennom XML Schema Definition, XSD.
 
 De til enhver tid gjeldende XSD-filene for informasjonsmodellene per inntektsår er tilgjengelig på [skattemeldingen på GitHub](https://github.com/Skatteetaten/skattemeldingen/tree/master/src/resources/xsd).
-Gjeldende versjoner oppdateres årlig iht. [årsrevisjon av spesifikasjonene](#årsrevisjon-av-spesifikasjonene). Konvoluttene til de ulike XSD-filene
-er dokumentert på de ulike tjenestene for [utfylling](../api/innrapportering-skattemelding-utfylling) og [innsending](../api/innrapportering-skattemelding-innsending?tab=Informasjonsmodell+for+validering+og+innsending), hvor årsspesifikk informasjon er abstrahert bort.
+Gjeldende versjoner oppdateres årlig iht. [årsrevisjon av spesifikasjonene](#årsrevisjon-av-spesifikasjonene).
 
 XSD-ene beskriver informasjonsmodellen som benyttes ved utveksling av data mellom sluttbrukersystemet og Skatteetaten.
 Strukturen i informasjonsmodellen er ikke en beskrivelse av hvordan opplysningene skal presenteres for sluttbrukeren.
@@ -285,24 +289,25 @@ tidligere år fra Altinn/Skatteetaten.
 De tre aktørene i dette scenariet kan ha hvert sitt sluttbrukersystem fra ulike leverandører.
 
 # Neste steg
-Når tilgang til testmiljøet er på plass, er neste steg å integrere mot tjenesten for å hente gjeldende skattemelding
-for å starte utfylling av skattemeldingen og næringsspesifikasjonen.
-Dette er dokumentert på siden [Skattemelding utfyllingstjenester](../api/innrapportering-skattemelding-utfylling).
-Les først den generelle informasjon på siden før du går videre til fanen _Hent gjeldende skattemelding_.
+Når tilgang til testmiljøet er på plass, er neste steg å hente ut gjeldende skattemelding og starte utfylling av
+skattemelding og næringsspesifikasjon. 
+Dette er dokumentert på siden [Utfyllingstjenester](skattemelding-utfylling).
+Les først den generelle informasjonen om utfylling på siden før du går videre til fanen _Hent gjeldende skattemelding_.
 
 Når gjeldende skattemelding er hentet, kan dere starte å fylle ut skattemeldingen og næringsspesifikasjonen i sluttbrukersystemet.
 
 Eiendomsinformasjon må fylles inn når dette ikke er preutfylt. Utfylling av eiendomsinformasjon er dokumentert i en egen
-fane på siden [Skattemelding utfyllingstjenester](../api/innrapportering-skattemelding-utfylling?tab=Eiendomstjenester).
+fane under [Utfyllingstjenester](skattemelding-utfylling?tab=Eiendomstjenester).
 
 Når brukeren er ferdig med utfylling, skal skattemeldingen og næringsspesifikasjonen valideres ved bruk av
-[valideringstjenesten](../api/innrapportering-skattemelding-innsending?tab=Valideringstjeneste). Valideringstjenesten vil gi tilbakemelding om eventuelle feil og mangler i skattemeldingen og næringsspesifikasjonen som brukeren enten må 
+[valideringstjenesten](skattemelding-innsending?tab=Validering). Valideringstjenesten vil gi tilbakemelding om eventuelle feil og mangler i skattemeldingen og næringsspesifikasjonen som brukeren enten må 
 eller bør rette opp før endelig innsending.
 
-Til slutt sendere dere skattemeldingen inn ved å følge prosessen i [Altinn3-appen for innsending](../api/innrapportering-skattemelding-innsending?tab=Altinn3-app+for+innsending).
+Til slutt sendere dere skattemeldingen inn ved å følge prosessen i [Altinn3-appen for innsending](skattemelding-innsending?tab=Altinn3-app).
 
 <span id="sekvensdiagram-for-innsending-av-skattemelding-med-naeringsspesifikasjon"></span>
 
 # Sekvensdiagram for innsending av skattemelding med næringsspesifikasjon
-Dette sekvensdiagrammet illustrerer hovedflyten for bruk av de ulike API-ene for [utfylling](../api/innrapportering-skattemelding-utfylling.md) og [innsending](../api/innrapportering-skattemelding-innsending.md).
-[![Flytdiagram innrapportering av skattemelding næring.png](../../static/download/skattemeldingupersonlig/Flytdiagram%20innrapportering%20av%20skattemelding%20næring.png)](../../static/download/skattemeldingupersonlig/Flytdiagram%20innrapportering%20av%20skattemelding%20næring.png)
+Dette sekvensdiagrammet illustrerer hovedflyten for bruk av de ulike API-ene for en
+[komplett innsending med integrert valideringstjeneste](#komplett-innsending-med-integrert-valideringstjeneste):
+[![Flytdiagram innrapportering av skattemelding næring.png](../../../static/download/skattemeldingupersonlig/Flytdiagram%20innrapportering%20av%20skattemelding%20næring.png)](../../../static/download/skattemeldingupersonlig/Flytdiagram%20innrapportering%20av%20skattemelding%20næring.png)

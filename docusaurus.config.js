@@ -61,6 +61,18 @@ const config = {
         docs: {
           sidebarPath: require.resolve("./sidebars.js"),
           routeBasePath: "/",
+          sidebarItemsGenerator: ({ defaultSidebarItemsGenerator, docs, ...args }) =>
+            defaultSidebarItemsGenerator({
+              ...args,
+              docs: docs.filter(
+                ({ id }) =>
+                  ![
+                    "anvendelsesomraader/skattemelding/skattemelding-onboarding",
+                    "anvendelsesomraader/skattemelding/skattemelding-oversikt",
+                    "anvendelsesomraader/skattemelding/skattemelding-test",
+                  ].includes(id)
+              ),
+            }),
         },
         theme: {
           customCss: require.resolve("./src/css/custom.css"),

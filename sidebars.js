@@ -111,7 +111,37 @@ const sidebars = {
         { id: 'api/innrapportering-toemmer', label: "Primærnæring tømmer", type: 'doc' },
         { id: 'api/innrapportering-skadeforsikring', label: "Skadeforsikring", type: 'doc' },
         { id: 'api/innrapportering-skattefrieutbetalinger', label: "Skattefrie utbetalinger fra offentlige myndigheter", type: 'doc' },
-        { id: 'api/innrapportering-skattemelding', label: "Skattemelding", type: 'doc' },
+        {
+          "Skattemelding utfylling": [
+            { id: 'api/innrapportering-skattemelding-hent-gjeldende-skattemelding', label: "Hent gjeldende skattemelding", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-eiendom-soek', label: "Eiendom søk", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-eiendom-formuesgrunnlag', label: "Eiendom formuesgrunnlag", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-eiendom-markedsverdi', label: "Eiendom markedsverdi", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-eiendom-utleieverdi', label: "Eiendom utleieverdi", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-perioder', label: "Oppholds- og arbeidsperioder", type: 'doc' },
+          ]
+        },
+        {
+            "Skattemelding innsending": [
+              { id: 'api/innrapportering-skattemelding-valider-innsending', label: "Valider innsending", type: 'doc' },
+              { id: 'api/innrapportering-skattemelding-innsending', label: "Innsending av skattemelding", type: 'doc' },
+              { id: 'api/innrapportering-skattemelding-innsending-asynkront', label: "Asynkron validering og innsending", type: 'doc' },
+            ]
+        },
+        {
+          "Skattemelding andre tjenester": [
+            { id: 'api/innrapportering-skattemelding-hent-gjeldende-skattemelding-type', label: "Hent gjeldende skattemelding (type)", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-hent-innsendt-skattemelding', label: "Hent innsendt skattemelding", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-hent-innsendte-vedlegg', label: "Hent innsendte vedlegg", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-klargjoer-for-forhaandsfastsetting', label: "Klargjør for forhåndsfastsetting", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-klargjoer-part', label: "Klargjør part som mangler utkast", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-foreloepig-avregning', label: "Foreløpig avregning", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-soek-utsatt-frist', label: "Søk om utsatt frist", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-hent-gjeldende-fastsetting-pdf', label: "Hent gjeldende fastsetting (PDF)", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-hent-gjeldende-skatteoppgjoer-pdf', label: "Hent gjeldende skatteoppgjør (PDF)", type: 'doc' },
+            { id: 'api/innrapportering-skattemelding-hent-lenke-til-publikumsportaler', label: "Hent lenke til publikumsportaler", type: 'doc' },
+          ]
+        },
         { id: 'api/skattekorttilarbeidsgiver', label: "Skattekort til arbeidsgiver", type: 'doc' },
         { id: 'api/innrapportering-skattepliktigkundeutbytte', label: "Skattepliktig kundeutbytte", type: 'doc' },
         { id: 'api/innrapportering-tpo-filmottak', label: "Tredjepartsopplysninger Filmottak", type: 'doc' },

@@ -1,14 +1,14 @@
 ---
 title: Test av innrapportering skattemelding API
-slug: /api/innrapportering-skattemelding-test
-folder: api
+slug: /anvendelsesomraader/skattemelding-test
+folder: anvendelsesomraader
 sidebar: mydoc_sidebar
 datatable: true
 tags: [API, Skattemelding, test]
 keywords: [skattemelding]
 last_updated: Oct 22, 2026
 hide_table_of_contents: true
-unlisted: true
+unlisted: false
 ---
 
 ## Hvordan komme i gang
@@ -53,11 +53,10 @@ Et kundeforhold hos DigDir gir tilgang til deres selvbetjeningsløsning som igje
       - Callback-URL til denne client_id er satt til http://localhost:12345/token (Hvis det er konsumenter som ønsker andre callback-URL kan vi ordne det)
 
 **Nyttige lenker:**
-Se [Tilgang til API-ene](../api/innrapportering-skattemelding-onboarding#tilgang-til-api-ene) for mer informasjon om hvordan dere etablerer tilgang til API-ene.
+Se [Tilgang til API-ene](skattemelding-onboarding.md#tilgang-til-api-ene) for mer informasjon om hvordan dere etablerer tilgang til API-ene.
 
 Andre nyttige lenker:
 - Klienten bruker test-miljøet i DigDir, "verifikasjon 2": https://www.skatteetaten.no/skjema/testdata/.
-- Se [Testmiljø og testdata](../test/testmiljoe) for informasjon om Skatteetatens testmiljø. 
 - OIDC-integrasjonen er beskrevet her: https://docs.digdir.no/docs/idporten/oidc/oidc_guide_idporten
 - Hvordan lage en klient i selvregistreringen: https://docs.digdir.no/docs/idporten/oidc/oidc_api_admin.html
 - Tenor testdatasøk: https://www.skatteetaten.no/skjema/testdata
@@ -102,6 +101,6 @@ Bruk innlogging med TestId med fødselsnummeret til testbrukeren.
 Merk at dere også kan endre/tilføye opplysninger og sende inn skattemelding. Fastsatt skattemelding (endret skattemelding) vil da også være tilgjengelig for nedlasting.
 
 ## Testdata
-Testdata kan søkes opp i Tenor testdatasøk. Du kan lese mer om tjenesten under [Test](../test/tenor.md).
+Testdata kan søkes opp i Tenor testdatasøk. Du kan lese mer om tjenesten under [Test](../../test/tenor.md).
 
 For å teste eiendomstjenestene er det laget en oversikt over hvilke eiendommer som kan søkes opp i en [egen CSV-fil på Skatteetatens GitHub](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/api-v2/Syntetiske_eiendommer_v5.csv).
