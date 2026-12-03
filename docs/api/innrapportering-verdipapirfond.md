@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, verdipapirfond,  tredjepartsopplysninger ]
 keywords: [ grunnlagsdata ]
-last_updated: Mai 16, 2025
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -85,10 +85,16 @@ URL-er til API-et, beskrivelse av parametere, endepunkter og respons ligger i Op
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av verdipapirfond har to endepunkter
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Mottar tredjepartsopplysninger om verdipapirfond. Et kall mot API-et er en rapportering for en
+API-et for innrapportering av verdipapirfond har følgende endepunkter
+
+* __`POST /v2/{inntektsaar}`__: Mottar tredjepartsopplysninger om verdipapirfond. Et kall mot API-et er en rapportering for en
   organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut et spesifikt dokument knyttet til en forsendelse i dialogporten
 
 API-et validerer mottatte data mot JSON schema beskrevet på SwaggerHub.
@@ -113,13 +119,248 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringverdipapirfond.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "kildesystem": "SkatteSystemetX",
+      "oppgavegiver": {
+        "organisasjonsnummer": "123456789",
+        "kontaktinformasjon": {
+          "navn": "Ola Nordmann",
+          "telefonnummer": "12345678",
+          "varselEpostadresse": "ola@nordmann.no",
+          "varselSmsMobilnummer": "98765432"
+        }
+      },
+      "inntektsaar": 2024,
+      "oppgavegiversLeveranseReferanse": "REF-XYZ-2024",
+      "leveransetype": "ordinaer",
+      "oppgave": [
+        {
+          "oppgaveeier": {
+            "person": {
+              "foedselsnummer": "01010112345",
+              "fornavn": "Kari",
+              "mellomnavn": "Ann",
+              "etternavn": "Nordmann",
+              "foedselsdato": "1990-05-14",
+              "bostedsland": [
+                "NO"
+              ]
+            },
+            "alternativIdentifikator": "ALTID001",
+            "internasjonalIdentifikator": {
+              "identifikator": "INTID001",
+              "identifikatortype": "GIIN",
+              "utstedtAvLand": "NO"
+            },
+            "adresse": {
+              "adresseStrukturert": {
+                "byEllerStedsnavn": "Oslo"
+              },
+              "landkode": "NO",
+              "adresseBrukstype": "bosted"
+            }
+          },
+          "erForeningskonto": false,
+          "fondetsOrganisasjonsnummer": "111222333",
+          "fondetsNavn": "Global Invest Fond",
+          "fondetsIsin": "NO0012345678",
+          "fondetsGiin": "GIIN1234567890",
+          "oppgavegiverErFondetsForvalter": true,
+          "fondstype": "verdipapirfond",
+          "aksjeandelForAaret": "75.5",
+          "beholdning": {
+            "antallAndeler": "100.00",
+            "formuesverdiAksjedel": "25000.00",
+            "formuesverdiRentedel": "15000.00",
+            "formuesverdiUoppgjorteHandlerAksjedel": "500.00",
+            "formuesverdiUoppgjorteHandlerRentedel": "300.00",
+            "opphoerssaldoForFatca": "200.00"
+          },
+          "erverv": [
+            {
+              "ervervsid": "ERV001",
+              "antallAndelerErvervet": "50.00",
+              "ervervstidspunkt": "2024-01-05T12:00:00Z",
+              "transaksjonstidspunkt": "2024-01-06T12:00:00Z",
+              "inngangsverdi": "10000.00",
+              "akkumulertRisk": "500.00",
+              "skjermingsgrunnlag": "9800.00",
+              "skjermingsfradrag": "200.00",
+              "ubenyttetSkjermingsfradragTilFremfoering": "100.00",
+              "ervervstype": "arvEllerGave",
+              "overtakelse": {
+                "overtattFraVedSkilsmisse": {
+                  "andelseier": {
+                    "navn": "Tidligere Partner",
+                    "foedselsnummer": "12039412345"
+                  }
+                },
+                "overtakelsestidspunkt": "2023-12-31T00:00:00Z",
+                "aksjeandelForOvertattErverv": "60.0",
+                "ubenyttetSkjermingsfradragFraTidligere": "150.00"
+              }
+            }
+          ],
+          "realisasjon": [
+            {
+              "realisasjonsid": "REAL123",
+              "antallAndelerRealisert": "10.00",
+              "realisasjonstype": "vanligRealisasjon",
+              "realisasjonstidspunkt": "2024-02-01T12:00:00Z",
+              "realisasjonsvederlag": "3000.00",
+              "realisasjonskostnader": "100.00",
+              "detaljrealisasjon": [
+                {
+                  "detaljrealisasjonsid": "DET123",
+                  "ervervsid": "ERV123",
+                  "ervervstidspunkt": "2023-01-15T10:00:00Z",
+                  "antallAndelerRealisert": "10.00",
+                  "inngangsverdi": "2000.00",
+                  "aksjeandelPaaErvervstidspunkt": "75.0",
+                  "akkumulertRisk": "100.00",
+                  "ubenyttetSkjermingsfradragFraTidligere": "50.00",
+                  "anvendtSkjermingForGevinst": "10.00",
+                  "realisasjonsvederlag": "3000.00",
+                  "realisasjonskostnader": "100.00",
+                  "gevinstEllerTapPaaAksjer": {
+                    "skattepliktigGevinst": "900.00"
+                  },
+                  "gevinstEllerTapPaaRenter": {
+                    "fradragsberettigetTap": "50.00"
+                  },
+                  "overdragelse": {
+                    "verdiVedOverdragelsestidspunkt": "3000.00",
+                    "overdragelsestype": "overfoering",
+                    "overdrattTilVedFisjonEllerFusjon": {
+                      "fondetsIsin": "NO0012345678"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "utbytteUtbetaling": [
+            {
+              "utdelingstidspunkt": "2024-03-01T00:00:00Z",
+              "utbetaltBeloepPerAndel": "2.00",
+              "utdeltUtbytte": "200.00",
+              "trukketKildeskatt": "30.00",
+              "detaljUtbytte": [
+                {
+                  "ervervsid": "ERV123",
+                  "antallAndelerForUtbytte": "100.00",
+                  "utdeltUtbytte": "200.00",
+                  "inngangsverdi": "10000.00",
+                  "akkumulertRisk": "500.00",
+                  "ubenyttetSkjermingsfradragFraTidligere": "50.00",
+                  "aaretsSkjermingsfradrag": "20.00",
+                  "anvendtSkjermingPaaUtbytte": "10.00",
+                  "skattepliktigUtbytte": "190.00"
+                }
+              ]
+            }
+          ],
+          "erKunRentepapirer": false,
+          "disponent": [
+            {
+              "organisasjon": {
+                "organisasjonsnummer": "888888881",
+                "organisasjonsnavn": "Disponent Org 1"
+              },
+              "internasjonalIdentifikator": {
+                "identifikator": "DISPINTID1",
+                "identifikatortype": "TIN",
+                "utstedtAvLand": "NO"
+              },
+              "adresse": {
+                "adresseStrukturert": {
+                  "byEllerStedsnavn": "By1"
+                },
+                "landkode": "NO",
+                "adresseBrukstype": "forretningsadresse"
+              }
+            }
+          ],
+          "reellRettighetshaver": [
+            {
+              "person": {
+                "foedselsnummer": "29018812001",
+                "fornavn": "Rett1",
+                "mellomnavn": "Mellom",
+                "etternavn": "Haver"
+              },
+              "internasjonalIdentifikator": {
+                "identifikator": "RTHID1",
+                "identifikatortype": "TIN",
+                "utstedtAvLand": "NO"
+              },
+              "adresse": {
+                "adresseStrukturert": {
+                  "byEllerStedsnavn": "Sted1"
+                },
+                "landkode": "NO",
+                "adresseBrukstype": "bosted"
+              }
+            }
+          ],
+          "forvaltersOrganisasjonsnummer": "999888777",
+          "avkastningPaaRentedel": "1200.00",
+          "returprovisjon": "500.00",
+          "forvaltningskostnad": "750.00",
+          "erRegistrertReselgerandel": true
+        }
+      ],
+      "oppgaveoppsummering": {
+        "antallOppgaver": 1,
+        "sumBeholdningAntallAndeler": "100.00",
+        "sumBeholdningFormuesverdiAksjedel": "25000.00",
+        "sumBeholdningFormuesverdiRentedel": "15000.00",
+        "sumBeholdningFormuesverdiUoppgjorteHandlerAksjedel": "500.00",
+        "sumBeholdningFormuesverdiUoppgjorteHandlerRentedel": "300.00",
+        "sumUtbytteKildeskattTrukketAvForvalter": "30.00",
+        "sumErvervAntallAndeler": "50.00",
+        "sumSkattepliktigUtbytte": "190.00",
+        "sumAvkastningPaaRentedel": "1200.00",
+        "sumRealisasjonAntallAndeler": "10.00",
+        "sumRealisasjonGevinstPaaAksjer": "900.00",
+        "sumRealisasjonTapPaaAksjer": "0.00",
+        "sumRealisasjonGevinstPaaRenter": "0.00",
+        "sumRealisasjonTapPaaRenter": "50.00"
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request URL
 
 ```
 https://innrapporteringverdipapirfond.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -337,7 +578,7 @@ https://innrapporteringverdipapirfond.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {

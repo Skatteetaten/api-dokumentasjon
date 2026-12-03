@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, individuellepensjonsordninger,  tredjepartsopplysninger]
 keywords: [ grunnlagsdata ]
-last_updated: Mai 19, 2025
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -85,9 +85,15 @@ URL-er til API-et, beskrivelse av parametere, endepunkter og respons ligger i Op
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av individuelle pensjonsordninger har to endepunkter
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Mottar tredjepartsopplysninger for individuelle pensjonsordninger. Et kall mot API-et er en rapportering for en organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+API-et for innrapportering av individuelle pensjonsordninger har følgende endepunkter
+
+* __`POST /v2/{inntektsaar}`__: Mottar tredjepartsopplysninger for individuelle pensjonsordninger. Et kall mot API-et er en rapportering for en organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb.
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut et spesifikt dokument knyttet til en forsendelse i dialogporten
 
 API-et validerer mottatte data mot JSON schema beskrevet på SwaggerHub. Se [feilkoder](innrapportering-individuellepensjonsordninger?tab=Feilkoder) for
@@ -111,13 +117,82 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringindividuellepensjonsordninger.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "kildesystem": "SystemX",
+      "inntektsaar": 2024,
+      "oppgavegiversLeveranseReferanse": "REF123456",
+      "leveransetype": "ordinaer",
+      "oppgavegiver": {
+        "organisasjonsnummer": "313613216",
+        "kontaktinformasjon": {
+          "navn": "Kontakt Navn",
+          "telefonnummer": "12345678",
+          "varselEpostadresse": "kontakt@eksempel.no",
+          "varselSmsMobilnummer": "98765432"
+        }
+      },
+      "oppgave": [
+        {
+          "avtalenummer": "AVT123",
+          "pensjonsavtaletype": "pensjonsspareavtale",
+          "innbetaltBeloep": 50000,
+          "oppgaveeier": {
+            "foedselsnummer": "12345678901",
+            "navn": "Ola Nordmann"
+          },
+          "muligTilleggForsikringsavtale": {
+            "innestaaendePaaPremiefond": 10000,
+            "returAvPremie": 500
+          },
+          "utbetaling": [
+            {
+              "utbetaltBeloep": 20000,
+              "utbetalingstype": "Alderspensjon"
+            }
+          ]
+        }
+      ],
+      "oppgaveoppsummering": {
+        "antallOppgaver": 1,
+        "sumInnbetaltBeloep": 50000,
+        "sumUtbetaltBeloep": 20000,
+        "sumInnestaaendePaaPremiefond": 10000,
+        "sumReturAvPremie": 500
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request URL
 
 ```
 https://innrapporteringindividuellepensjonsordninger.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -169,7 +244,7 @@ https://innrapporteringindividuellepensjonsordninger.api.{env}.no/v1/{inntektsaa
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {

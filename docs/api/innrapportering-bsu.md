@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, bsu, finans ]
 keywords: [ grunnlagsdata ]
-last_updated: Dec 12, 2024
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -85,10 +85,16 @@ URL-er til API-et, beskrivelsen av parameterne, endepunkter og respons ligger i 
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av BSU har to endepunkter
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Mottar tredjepartsopplysninger for BSU. Ett kall mot API-et er en rapportering for en
+API-et for innrapportering av BSU har følgende endepunkter
+
+* __`POST /v2/{inntektsaar}`__: Mottar tredjepartsopplysninger for BSU. Ett kall mot API-et er en rapportering for en
   person gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut ett spesifikt dokument knyttet til en forsendelse i dialogporten
 
 API-et validerer mottatte data mot JSON schema beskrevet på SwaggerHub. Se [feilkoder](innrapportering-bsu?tab=Feilkoder) for
@@ -112,13 +118,155 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringbsu.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "inntektsaar": 2023,
+      "leveransetype": "ordinaer",
+      "oppgavegiver": {
+        "organisasjonsnummer": "987654321",
+        "kontaktinformasjon": {
+          "navn": "Kari Kontakt",
+          "telefonnummer": "80080000",
+          "varselEpostadresse": "kontakt@boligsparebanken.no",
+          "varselSmsMobilnummer": "43999123"
+        }
+      },
+      "oppgaveoppsummering": {
+        "antallOppgaver": 5,
+        "sumAaretsSparebeloep": 20500,
+        "sumAaretsRenter": 9790,
+        "sumBundetAkkumulertSparebeloep": 344500,
+        "sumBundetAkkumulertRenter": 39800,
+        "sumSaldo": 124500,
+        "sumUttaksbeloepBolig": 118500
+      },
+      "kildesystem": "Kildesystemet v2.0.5",
+      "oppgavegiversLeveranseReferanse": "EksternReferanse_2015_1",
+      "oppgave": [
+        {
+          "kontonummer": "42004200420",
+          "startdato": "2015-03-19",
+          "aaretsSparebeloep": 20000,
+          "aaretsRenter": 2500,
+          "bundetAkkumulertSparebeloep": 20000,
+          "bundetAkkumulertRenter": 2500,
+          "saldo": 22500,
+          "oppgaveeier": {
+            "foedselsnummer": "01010123456",
+            "navn": "Sindre Boligsparer"
+          },
+          "bankTilBankKontaktinformasjon": {
+            "kontaktnavn": "Kari Bankkontakt",
+            "epostadresse": "kari.bankkontakt@boligsparebanken.no"
+          }
+        },
+        {
+          "kontonummer": "420045454545",
+          "startdato": "2010-10-04",
+          "aaretsSparebeloep": 0,
+          "aaretsRenter": 3400,
+          "bundetAkkumulertSparebeloep": 84000,
+          "bundetAkkumulertRenter": 15200,
+          "saldo": 0,
+          "oppgaveeier": {
+            "foedselsnummer": "02020123456",
+            "navn": "Kari Sparedame"
+          },
+          "avgangsmelding": {
+            "overfoertTilForvalter": {
+              "dato": "2015-05-07",
+              "organisasjonsnummer": "888888888"
+            }
+          }
+        },
+        {
+          "kontonummer": "82004200421",
+          "startdato": "2013-03-01",
+          "aaretsSparebeloep": 500,
+          "aaretsRenter": 1300,
+          "bundetAkkumulertSparebeloep": 50500,
+          "bundetAkkumulertRenter": 3500,
+          "saldo": 54000,
+          "oppgaveeier": {
+            "foedselsnummer": "31059500012",
+            "navn": "Ida Sparejente"
+          },
+          "mottaksmelding": {
+            "mottattFraForvalter": {
+              "dato": "2015-11-20",
+              "organisasjonsnummer": "777777777"
+            }
+          }
+        },
+        {
+          "kontonummer": "32004205420",
+          "startdato": "2009-01-06",
+          "aaretsSparebeloep": 0,
+          "aaretsRenter": 2340,
+          "bundetAkkumulertSparebeloep": 150000,
+          "bundetAkkumulertRenter": 16050,
+          "saldo": 48000,
+          "oppgaveeier": {
+            "foedselsnummer": "01028700045",
+            "navn": "Hanne Boligkjøper"
+          },
+          "uttaksdatoBolig": "2015-12-15",
+          "uttaksbeloepBolig": 118050,
+          "mottaksmelding": {
+            "mottattFraForvalter": {
+              "dato": "2015-04-05",
+              "organisasjonsnummer": "123456789"
+            }
+          }
+        },
+        {
+          "kontonummer": "60004230420",
+          "startdato": "2008-11-03",
+          "aaretsSparebeloep": 0,
+          "aaretsRenter": 250,
+          "bundetAkkumulertSparebeloep": 40000,
+          "bundetAkkumulertRenter": 2550,
+          "saldo": 0,
+          "oppgaveeier": {
+            "foedselsnummer": "23059800023",
+            "navn": "Johan Boligkontobryter"
+          },
+          "uttaksdatoBrudd": "2015-05-29"
+        }
+      ]
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request URL
 
 ```
 https://innrapporteringbsu.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -245,7 +393,7 @@ https://innrapporteringbsu.api.{env}.no/v1/{inntektsaar}
 
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {

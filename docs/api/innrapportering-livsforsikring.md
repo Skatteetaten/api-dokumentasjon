@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, livsforsikring]
 keywords: [ grunnlagsdata ]
-last_updated: Jun 25, 2025
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -85,9 +85,15 @@ URL-er til API-et, beskrivelse av parametre, endepunkter og respons ligger i Ope
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av tredjepartsopplysninger om livsforsikring til offentlige myndigheter har to endepunkter:
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Innsending av tredjepartsopplysninger om livsforsikring til offentlige myndigheter. Et kall mot API-et er en rapportering for en organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+API-et for innrapportering av tredjepartsopplysninger om livsforsikring til offentlige myndigheter har følgende endepunkter:
+
+* __`POST /v2/{inntektsaar}`__: Innsending av tredjepartsopplysninger om livsforsikring til offentlige myndigheter. Et kall mot API-et er en rapportering for en organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb.
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut et spesifikt dokument knyttet til en forsendelse i Dialogporten
 
 API-et validerer mottatte data mot JSON-schema beskrevet på SwaggerHub. Se [feilkoder](innrapportering-livsforsikring?tab=Feilkoder) for
@@ -111,13 +117,181 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request-URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringlivsforsikring.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "kildesystem": "Livsforsikringssystemet 2.1",
+      "oppgavegiver": {
+        "organisasjonsnummer": "123456789",
+        "kontaktinformasjon": {
+          "navn": "Kari Kontaktsen",
+          "telefonnummer": "80080000",
+          "varselEpostadresse": "kari.kontaktsen@livselskapet.no",
+          "varselSmsMobilnummer": "80080000"
+        }
+      },
+      "inntektsaar": 2024,
+      "oppgavegiversLeveranseReferanse": "LS2015_1",
+      "leveransetype": "ordinaer",
+      "oppgave": [
+        {
+          "forsikringsnummer": "123456",
+          "forsikringstaker": {
+            "organisasjon": {
+              "organisasjonsnummer": "123456789",
+              "organisasjonsnavn": "J Doe AS"
+            },
+            "internasjonalIdentifikator": {
+              "identifikator": "33-4567890",
+              "identifikatortype": "TIN",
+              "utstedtAvLand": "US"
+            },
+            "adresse": {
+              "adresseStrukturert": {
+                "adressenavn": "Selskapsgata",
+                "adressenummer": "12",
+                "postkode": "1212 Stedet",
+                "byEllerStedsnavn": "Stedet"
+              },
+              "landkode": "NO",
+              "adresseBrukstype": "virksomhet"
+            }
+          },
+          "livdel": {
+            "forsikringstype": "individuelleLivrenter",
+            "gjenkjoepsverdi": 1000000,
+            "skattepliktigAvkastning": 50000
+          },
+          "utbetaling": [
+            {
+              "forsikringstype": "individuellRisikoforsikring",
+              "utbetalingstype": "engangsutbetalingUfoerhet",
+              "skattepliktigBeloep": 1500000,
+              "skattefrittBeloep": 5000000
+            },
+            {
+              "forsikringstype": "gjeldsforsikring",
+              "utbetalingstype": "renterAvLivsforsikring",
+              "skattepliktigBeloep": 50000,
+              "skattefrittBeloep": 0
+            }
+          ],
+          "oppgaveeier": {
+            "person": {
+              "foedselsnummer": "30125678901",
+              "bostedsland": "NO",
+              "fornavn": "John",
+              "mellomnavn": "D",
+              "etternavn": "Doe",
+              "foedselsdato": "1956-12-30"
+            },
+            "internasjonalIdentifikator": {
+              "identifikator": "123-45-6789",
+              "identifikatortype": "TIN",
+              "utstedtAvLand": "US"
+            },
+            "adresse": {
+              "adresseTekst": "Diplomatgata 12/Oppgang A/0123 Oslo",
+              "landkode": "NO",
+              "adresseBrukstype": "bosted"
+            }
+          }
+        },
+        {
+          "forsikringsnummer": "131313",
+          "fortsettelsesforsikring": {
+            "innestaaendePaaPremiefond": 300000
+          },
+          "utbetaling": [],
+          "oppgaveeier": {
+            "person": {
+              "foedselsnummer": "23126712345",
+              "fornavn": "Ole",
+              "mellomnavn": "Dole",
+              "etternavn": "Nordmand",
+              "foedselsdato": "1967-12-23"
+            },
+            "adresse": {
+              "adresseStrukturert": {
+                "adressenavn": "Andebygata",
+                "adressenummer": "1313",
+                "postkode": "1414 Byen",
+                "byEllerStedsnavn": "Byen"
+              },
+              "landkode": "NO",
+              "adresseBrukstype": "bosted"
+            }
+          }
+        },
+        {
+          "forsikringsnummer": "123456",
+          "utbetaling": [
+            {
+              "forsikringstype": "individuellRisikoforsikring",
+              "utbetalingstype": "engangsutbetalingUfoerhet",
+              "skattepliktigBeloep": 50000,
+              "skattefrittBeloep": 0
+            }
+          ],
+          "oppgaveeier": {
+            "organisasjon": {
+              "organisasjonsnummer": "123456789",
+              "organisasjonsnavn": "Selskapet AS"
+            },
+            "adresse": {
+              "adresseStrukturert": {
+                "adressenavn": "Selskapsgata",
+                "adressenummer": "10",
+                "postkode": "1234 Byen",
+                "byEllerStedsnavn": "Byen"
+              },
+              "landkode": "NO",
+              "adresseBrukstype": "virksomhet"
+            }
+          }
+        }
+      ],
+      "oppgaveoppsummering": {
+        "antallOppgaver": 3,
+        "livdelSumGjenkjoepsverdi": 1000000,
+        "livdelSumSkattepliktigAvkastning": 50000,
+        "utbetalingSumSkattepliktigeBeloep": 160000,
+        "utbetalingSumSkattefrieBeloep": 5000000,
+        "utbetalingSumFradragsberettigetTap": 0,
+        "fortsettelsesforsikringSumInnestaaendePaaPremiefond": 300000
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request-URL
 
 ```
 https://innrapporteringlivsforsikring.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -268,7 +442,7 @@ https://innrapporteringlivsforsikring.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {

@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, barnepass ]
 keywords: [ grunnlagsdata ]
-last_updated: Dec 12, 2024
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -85,10 +85,16 @@ URL-er til API-et, beskrivelsen av parameterne, endepunkter og respons ligger i 
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av pass og stell av barn har to endepunkter
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Mottar tredjepartsopplysninger for pass og stell. Ett kall mot API-et er en rapportering for en
+API-et for innrapportering av pass og stell av barn har følgende endepunkter
+
+* __`POST /v2/{inntektsaar}`__: Mottar tredjepartsopplysninger for pass og stell. Ett kall mot API-et er en rapportering for en
   organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut ett spesifikt dokument knyttet til en forsendelse i dialogporten
 
 API-et validerer mottatte data mot JSON schema beskrevet på SwaggerHub. Se [feilkoder](innrapportering-passogstell?tab=Feilkoder) for
@@ -112,13 +118,74 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringpassogstell.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "kildesystem": "Kildesystemet v2.0.5",
+      "oppgavegiver": {
+        "organisasjonsnummer": "212918172",
+        "kontaktinformasjon": {
+          "navn": "Kari Kontakt",
+          "telefonnummer": "80080000",
+          "varselEpostadresse": "kontakt@barnehagekonsernet.no",
+          "varselSmsMobilnummer": "80080000"
+        }
+      },
+      "inntektsaar": 2023,
+      "oppgavegiversLeveransereferanse": "EksternReferanse_2013_1",
+      "leveransetype": "ordinaer",
+      "oppgave": [
+        {
+          "oppgaveeier": {
+            "foedselsnummer": "12345678910",
+            "navn": "Ola Nordmann"
+          },
+          "paaloeptBeloep": 7500
+        },
+        {
+          "oppgaveeier": {
+            "foedselsnummer": "12345678910",
+            "navn": "Kari Normann"
+          },
+          "paaloeptBeloep": 2500
+        }
+      ],
+      "oppgaveoppsummering": {
+        "antallOppgaver": 2,
+        "sumBeloep": 10000
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request URL
 
 ```
 https://innrapporteringpassogstell.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -163,7 +230,7 @@ https://innrapporteringpassogstell.api.{env}.no/v1/{inntektsaar}
 
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {

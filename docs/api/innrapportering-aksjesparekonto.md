@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, aksjesparekonto]
 keywords: [ grunnlagsdata ]
-last_updated: Jun 25, 2025
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -85,9 +85,15 @@ URL-er til API-et, beskrivelse av parametre, endepunkter og respons ligger i Ope
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av tredjepartsopplysninger om aksjesparekonto til offentlige myndigheter har to endepunkter:
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Innsending av tredjepartsopplysninger om aksjesparekonto til offentlige myndigheter. Et kall mot API-et er en rapportering for en organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+API-et for innrapportering av tredjepartsopplysninger om aksjesparekonto til offentlige myndigheter har følgende endepunkter:
+
+* __`POST /v2/{inntektsaar}`__: Innsending av tredjepartsopplysninger om aksjesparekonto til offentlige myndigheter. Et kall mot API-et er en rapportering for en organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb.
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut et spesifikt dokument knyttet til en forsendelse i Dialogporten
 
 API-et validerer mottatte data mot JSON-schema beskrevet på SwaggerHub. Se [feilkoder](innrapportering-aksjesparekonto?tab=Feilkoder) for
@@ -111,13 +117,141 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request-URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringaksjesparekonto.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "kildesystem": "Kildesystemet v2.0.5",
+      "oppgavegiver": {
+        "organisasjonsnummer": "987546231",
+        "kontaktinformasjon": {
+          "navn": "Kari Kontaktperson",
+          "telefonnummer": "80080000",
+          "varselEpostadresse": "kari.kontaktperson@finansinstitusjon.no",
+          "varselSmsMobilnummer": "80080000"
+        }
+      },
+      "inntektsaar": 2024,
+      "oppgavegiversLeveranseReferanse": "EksternLeveranseRef12345",
+      "leveransetype": "ordinaer",
+      "oppgave": [
+        {
+          "oppgaveeier": {
+            "person": {
+              "foedselsnummer": "00000000000",
+              "fornavn": "Scott",
+              "etternavn": "Tiger",
+              "foedselsdato": "1980-05-10"
+            },
+            "alternativIdentifikator": "4545454545",
+            "internasjonalIdentifikator": {
+              "identifikator": "454-54-5454",
+              "identifikatortype": "TIN",
+              "utstedtAvLand": "US"
+            },
+            "adresse": {
+              "adresseStrukturert": {
+                "byEllerStedsnavn": "Oslo"
+              },
+              "landkode": "NO"
+            }
+          },
+          "aksjesparekonto": {
+            "kontonummer": "NO0014437946",
+            "kontonummertype": "ISIN",
+            "inngangsverdi": "10",
+            "ubenyttetSkjerming": "10",
+            "anvendtSkjerming": "0",
+            "innskudd": "10000",
+            "uttak": "0",
+            "skattepliktigGevinstTap": "0",
+            "formuesverdiKontantdel": "5000",
+            "avsluttet": false
+          }
+        },
+        {
+          "oppgaveeier": {
+            "person": {
+              "foedselsnummer": "00000000000",
+              "fornavn": "Scott",
+              "etternavn": "Tiger"
+            }
+          },
+          "aksjesparekonto": {
+            "kontonummer": "420042004200",
+            "kontonummertype": "OBAN",
+            "inngangsverdi": "10",
+            "ubenyttetSkjerming": "10",
+            "anvendtSkjerming": "0",
+            "innskudd": "10000",
+            "uttak": "0",
+            "forvaltningskostnad": "100",
+            "skattepliktigGevinstTap": "0",
+            "formuesverdiKontantdel": "4000",
+            "kontoOverfoertNyTilbyder": true,
+            "avsluttet": false
+          },
+          "produkt": [
+            {
+              "finansproduktIsin": "NOOB80000WW4",
+              "finansproduktnavn": "olje",
+              "antall": "1",
+              "formuesverdi": "100",
+              "utbetaltUtbytte": "0",
+              "realisasjonsvederlag": "0"
+            },
+            {
+              "finansproduktIsin": "NOOB80000WW5",
+              "finansproduktnavn": "gass",
+              "antall": "1",
+              "formuesverdi": "10000",
+              "utbetaltUtbytte": "500",
+              "realisasjonsvederlag": "0"
+            }
+          ]
+        }
+      ],
+      "oppgaveoppsummering": {
+        "antallOppgaver": 2,
+        "sumInngangsverdi": "20.00",
+        "sumInnskudd": "20000.00",
+        "sumUttak": "0.00",
+        "sumUbenyttetSkjerming": "20.00",
+        "sumAnvendtSkjerming": "0.00",
+        "sumSkattepliktigGevinstTap": "0.00",
+        "sumFormuesverdiKontantdel": "9000.00"
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request-URL
 
 ```
 https://innrapporteringaksjesparekonto.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -228,7 +362,7 @@ https://innrapporteringaksjesparekonto.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {

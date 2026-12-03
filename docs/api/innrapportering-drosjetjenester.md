@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, drosjetjenester, drosjesentraler]
 keywords: [ grunnlagsdata ]
-last_updated: Mar 10, 2025
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -85,9 +85,15 @@ URL-er til API-et, beskrivelse av parametre, endepunkter og respons ligger i Ope
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av tredjepartsopplysninger om drosjetjenester til offentlige myndigheter har to endepunkter:
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Innsending av tredjepartsopplysninger om drosjesentraler til offentlige myndigheter. Et kall mot API-et er en rapportering for en organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+API-et for innrapportering av tredjepartsopplysninger om drosjetjenester til offentlige myndigheter har følgende endepunkter:
+
+* __`POST /v2/{inntektsaar}`__: Innsending av tredjepartsopplysninger om drosjesentraler til offentlige myndigheter. Et kall mot API-et er en rapportering for en organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb.
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut et spesifikt dokument knyttet til en forsendelse i Dialogporten
 
 API-et validerer mottatte data mot JSON-schema beskrevet på SwaggerHub. Se [feilkoder](innrapportering-drosjetjenester?tab=Feilkoder) for
@@ -111,13 +117,85 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request-URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringdrosjetjenester.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "kildesystem": "Kildesystemet v2.0.5",
+      "oppgavegiver": {
+        "organisasjonsnummer": "987654321",
+        "kontaktinformasjon": {
+          "navn": "Kari Kontakt",
+          "telefonnummer": "80080000",
+          "varselEpostadresse": "kontakt@drosjesentralen.no",
+          "varselSmsMobilnummer": "80080000"
+        }
+      },
+      "inntektsaar": 2024,
+      "oppgavegiversLeveranseReferanse": "REF_2013_1",
+      "leveransetype": "ordinaer",
+      "oppgave": [
+        {
+          "oppgaveeier": {
+            "organisasjonsnummer": "987564231",
+            "navn": "Thomas Drosjeeier"
+          },
+          "loeyvenummer": "02011234",
+          "kontantomsetningEksMva": 30000,
+          "kredittomsetningEksMva": 10000,
+          "kilometerKjoert": 4000,
+          "kilometerBesatt": 2000
+        },
+        {
+          "oppgaveeier": {
+            "organisasjonsnummer": "987564231",
+            "navn": "Unn Drosjeeier"
+          },
+          "loeyvenummer": "020145687",
+          "kontantomsetningEksMva": 50000,
+          "kredittomsetningEksMva": 20000,
+          "kilometerKjoert": 5000,
+          "kilometerBesatt": 3000
+        }
+      ],
+      "oppgaveoppsummering": {
+        "antallOppgaver": 2,
+        "sumKontantomsetningEksMva": 80000,
+        "sumKredittomsetningEksMva": 30000,
+        "sumKilometerKjoert": 9000,
+        "sumKilometerBesatt": 5000
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request-URL
 
 ```
 https://innrapporteringdrosjetjenester.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -172,7 +250,7 @@ https://innrapporteringdrosjetjenester.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {
