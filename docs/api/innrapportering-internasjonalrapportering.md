@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, internasjonalrapportering, internasjonal, rapportering, crs/fatca, crs, fatca, finans ]
 keywords: [ grunnlagsdata ]
-last_updated: Apr 29, 2024
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -87,10 +87,16 @@ URL-er til API-et, beskrivelse av parametere, endepunkter og responser ligger i 
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for internasjonal rapportering har to endepunkter:
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Mottar tredjepartsopplysninger om internasjonal rapportering. Et kall mot API-et sender inn
+API-et for internasjonal rapportering har følgende endepunkter:
+
+* __`POST /v2/{inntektsaar}`__: Mottar tredjepartsopplysninger om internasjonal rapportering. Et kall mot API-et sender inn
   internasjonal rapportering for én oppgavegiver på et gitt inntektsår. Maksimal størrelse på request body er 10 mb.
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut ett spesifikt dokument knyttet til en forsendelse i Dialogporten
 
 API-et validerer mottatte data mot JSON schema beskrevet på SwaggerHub.
@@ -115,13 +121,121 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringinternasjonalrapportering.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "kildesystem": "Kildesystemet v2.0.5",
+      "oppgavegiver": {
+        "organisasjonsnummer": "987654321",
+        "organisasjonsnavn": "FINANSINSTITUSJON 2 ASA",
+        "internasjonalIdentifikator": [
+          {
+            "identifikator": "456DEF.99999.ME.578",
+            "identifikatortype": "GIIN",
+            "utstedtAvLand": "US"
+          }
+        ],
+        "kontaktinformasjon": {
+          "navn": "Kari test",
+          "telefonnummer": "80080000",
+          "varselEpostadresse": "kari.kontaktperson@finansinstitusjon.no",
+          "varselSmsMobilnummer": "80080000"
+        }
+      },
+      "inntektsaar": 2024,
+      "leveransetype": "ordinaer",
+      "oppgave": [
+        {
+          "oppgaveeier": {
+            "person": {
+              "fornavn": "Scott",
+              "etternavn": "Tiger",
+              "foedselsnummer": "00000000000",
+              "foedselsdato": "1980-05-10"
+            },
+            "alternativIdentifikator": "4545454545",
+            "internasjonalIdentifikator": [
+              {
+                "identifikator": "454-54-5454",
+                "identifikatortype": "TIN",
+                "utstedtAvLand": "US"
+              }
+            ],
+            "adresse": [
+              {
+                "landkode": "NO",
+                "strukturertAdresse": {
+                  "byEllerStedsnavn": "Bergen"
+                }
+              }
+            ],
+            "internasjonalRapportering": [
+              {
+                "rapporteringstype": "FATCA",
+                "kontohavertype": "FATCA102",
+                "mottakerland": [
+                  "US"
+                ]
+              }
+            ]
+          },
+          "konto": {
+            "kontonummer": "NO0014437946",
+            "kontonummertype": "ISIN"
+          },
+          "summerteVerdier": {
+            "sumFormuesverdi": {
+              "beloepINOK": "540000.0"
+            },
+            "sumUtbytte": {
+              "beloepINOK": "4000.0"
+            },
+            "sumRenteinntekt": {
+              "beloepINOK": "450.0"
+            }
+          }
+        }
+      ],
+      "oppgaveoppsummering": {
+        "antallOppgaver": 3,
+        "sumAvSumFormuesverdi": "840000.0",
+        "sumAvSumUtbytte": "14000.0",
+        "sumAvSumRenteinntekt": "45450.0",
+        "sumAvSumAnnenInntektEllerUtbetaling": "35000.0",
+        "sumAvSumSalgsvederlag": "45000.0"
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request URL
 
 ```
 https://innrapporteringinternasjonalrapportering.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -521,7 +635,7 @@ https://innrapporteringinternasjonalrapportering.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {

@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, overskuddsstroem]
 keywords: [ grunnlagsdata ]
-last_updated: Jun 25, 2025
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -85,9 +85,15 @@ URL-er til API-et, beskrivelse av parametre, endepunkter og respons ligger i Ope
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av tredjepartsopplysninger om overskuddsstrøm til offentlige myndigheter har to endepunkter:
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Innsending av tredjepartsopplysninger om overskuddsstrøm til offentlige myndigheter. Et kall mot API-et er en rapportering for en organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+API-et for innrapportering av tredjepartsopplysninger om overskuddsstrøm til offentlige myndigheter har følgende endepunkter:
+
+* __`POST /v2/{inntektsaar}`__: Innsending av tredjepartsopplysninger om overskuddsstrøm til offentlige myndigheter. Et kall mot API-et er en rapportering for en organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb.
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut et spesifikt dokument knyttet til en forsendelse i Dialogporten
 
 API-et validerer mottatte data mot JSON-schema beskrevet på SwaggerHub. Se [feilkoder](innrapportering-overskuddsstroem?tab=Feilkoder) for
@@ -111,13 +117,95 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request-URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringoverskuddsstroem.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "kildesystem": "Norsk Sluttstrøm 0.1.1 BETA",
+      "oppgavegiver": {
+        "organisasjonsnummer": "987546231",
+        "kontaktinformasjon": {
+          "navn": "Kari Kontaktperson",
+          "telefonnummer": "80080000",
+          "varselEpostadresse": "kari.kontaktperson@sluttstroem.no",
+          "varselSmsMobilnummer": "80080000"
+        }
+      },
+      "inntektsaar": 2025,
+      "leveransetype": "ordinaer",
+      "oppgavegiversLeveranseReferanse": "EksternLeveranseRef12345",
+      "oppgaveOverskuddsstroem": [
+        {
+          "oppgaveeier": {
+            "foedselsnummer": "00000000000",
+            "vegadresse": {
+              "adressenavn": "Apalveien",
+              "adressenummer": {
+                "husnummer": "111"
+              },
+              "poststed": {
+                "poststedsnavn": "Andeby",
+                "postnummer": "1313"
+              },
+              "kommunenummer": "0001"
+            },
+            "maalepunktID": "000000000000000001"
+          },
+          "bruttoBeloep": "1000.00",
+          "vederlagNegativtEnergiledd": "0.00"
+        },
+        {
+          "oppgaveeier": {
+            "foedselsnummer": "00000000000",
+            "matrikkeladresse": {
+              "matrikkelnummer": {
+                "kommunenummer": "0001",
+                "gaardsnummer": 2,
+                "bruksnummer": 2
+              }
+            },
+            "maalepunktID": "000000000000000002"
+          },
+          "bruttoBeloep": "500.00",
+          "vederlagNegativtEnergiledd": "0.00"
+        }
+      ],
+      "oppgaveOppsummering": {
+        "sumBruttoBeloep": "1500.00",
+        "sumVederlagNegativtEnergiledd": "0.00",
+        "antallOppgaver": 2
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request-URL
 
 ```
 https://innrapporteringoverskuddsstroem.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -182,7 +270,7 @@ https://innrapporteringoverskuddsstroem.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {
