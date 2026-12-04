@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API ]
 keywords: [ tredjepartsopplysninger, grunnlagsdata, filmottak ]
-last_updated: Aug 28, 2026
+last_updated: Des 1, 2026
 hide_table_of_contents: true
 ---
 
@@ -40,16 +40,18 @@ som ikke kan dele opp innsendingene. Vi anbefaler maksimal filstørrelse på 2GB
 
 - AKSJESPAREKONTO
 - BOLIGSPARING UNGDOM
-- INTERNASJONAL RAPPORTERING
+- DIGITAL PLATTFORMINFORMASJON
 - FINANSPRODUKTER
+- FONDSKONTO
+- INDIVIDUELLE PENSJONSORDNINGER
 - INNSKUDD, UTLAAN OG RENTER
+- INTERNASJONAL RAPPORTERING
+- KRYPTOEIENDELER (CARF)
+- LIVSFORSIKRING
+- SKADEFORSIKRING
 - SKATTEPLIKTIG KUNDEUTBYTTE
 - VERDIPAPIRFOND
 - VERDIPAPIRFONDSHISTORIKK
-- SKADEFORSIKRING
-- LIVSFORSIKRING
-- FONDSKONTO
-- INDIVIDUELLE PENSJONSORDNINGER
 
 ## Scope
 
@@ -100,31 +102,11 @@ Velg den som passer for det du skal sende inn
         "id": "urn:altinn:resource"
       },
       {
-        "value": "ske-innrapportering-internasjonal-rapportering",
+        "value": "ske-innrapportering-digital-plattforminformasjon",
         "id": "urn:altinn:resource"
       },
       {
         "value": "ske-innrapportering-finansprodukter",
-        "id": "urn:altinn:resource"
-      },
-      {
-        "value": "ske-innrapportering-innskudd-utlaan-renter",
-        "id": "urn:altinn:resource"
-      },
-      {
-        "value": "ske-innrapportering-skattepliktig-kundeutbytte",
-        "id": "urn:altinn:resource"
-      },
-      {
-        "value": "ske-innrapportering-verdipapirfond",
-        "id": "urn:altinn:resource"
-      },
-      {
-        "value": "ske-innrapportering-skadeforsikring",
-        "id": "urn:altinn:resource"
-      },
-      {
-        "value": "ske-innrapportering-livsforsikring",
         "id": "urn:altinn:resource"
       },
       {
@@ -133,6 +115,34 @@ Velg den som passer for det du skal sende inn
       },
       {
         "value": "ske-innrapportering-individuelle-pensjonsordninger",
+        "id": "urn:altinn:resource"
+      },
+      {
+        "value": "ske-innrapportering-innskudd-utlaan-renter",
+        "id": "urn:altinn:resource"
+      },
+      {
+        "value": "ske-innrapportering-internasjonal-rapportering",
+        "id": "urn:altinn:resource"
+      },
+      {
+        "value": "ske-innrapportering-livsforsikring",
+        "id": "urn:altinn:resource"
+      },
+      {
+        "value": "ske-innrapportering-carf-nasjonalt",
+        "id": "urn:altinn:resource"
+      },
+      {
+        "value": "ske-innrapportering-skadeforsikring",
+        "id": "urn:altinn:resource"
+      },
+      {
+        "value": "ske-innrapportering-skattepliktig-kundeutbytte",
+        "id": "urn:altinn:resource"
+      },
+      {
+        "value": "ske-innrapportering-verdipapirfond",
         "id": "urn:altinn:resource"
       }
     ]
@@ -399,9 +409,15 @@ Informasjonsmodeller finnes i dokumentasjonen til de respektive ordningene:
 
 - [AKSJESPAREKONTO](innrapportering-aksjesparekonto?tab=Informasjonsmodell)
 - [BOLIGSPARING UNGDOM](innrapportering-bsu?tab=Informasjonsmodell)
-- [INTERNASJONAL RAPPORTERING](innrapportering-internasjonalrapportering?tab=Informasjonsmodell)
+- [DIGITAL PLATTFORMINFORMASJON](https://www.skatteetaten.no/bedrift-og-organisasjon/rapportering-og-bransjer/tredjepartsopplysninger/andre-bransjer/digital-plattforminformasjon-dpi/formater-og-tekniske-spesifikasjoner/)
 - [FINANSPRODUKTER](innrapportering-finansprodukter?tab=Informasjonsmodell)
+- [FONDSKONTO](innrapportering-fondskonto?tab=Informasjonsmodell)
+- [INDIVIDUELLE PENSJONSORDNINGER](innrapportering-individuellepensjonsordninger?tab=Informasjonsmodell)
 - [INNSKUDD, UTLAAN OG RENTER](innrapportering-innskuddutlaanrenter?tab=Informasjonsmodell)
+- [INTERNASJONAL RAPPORTERING](innrapportering-internasjonalrapportering?tab=Informasjonsmodell)
+- [KRYPTOEIENDELER (CARF)](https://www.skatteetaten.no/bedrift-og-organisasjon/rapportering-og-bransjer/tredjepartsopplysninger/bank-finans-og-forsikring/kryptoeiendeler-carf/formater-og-tekniske-spesifikasjoner/)
+- [LIVSFORSIKRING](innrapportering-livsforsikring?tab=Informasjonsmodell)
+- [SKADEFORSIKRING](innrapportering-skadeforsikring?tab=Informasjonsmodell)
 - [SKATTEPLIKTIG KUNDEUTBYTTE](innrapportering-skattepliktigkundeutbytte?tab=Informasjonsmodell)
 - [VERDIPAPIRFOND](innrapportering-verdipapirfond?tab=Informasjonsmodell)
 - [VERDIPAPIRFONDSHISTORIKK](innrapportering-verdipapirfondshistorikk?tab=Informasjonsmodell)
