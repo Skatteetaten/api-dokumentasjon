@@ -63,7 +63,6 @@ Liste over støttede ressurser / dialogtyper:
  - ske-kildeskatt-renter-royalty-leie
  - ske-kildeskatt-utbytte
  - ske-skattekort
- - ske-skattekort-a0282
  - ske-skattekort-til-arbeidsgiver
  - ske-skattekort-utenlandsk-arbeidstaker
  - ske-skattemessig-bostedsbekreftelse
