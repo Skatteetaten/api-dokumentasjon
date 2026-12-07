@@ -154,7 +154,7 @@ med eventuell næringsspesifikasjon sendes inn for. Det er ikke ensbetydende med
 dokumentert her. Eksempelvis kan en regnskapsfører være den som leverer inn skattemeldingen
 på vegne av den skattepliktige. For selskaper representerer daglig leder eller styreleder den skattepliktige enheten.
 
-Følgende figur gir en en overordnet flyt med aktører og komponenter for innsending av skattemelding med næringsspesifikasjon:
+Følgende figur gir en overordnet flyt med aktører og komponenter for innsending av skattemelding med næringsspesifikasjon:
 
 [![Overordnet løsningsoversikt](../../../static/download/skattemeldingupersonlig/Komponentoversikt%20skattemelding%20næring%20for%20SBS.png)](../../../static/download/skattemeldingupersonlig/Komponentoversikt%20skattemelding%20næring%20for%20SBS.png)
 <br/> _Overordnet løsningsoversikt for innrapportering av skattemelding med næringsspesifikasjon fra sluttbrukersystem._
