@@ -10,7 +10,7 @@ last_updated: Mar 10, 2026
 hide_table_of_contents: true
 ---
 
-<Summary>Tjenesten leverer informasjon som fremkommer i skattemelding for en person.</Summary>
+<Summary>Tjenesten leverer informasjon som fremkommer i skattemelding for en person. Tjenester for å sende inn skattemeldingen finner du på <a href="https://skatteetaten.github.io/api-dokumentasjon/anvendelsesomraader/skattemelding/skattemelding-introduksjon">Skattemeldingen</a>.</Summary>
 
 <Tabs underline={true}>
 <TabItem headerText="Om tjenesten" itemKey="itemKey-1" default>
