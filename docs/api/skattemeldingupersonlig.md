@@ -9,7 +9,7 @@ keywords: [selvangivelse, skattemelding, SummertSkattegrunnlag, inntekt, formue]
 last_updated: Mar 10, 2026
 hide_table_of_contents: true
 ---
-<Summary>Tjenesten leverer opplysninger som fremkommer i skattemeldingen for en virksomhet.</Summary>
+<Summary>Tjenesten leverer opplysninger som fremkommer i skattemeldingen for en virksomhet. Tjenester for å sende inn skattemeldingen finner du på <a href="https://skatteetaten.github.io/api-dokumentasjon/anvendelsesomraader/skattemelding/skattemelding-introduksjon">Skattemeldingen</a></Summary>
 
 <Tabs underline={true}>
 <TabItem headerText="Om tjenesten" itemKey="itemKey-1" default>
