@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, Boligselskap ]
 keywords: [ grunnlagsdata ]
-last_updated: Apr 29, 2024
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -88,10 +88,16 @@ URL-er til API-et, beskrivelsen av parameterne, endepunkter og respons ligger i 
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av tredjepartsopplysninger for boligselskap har to endepunkter
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Mottar tredjepartsopplysninger for boligselskap. Ett kall mot API-et er en rapportering for en
+API-et for innrapportering av tredjepartsopplysninger for boligselskap har følgende endepunkter
+
+* __`POST /v2/{inntektsaar}`__: Mottar tredjepartsopplysninger for boligselskap. Ett kall mot API-et er en rapportering for en
   person gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut ett spesifikt dokument knyttet til en forsendelse i dialogporten
 
 API-et validerer mottatte data mot JSON schema beskrevet på SwaggerHub. Se [feilkoder](innrapportering-boligselskap?tab=Feilkoder) for
@@ -115,13 +121,120 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringboligselskap.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": [
+      {
+        "oppgavegiversLeveranseReferanse": "Leveranse-1",
+        "inntektsaar": 2023,
+        "oppgavegiver": {
+          "organisasjonsnummer": "932061899",
+          "kontaktinformasjon": {
+            "navn": "Realt Testutvikling",
+            "telefonnummer": "00000000",
+            "varselEpostadresse": "anonym.varsel@skatteetaten.no",
+            "varselSmsMobilnummer": "00000000"
+          }
+        },
+        "boligselskapFormaal": "bolig",
+        "oppgaveoppsummering": {
+          "antallOppgaver": 2,
+          "sumAndelLikningsverdiBoenhet": 70000,
+          "sumAndelSkattepliktigeInntekter": 2500,
+          "sumAndelFradragsberettigedeKostnader": 0,
+          "sumAndelFormue": 1500,
+          "sumAndelGjeld": 39500
+        },
+        "leveransetype": "ordinaer",
+        "kildesystem": "SBS-1",
+        "oppgave": [
+          {
+            "oppgaveeier": {
+              "foedselsnummer": "00000000000",
+              "navn": "LJILJANA BORLAUG"
+            },
+            "eiertid": {
+              "start": "0101",
+              "slutt": "3112"
+            },
+            "eierandel": {
+              "eierandelTeller": 2,
+              "eierandelNevner": 10
+            },
+            "boenhet": {
+              "aksjeboenhetsnummer": 11,
+              "kommunenummer": "0301",
+              "bolignummer": "U1111",
+              "gatenavnOgHusnummer": "Øvre Sveig 799 Å"
+            },
+            "bruksoverlatt": false,
+            "andelLikningsverdiBoenhet": 20000,
+            "andelSkattepliktigeInntekter": 1000,
+            "andelFradragsberettigedeKostnader": 1500,
+            "andelFormue": 135183,
+            "andelGjeld": 6500
+          },
+          {
+            "oppgaveeier": {
+              "foedselsnummer": "00000000000",
+              "navn": "ODD TORE JOSEPH"
+            },
+            "eiertid": {
+              "start": "0101",
+              "slutt": "3112"
+            },
+            "eierandel": {
+              "eierandelTeller": 8,
+              "eierandelNevner": 10
+            },
+            "boenhet": {
+              "aksjeboenhetsnummer": 11,
+              "kommunenummer": "0301",
+              "bolignummer": "U1111",
+              "gatenavnOgHusnummer": "Øvre Sveig 799 Å"
+            },
+            "bruksoverlatt": false,
+            "andelLikningsverdiBoenhet": 50000,
+            "andelSkattepliktigeInntekter": 1500,
+            "andelFradragsberettigedeKostnader": 0,
+            "andelFormue": 540731,
+            "andelGjeld": 33000
+          }
+        ],
+        "sletteoppgave": []
+      }
+    ]
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request URL
 
 ```
 https://innrapporteringboligselskap.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -211,7 +324,7 @@ https://innrapporteringboligselskap.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {

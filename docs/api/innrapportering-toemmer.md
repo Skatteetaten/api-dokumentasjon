@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, primærnæring, primaernaering, toemmer, tømmer ]
 keywords: [ grunnlagsdata ]
-last_updated: Sep 3, 2025
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -85,10 +85,16 @@ URL-er til API-et, beskrivelsen av parameterne, endepunkter og respons ligger i 
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering for tømmer har to endepunkter
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Mottar tredjepartsopplysninger om tømmer. Et kall mot API-et er en rapportering for en
+API-et for innrapportering for tømmer har følgende endepunkter
+
+* __`POST /v2/{inntektsaar}`__: Mottar tredjepartsopplysninger om tømmer. Et kall mot API-et er en rapportering for en
   organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut ett spesifikt dokument knyttet til en forsendelse i dialogporten
 
 API-et validerer mottatte data mot JSON schema beskrevet på SwaggerHub. Se [feilkoder](innrapportering-toemmer?tab=Feilkoder) for
@@ -112,13 +118,98 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringprimaernaeringtoemmer.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "kildesystem": "Kildesystem versjon 2.0.5",
+      "inntektsaar": 2024,
+      "oppgavegiversLeveranseReferanse": "REF_2025_1",
+      "leveransetype": "ordinaer",
+      "oppgavegiver": {
+        "organisasjonsnummer": "987564321",
+        "kontaktinformasjon": {
+          "navn": "Kari Kontakt",
+          "telefonnummer": "80080000",
+          "varselEpostadresse": "dummytest@skatteetaten.no",
+          "varselSmsMobilnummer": "43999123"
+        }
+      },
+      "oppgaveOppsummering": {
+        "antallOppgaver": 2,
+        "sumBeloep": "2300000.00"
+      },
+      "oppgaver": {
+        "oppgave": [
+          {
+            "produkt": "toemmer",
+            "beloep": "1200000.00",
+            "skogsfondskontonummer": "15011234",
+            "aGodskrevetSkogavgift": "50000",
+            "bGodskrevneTilskuddOgAndreInnbetalinger": "0",
+            "cUtbetaltTilFormaalMedSkattefordel": "0",
+            "dGodskrevneTilskuddTilFormaalMedSkattefordel": "0",
+            "eDriftstilskudd": "20000",
+            "fUtbetaltTilFormaalUtenSkattefordel": "0",
+            "gGodskrevneTilskuddTilFormaalUtenSkattefordel": "0",
+            "oppgaveeier": {
+              "organisasjonsnummer": "999991111",
+              "navn": "Hansens naturproduksjon"
+            },
+            "inngaaendeSaldo": "526000",
+            "utgaaendeSaldo": "526000"
+          },
+          {
+            "produkt": "toemmer",
+            "beloep": "1100000.00",
+            "skogsfondskontonummer": "15011234",
+            "aGodskrevetSkogavgift": "0.0",
+            "bGodskrevneTilskuddOgAndreInnbetalinger": "0",
+            "cUtbetaltTilFormaalMedSkattefordel": "0",
+            "dGodskrevneTilskuddTilFormaalMedSkattefordel": "0",
+            "eDriftstilskudd": "0",
+            "fUtbetaltTilFormaalUtenSkattefordel": "0",
+            "gGodskrevneTilskuddTilFormaalUtenSkattefordel": "0",
+            "oppgaveeier": {
+              "foedselsnummer": "31054552345",
+              "navn": "Jan Johansen"
+            },
+            "inngaaendeSaldo": "0",
+            "utgaaendeSaldo": "0"
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request URL
 
 ```
 https://innrapporteringprimaernaeringtoemmer.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -186,7 +277,7 @@ https://innrapporteringprimaernaeringtoemmer.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```JSON
 {

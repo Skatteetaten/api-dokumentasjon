@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, Boligsameie ]
 keywords: [ grunnlagsdata ]
-last_updated: Apr 29, 2024
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -88,10 +88,16 @@ URL-er til API-et, beskrivelsen av parameterne, endepunkter og respons ligger i 
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av tredjepartsopplysninger for boligsameie har to endepunkter
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Mottar tredjepartsopplysninger for boligsameie. Ett kall mot API-et er en rapportering for en
+API-et for innrapportering av tredjepartsopplysninger for boligsameie har følgende endepunkter
+
+* __`POST /v2/{inntektsaar}`__: Mottar tredjepartsopplysninger for boligsameie. Ett kall mot API-et er en rapportering for en
   person gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut ett spesifikt dokument knyttet til en forsendelse i dialogporten
 
 API-et validerer mottatte data mot JSON schema beskrevet på SwaggerHub. Se [feilkoder](innrapportering-boligsameie?tab=Feilkoder) for
@@ -115,13 +121,104 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringboligsameie.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "oppgavegiversLeveranseReferanse": "Leveranse-1",
+      "leveransetype": "ordinaer",
+      "oppgavegiver": {
+        "organisasjonsnummer": "819897522",
+        "kontaktinformasjon": {
+          "navn": "Realt Testutvikling",
+          "telefonnummer": "00000000",
+          "varselEpostadresse": "anonym.varsel@skatteetaten.no",
+          "varselSmsMobilnummer": "12345678"
+        }
+      },
+      "oppgaveoppsummering": {
+        "antallOppgaver": 2,
+        "sumAndelSkattepliktigeInntekter": 2249,
+        "sumAndelFradragsberettigedeKostnader": 2249,
+        "sumAndelFormue": 11888,
+        "sumAndelGjeld": 27709
+      },
+      "inntektsaar": 2023,
+      "kildesystem": "SBS-1",
+      "sletteoppgave": [],
+      "oppgave": [
+        {
+          "oppgaveeier": {
+            "organisasjonsnummer": "800877830",
+            "navn": "NØYTRALE FORURENSEDE SPISESTEDER AS"
+          },
+          "eiertid": {
+            "start": "0101",
+            "slutt": "3112"
+          },
+          "matrikkelnummer": {
+            "kommunenummer": "1554",
+            "bruksnummer": 227,
+            "gaardsnummer": 91,
+            "seksjonsnummer": 11
+          },
+          "andelSkattepliktigeInntekter": 1766,
+          "andelFradragsberettigedeKostnader": 1766,
+          "andelFormue": 9336,
+          "andelGjeld": 21761
+        },
+        {
+          "oppgaveeier": {
+            "foedselsnummer": "00000000000",
+            "navn": "ALLA STIE"
+          },
+          "eiertid": {
+            "start": "0101",
+            "slutt": "3112"
+          },
+          "matrikkelnummer": {
+            "kommunenummer": "1554",
+            "bruksnummer": 227,
+            "gaardsnummer": 91,
+            "seksjonsnummer": 30
+          },
+          "andelSkattepliktigeInntekter": 483,
+          "andelFradragsberettigedeKostnader": 483,
+          "andelFormue": 2552,
+          "andelGjeld": 5948
+        }
+      ]
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request URL
 
 ```
 https://innrapporteringboligsameie.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -195,7 +292,7 @@ https://innrapporteringboligsameie.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {

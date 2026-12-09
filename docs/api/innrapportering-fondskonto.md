@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, fondskonto, fond ]
 keywords: [ grunnlagsdata ]
-last_updated: Sep 8, 2025
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -85,10 +85,16 @@ URL-er til API-et, beskrivelsen av parameterne, endepunkter og respons ligger i 
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering for fondskonto har to endepunkter
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Mottar tredjepartsopplysninger om fondskonto. Et kall mot API-et er en rapportering for en
+API-et for innrapportering for fondskonto har følgende endepunkter
+
+* __`POST /v2/{inntektsaar}`__: Mottar tredjepartsopplysninger om fondskonto. Et kall mot API-et er en rapportering for en
   organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut ett spesifikt dokument knyttet til en forsendelse i dialogporten
 
 API-et validerer mottatte data mot JSON schema beskrevet på SwaggerHub. Se [feilkoder](innrapportering-fondskonto?tab=Feilkoder) for
@@ -112,13 +118,218 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringfondskonto.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "kildesystem": "Kildesystemet v2.0.5",
+      "oppgavegiver": {
+        "organisasjonsnummer": "314246624",
+        "kontaktinformasjon": {
+          "navn": "Kari Kontakt",
+          "telefonnummer": "80080000",
+          "varselEpostadresse": "kontakt@frivilligorganisasjon.no",
+          "varselSmsMobilnummer": "80080000"
+        }
+      },
+      "inntektsaar": 2024,
+      "oppgavegiversLeveranseReferanse": "EksternReferanse_2013_1",
+      "leveransetype": "ordinaer",
+      "oppgave": [
+        {
+          "oppgaveeier": {
+            "person": {
+              "foedselsnummer": "01234567890",
+              "bostedsland": "NO",
+              "fornavn": "Ole",
+              "mellomnavn": "Grunnar",
+              "etternavn": "Olsen",
+              "foedselsdato": "1990-01-02"
+            },
+            "alternativIdentifikator": "alternativ identifikator",
+            "adresse": {
+              "adresseStrukturert": {
+                "adressenavn": "adressenavn",
+                "adressenummer": "adressenummer",
+                "bygning": "bygning",
+                "boenhet": "boenhet",
+                "etasje": "etasje",
+                "distriktsnavn": "distriktsnavn",
+                "postboks": "postboks",
+                "postkode": "postkode",
+                "byEllerStedsnavn": "byEllerStedsnavn",
+                "administrativEnhet": "administrativEnhet",
+                "adresseTekstForUtskrift": "adresseTekstForUtskrift"
+              },
+              "landkode": "UK",
+              "adresseBrukstype": "bosted"
+            },
+            "internasjonalIdentifikator": {
+              "identifikator": "Identifikator",
+              "identifikatortype": "TIN",
+              "utstedtAvLand": "ZZ"
+            }
+          },
+          "reellRettighetshaver": [],
+          "fondskonto": {
+            "kontonummer": "12345678901",
+            "kontonummertype": "IBAN",
+            "saldo": "10.0",
+            "forsikringsandel": "20.0",
+            "aksjeandel": "30.0",
+            "skjermingsgrunnlag": "40.0",
+            "ubenyttetSkjermingsfradragTilFremfoering": "50",
+            "innskuttKapital": "60.0",
+            "faktiskUttak": "70.0",
+            "skattefrittUttak": "80.0",
+            "anvendtSkjerming": "90.0",
+            "returprovisjon": "100",
+            "forvaltningskostnad": "110",
+            "skattepliktigGevinstTapAksjedel": "120.0",
+            "skattepliktigGevinstTapRentedel": "130.0",
+            "formuesverdiKontantdel": "140.0",
+            "formuesverdiAksjedel": "150.0",
+            "spesifiktForAar": {
+              "andelFraOgMed20221006": {
+                "skattepliktigGevinstTapAksjedel": "150.0"
+              }
+            }
+          },
+          "produkt": [
+            {
+              "produkttype": "Produkttype 1",
+              "navn": "Navn",
+              "antall": "100.0",
+              "formuesverdi": "200.0",
+              "isin": "ISIN12345678"
+            },
+            {
+              "produkttype": "Produkttype 2",
+              "navn": "Navn",
+              "antall": "100.0",
+              "formuesverdi": "200.0",
+              "isin": "ISIN12345678"
+            }
+          ],
+          "disponent": [
+            {
+              "person": {
+                "foedselsnummer": "01234567890",
+                "fornavn": "Ole",
+                "mellomnavn": "Grunnar",
+                "etternavn": "Olsen",
+                "foedselsdato": "1990-01-02"
+              },
+              "internasjonalIdentifikator": {
+                "identifikator": "Identifikator",
+                "identifikatortype": "TIN",
+                "utstedtAvLand": "ZZ"
+              },
+              "adresse": {
+                "adresseStrukturert": {
+                  "adressenavn": "adressenavn",
+                  "adressenummer": "adressenummer",
+                  "bygning": "bygning",
+                  "boenhet": "boenhet",
+                  "etasje": "etasje",
+                  "distriktsnavn": "distriktsnavn",
+                  "postboks": "postboks",
+                  "postkode": "postkode",
+                  "byEllerStedsnavn": "byEllerStedsnavn",
+                  "administrativEnhet": "administrativEnhet",
+                  "adresseTekstForUtskrift": "adresseTekstForUtskrift"
+                },
+                "landkode": "SE",
+                "adresseBrukstype": "bosted"
+              }
+            },
+            {
+              "organisasjon": {
+                "organisasjonsnummer": "987654322",
+                "organisasjonsnavn": "Bedrift AS"
+              },
+              "internasjonalIdentifikator": {
+                "identifikator": "Identifikator",
+                "identifikatortype": "TIN",
+                "utstedtAvLand": "ZZ"
+              },
+              "adresse": {
+                "adresseStrukturert": {
+                  "adressenavn": "adressenavn",
+                  "adressenummer": "adressenummer",
+                  "bygning": "bygning",
+                  "boenhet": "boenhet",
+                  "etasje": "etasje",
+                  "distriktsnavn": "distriktsnavn",
+                  "postboks": "postboks",
+                  "postkode": "postkode",
+                  "byEllerStedsnavn": "byEllerStedsnavn",
+                  "administrativEnhet": "administrativEnhet",
+                  "adresseTekstForUtskrift": "adresseTekstForUtskrift"
+                },
+                "landkode": "SE",
+                "adresseBrukstype": "bosted"
+              }
+            }
+          ]
+        }
+      ],
+      "sletteoppgave": [
+        {
+          "oppgaveeierFoedselsnummer": "01234567890",
+          "oppgaveeierAlternativIdentifikator": "Ole Olsen",
+          "kontonummer": "Kontonummer1"
+        },
+        {
+          "oppgaveeierFoedselsnummer": "01234567891",
+          "oppgaveeierAlternativIdentifikator": "Kari Nordmann",
+          "kontonummer": "Kontonummer2"
+        }
+      ],
+      "oppgaveoppsummering": {
+        "antallOppgaver": 1,
+        "sumFaktiskUttak": "70.0",
+        "sumAnvendtSkjerming": "90.0",
+        "sumSkattepliktigGevinstTapAksjedel": "120.0",
+        "sumFormuesverdiKontantdel": "140.0",
+        "sumSaldo": "10.0",
+        "sumSkjermingsgrunnlag": "40.0",
+        "sumInnskuttKapital": "60.0",
+        "sumSkattefrittUttak": "80.0",
+        "sumSkattepliktigGevinstTapRentedel": "130.0",
+        "sumFormuesverdiAksjedel": "150.0"
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request URL
 
 ```
 https://innrapporteringfondskonto.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -295,7 +506,7 @@ https://innrapporteringfondskonto.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```JSON
 {

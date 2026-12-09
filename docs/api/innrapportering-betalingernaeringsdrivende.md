@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, betalingernaeringsdrivende, betalinger, selvstendige, naeringsdrivende ]
 keywords: [ grunnlagsdata ]
-last_updated: Apr 29, 2024
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -87,10 +87,16 @@ URL-er til API-et, beskrivelsen av parameterne, endepunkter og respons ligger i 
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av innskudd, utlån og renter har to endepunkter:
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Mottar tredjepartsopplysninger om betalinger til selvstendig næringsdrivende. Et kall mot API-et
+API-et for innrapportering av innskudd, utlån og renter har følgende endepunkter:
+
+* __`POST /v2/{inntektsaar}`__: Mottar tredjepartsopplysninger om betalinger til selvstendig næringsdrivende. Et kall mot API-et
   sender inn rapportering om betalinger til selvstendig næringsdrivende for én oppgavegiver på et gitt inntektsår. Maksimal størrelse på request body er 10 mb.
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut ett spesifikt dokument knyttet til en forsendelse i dialogporten
 
 API-et validerer mottatte data mot JSON schema beskrevet på SwaggerHub.
@@ -115,13 +121,74 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringbetalingernaeringsdrivende.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "inntektsaar": 2023,
+      "oppgavegiver": {
+        "organisasjonsnummer": "212918172",
+        "kontaktinformasjon": {
+          "navn": "Kari Kontakt",
+          "telefonnummer": "80080000",
+          "varselEpostadresse": "kontakt@regnskap.no",
+          "varselSmsMobilnummer": "80080000"
+        }
+      },
+      "leveransetype": "ordinaer",
+      "kildesystem": "Kildesystemet v2.0.5",
+      "oppgavegiversLeveransereferanse": "EksternReferanse_2013_1",
+      "oppgave": [
+        {
+          "oppgaveeier": {
+            "foedselsnummer": "12345678910",
+            "navn": "Ola Nordmann"
+          },
+          "betaltBeloep": 7500
+        },
+        {
+          "oppgaveeier": {
+            "organisasjonsnummer": "123456789",
+            "navn": "Bedriften A/S"
+          },
+          "betaltBeloep": 2500
+        }
+      ],
+      "oppgaveoppsummering": {
+        "antallOppgaver": 2,
+        "sumBetaltBeloep": 10000
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request URL
 
 ```
 https://innrapporteringbetalingernaeringsdrivende.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -165,7 +232,7 @@ https://innrapporteringbetalingernaeringsdrivende.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {

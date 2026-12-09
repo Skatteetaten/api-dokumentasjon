@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, innskuddutlaanrenter, innskudd, utlån, renter, finans ]
 keywords: [ grunnlagsdata ]
-last_updated: Apr 29, 2024
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -85,10 +85,16 @@ URL-er til API-et, beskrivelsen av parameterne, endepunkter og respons ligger i 
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av innskudd, utlån og renter har to endepunkter:
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Mottar tredjepartsopplysninger om innskudd, utlån og renter. Et kall mot API-et sender inn
+API-et for innrapportering av innskudd, utlån og renter har følgende endepunkter:
+
+* __`POST /v2/{inntektsaar}`__: Mottar tredjepartsopplysninger om innskudd, utlån og renter. Et kall mot API-et sender inn
   rapportering av innskudd, utlån og renter for én oppgavegiver på et gitt inntektsår. Maksimal størrelse på request body er 10 mb.
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut ett spesifikt dokument knyttet til en forsendelse i dialogporten
 
 API-et validerer mottatte data mot JSON schema beskrevet på SwaggerHub.
@@ -113,13 +119,189 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringinnskuddutlaanrenter.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "kildesystem": "Kildesystemet v2.0.5",
+      "oppgavegiver": {
+        "organisasjonsnummer": "310218480",
+        "kontaktinformasjon": {
+          "navn": "Kari Kontakt",
+          "telefonnummer": "80080000",
+          "varselEpostadresse": "kontakt@eksempelbanken.no",
+          "varselSmsMobilnummer": "43999123"
+        }
+      },
+      "inntektsaar": 2023,
+      "oppgavegiversLeveranseReferanse": "2013_1",
+      "leveransetype": "ordinaer",
+      "presentasjonsnavn": "presentasjonsnavn",
+      "oppgave": [
+        {
+          "oppgaveeier": {
+            "person": {
+              "foedselsnummer": "25044552222",
+              "fornavn": "Ola",
+              "etternavn": "Nordmann"
+            },
+            "sektorkode": "8500"
+          },
+          "kontonummer": "20130000100",
+          "skattekontoEgnethet": "1",
+          "innskudd": 50569,
+          "renter": {
+            "opptjenteRenter": 221
+          },
+          "kontotype": "innskuddskontoINok"
+        },
+        {
+          "oppgaveeier": {
+            "organisasjon": {
+              "organisasjonsnummer": "987012345",
+              "organisasjonsnavn": "Kontoeier AS"
+            }
+          },
+          "kontonummer": "201300002000",
+          "skattekontoEgnethet": "0",
+          "utlaan": 0,
+          "innskudd": 5000,
+          "renter": {
+            "opptjenteRenter": 200,
+            "paaloepteRenter": 0
+          },
+          "kontotype": "laanekontoINok"
+        },
+        {
+          "oppgaveeier": {
+            "organisasjon": {
+              "organisasjonsnummer": "000000000",
+              "organisasjonsnavn": "Forreningen"
+            },
+            "alternativIdentifikator": "InterntKundennummer123456",
+            "sektorkode": "7000"
+          },
+          "kontonummer": "201300003000",
+          "innskudd": 4500,
+          "renter": {
+            "opptjenteRenter": 3
+          },
+          "kontotype": "innskuddskontoINok",
+          "disponent": [
+            {
+              "person": {
+                "foedselsnummer": "17046594876",
+                "fornavn": "Jens",
+                "etternavn": "Hansen"
+              }
+            }
+          ]
+        },
+        {
+          "oppgaveeier": {
+            "person": {
+              "foedselsnummer": "12056700000",
+              "fornavn": "Jonas",
+              "mellomnavn": "August",
+              "etternavn": "Svensson"
+            },
+            "adresse": {
+              "landkode": "SE",
+              "adresseStrukturert": {
+                "adressenavn": "Hasselgatan 27",
+                "postkode": "61433",
+                "byEllerStedsnavn": "Söderköping",
+                "adresseTekstForUtskrift": "Utskrift"
+              }
+            },
+            "sektorkode": "9000"
+          },
+          "kontonummer": "20130000400",
+          "utlaan": 1000,
+          "innskudd": 45687,
+          "renter": {
+            "opptjenteRenter": 3,
+            "paaloepteRenter": 50
+          },
+          "kontotype": "laanekontoINok"
+        },
+        {
+          "oppgaveeier": {
+            "organisasjon": {
+              "organisasjonsnummer": "000000000",
+              "organisasjonsnavn": "Garfield Street Auto Ltd"
+            },
+            "internasjonalIdentifikator": {
+              "identifikator": "900-70-0000",
+              "identifikatortype": "TIN",
+              "utstedtAvLand": "US"
+            },
+            "adresse": {
+              "landkode": "US",
+              "adresseStrukturert": {
+                "postboks": "POB 65502",
+                "postkode": "85728",
+                "byEllerStedsnavn": "TUCSON AZ",
+                "adresseTekstForUtskrift": "Utskrift"
+              }
+            },
+            "sektorkode": "9000"
+          },
+          "kontonummer": "00501300005000",
+          "utlaan": 0,
+          "innskudd": 50000000,
+          "renter": {
+            "opptjenteRenter": 150000,
+            "paaloepteRenter": 0
+          },
+          "kontotype": "innskuddskontoIUtenlandskValuta",
+          "valutakode": "USD",
+          "innskuddIAnnenValuta": 6250000,
+          "renteinntektIAnnenValuta": 18750
+        }
+      ],
+      "oppgaveoppsummering": {
+        "antallOppgaver": 5,
+        "sumInnskudd": 50105756,
+        "sumUtlaan": 1000,
+        "sumOpptjenteRenter": 150427,
+        "sumPaaloepteRenter": 50,
+        "sumBetalteMisligholdteRenter": 0,
+        "sumTilbakebetalteMisligholdteRenter": 0,
+        "sumSkattepliktigGevinst": 0,
+        "sumFradragsberettigetTap": 0
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request URL
 
 ```
 https://innrapporteringinnskuddutlaanrenter.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -278,7 +460,7 @@ https://innrapporteringinnskuddutlaanrenter.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {

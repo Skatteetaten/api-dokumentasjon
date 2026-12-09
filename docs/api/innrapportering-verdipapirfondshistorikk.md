@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, verdipapirfond, historikk, tredjepartsopplysninger ]
 keywords: [ grunnlagsdata ]
-last_updated: Sep 01, 2025
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -85,10 +85,16 @@ URL-er til API-et, beskrivelse av parametere, endepunkter og respons ligger i Op
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av verdipapirfondshistorikk har to endepunkter
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Mottar tredjepartsopplysninger om verdipapirfondshistorikk. Et kall mot API-et er en rapportering for en
+API-et for innrapportering av verdipapirfondshistorikk har følgende endepunkter
+
+* __`POST /v2/{inntektsaar}`__: Mottar tredjepartsopplysninger om verdipapirfondshistorikk. Et kall mot API-et er en rapportering for en
   organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut et spesifikt dokument knyttet til en forsendelse i dialogporten
 
 API-et validerer mottatte data mot JSON schema beskrevet på SwaggerHub.
@@ -113,13 +119,229 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringverdipapirfondshistorikk.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "kildesystem": "Verdipapirfondsystemet v1.0.5",
+      "oppgavegiver": {
+        "organisasjonsnummer": "310457752",
+        "kontaktinformasjon": {
+          "navn": "Kari Kontakt",
+          "telefonnummer": "80080000",
+          "varselEpostadresse": "investor@skatteetaten.no",
+          "varselSmsMobilnummer": "80080000"
+        }
+      },
+      "inntektsaar": 2024,
+      "oppgavegiversLeveranseReferanse": "egengenerertLeveransereferanse",
+      "leveransetype": "ordinaer",
+      "oppgave": [
+        {
+          "oppgaveeier": {
+            "person": {
+              "foedselsnummer": "01234567890",
+              "fornavn": "Andels",
+              "mellomnavn": "En",
+              "etternavn": "Eier",
+              "foedselsdato": "1990-01-01",
+              "bostedsland": [
+                "NO"
+              ]
+            },
+            "alternativIdentifikator": "0123456789",
+            "internasjonalIdentifikator": {
+              "identifikator": "0123456789",
+              "identifikatortype": "GIIN",
+              "utstedtAvLand": "NO"
+            },
+            "adresse": {
+              "landkode": "NO",
+              "adresseStrukturert": {
+                "adressenavn": "Main Street",
+                "adressenummer": "42B",
+                "bygning": "Block A",
+                "boenhet": "Unit 5",
+                "etasje": "3",
+                "distriktsnavn": "Downtown",
+                "postboks": "1234",
+                "postkode": "56789",
+                "byEllerStedsnavn": "Springfield",
+                "administrativEnhet": "Region X",
+                "adresseTekstForUtskrift": "Main Street 42B, 3rd floor, Springfield"
+              },
+              "adresseBrukstype": "forretningsadresse"
+            }
+          },
+          "erForeningskonto": true,
+          "fondetsOrganisasjonsnummer": "888888888",
+          "fondetsNavn": "Kombinasjonsfondet AS",
+          "fondetsIsin": "NO1200000009",
+          "fondstype": "verdipapirfond",
+          "historiskBeholdning": {
+            "antallAndeler": "100"
+          },
+          "historiskErverv": [
+            {
+              "ervervsid": "4100",
+              "ervervstidspunkt": "2015-02-01T12:30:47+01:00",
+              "inngangsverdi": "1000",
+              "akkumulertRisk": "0",
+              "ubenyttetSkjermingsfradragTilFremfoering": "20.00",
+              "ervervstype": "kjoep",
+              "antallAndelerVedUtgangenAvAaret": "10",
+              "aksjeandelPaaErvervstidspunkt": "100"
+            },
+            {
+              "ervervsid": "4100",
+              "ervervstidspunkt": "2015-02-01T12:30:47+01:00",
+              "inngangsverdi": "1000",
+              "akkumulertRisk": "0",
+              "ubenyttetSkjermingsfradragTilFremfoering": "20.00",
+              "ervervstype": "kjoep",
+              "antallAndelerVedUtgangenAvAaret": "10",
+              "aksjeandelPaaErvervstidspunkt": "100"
+            },
+            {
+              "ervervsid": "4100",
+              "ervervstidspunkt": "2015-02-01T12:30:47+01:00",
+              "inngangsverdi": "1000",
+              "akkumulertRisk": "0",
+              "ubenyttetSkjermingsfradragTilFremfoering": "20.00",
+              "ervervstype": "kjoep",
+              "antallAndelerVedUtgangenAvAaret": "10",
+              "aksjeandelPaaErvervstidspunkt": "100"
+            },
+            {
+              "ervervsid": "4100",
+              "ervervstidspunkt": "2015-02-01T12:30:47+01:00",
+              "inngangsverdi": "1000",
+              "akkumulertRisk": "0",
+              "ubenyttetSkjermingsfradragTilFremfoering": "20.00",
+              "ervervstype": "kjoep",
+              "antallAndelerVedUtgangenAvAaret": "10",
+              "aksjeandelPaaErvervstidspunkt": "100"
+            },
+            {
+              "ervervsid": "4100",
+              "ervervstidspunkt": "2015-02-01T12:30:47+01:00",
+              "inngangsverdi": "1000",
+              "akkumulertRisk": "0",
+              "ubenyttetSkjermingsfradragTilFremfoering": "20.00",
+              "ervervstype": "kjoep",
+              "antallAndelerVedUtgangenAvAaret": "10",
+              "aksjeandelPaaErvervstidspunkt": "100"
+            },
+            {
+              "ervervsid": "4100",
+              "ervervstidspunkt": "2015-02-01T12:30:47+01:00",
+              "inngangsverdi": "1000",
+              "akkumulertRisk": "0",
+              "ubenyttetSkjermingsfradragTilFremfoering": "20.00",
+              "ervervstype": "kjoep",
+              "antallAndelerVedUtgangenAvAaret": "10",
+              "aksjeandelPaaErvervstidspunkt": "100"
+            }
+          ],
+          "disponent": [
+            {
+              "person": {
+                "foedselsnummer": "01234567890",
+                "fornavn": "fornavn",
+                "mellomnavn": "mellomnavn",
+                "etternavn": "etternavn",
+                "foedselsdato": "2025-05-05"
+              },
+              "adresse": {
+                "landkode": "NO",
+                "adresseTekst": "oipfjasD",
+                "adresseBrukstype": "forretningsadresse"
+              }
+            },
+            {
+              "organisasjon": {
+                "organisasjonsnummer": "123456789",
+                "organisasjonsnavn": "fornavn"
+              },
+              "adresse": {
+                "landkode": "NO",
+                "adresseTekst": "oipfjasD",
+                "adresseBrukstype": "forretningsadresse"
+              }
+            }
+          ]
+        },
+        {
+          "oppgaveeier": {
+            "organisasjon": {
+              "organisasjonsnummer": "123456789",
+              "organisasjonsnavn": "navn"
+            },
+            "alternativIdentifikator": "iosafjasd",
+            "adresse": {
+              "landkode": "NO",
+              "adresseTekst": "oipfjasD",
+              "adresseBrukstype": "forretningsadresse"
+            }
+          },
+          "erForeningskonto": true,
+          "fondetsOrganisasjonsnummer": "888888888",
+          "fondetsNavn": "Rentefondet AS",
+          "fondetsIsin": "NO1500000009",
+          "fondstype": "verdipapirfond",
+          "historiskBeholdning": {
+            "antallAndeler": "100"
+          }
+        }
+      ],
+      "sletteoppgave": [
+        {
+          "oppgaveeierOrganisasjonsnummer": "123456789",
+          "oppgaveeierAlternativIdentifikator": "0123456789",
+          "fondetsIsin": "ABISFASJFSA1"
+        },
+        {
+          "oppgaveeierFoedselsnummer": "12345678910",
+          "oppgaveeierAlternativIdentifikator": "0123456789",
+          "fondetsIsin": "ABISFASJFSA1"
+        }
+      ],
+      "oppgaveoppsummering": {
+        "antallOppgaver": 2,
+        "sumBeholdningAntallAndeler": "0.0",
+        "sumErvervAntallAndelerVedUtgangenAvAaret": "100.0"
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request URL
 
 ```
 https://innrapporteringverdipapirfondshistorikk.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -318,7 +540,7 @@ https://innrapporteringverdipapirfondshistorikk.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {

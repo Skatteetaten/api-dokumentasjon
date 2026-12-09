@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, finansprodukter,  tredjepartsopplysninger]
 keywords: [ grunnlagsdata ]
-last_updated: Aug 29, 2025
+last_updated: Dec 03, 2026
 hide_table_of_contents: true
 ---
 
@@ -85,9 +85,15 @@ URL-er til API-et, beskrivelse av parametere, endepunkter og respons ligger i Op
 
 Nødvendige åpninger i en evt. brannmur er beskrevet [her](../om/sikkerhet.md)
 
-API-et for innrapportering av finansprodukter har to endepunkter
+**Nye integrasjoner skal bruke `POST /v2/{inntektsaar}`.** V2 krever
+`innsenderKontaktinformasjon` med navn og epost. Telefonnummer er valgfritt.
+Selve meldingen legges i feltet `melding`. Innsenderens kontaktinformasjon er
+adskilt fra oppgavegiverens kontaktinformasjon i leveransen.
 
-* __POST innsending__: Mottar tredjepartsopplysninger for finansprodukter. Et kall mot API-et er en rapportering for en organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb. 
+API-et for innrapportering av finansprodukter har følgende endepunkter
+
+* __`POST /v2/{inntektsaar}`__: Mottar tredjepartsopplysninger for finansprodukter. Et kall mot API-et er en rapportering for en organisasjon gitt av en oppgavegiver og som gjelder et inntektsår. Maksimal størrelse på request body er 10 mb.
+* __`POST /v1/{inntektsaar}`__: Innsending uten innsenderkontaktinformasjon for eksisterende integrasjoner.
 * __GET uthenting_dokument__: Henter ut et spesifikt dokument knyttet til en forsendelse i dialogporten
 
 API-et validerer mottatte data mot JSON schema beskrevet på SwaggerHub. Se [feilkoder](innrapportering-finansprodukter?tab=Feilkoder) for
@@ -111,13 +117,276 @@ Dette API-et er pt. ikke dokumentert i Felles datakatalog.
 
 ## Innsending
 
-### Eksempel på request URL
+### Innsending med v2 (anbefalt)
+
+Nye integrasjoner skal bruke v2-endepunktet.
+
+#### Eksempel på request URL
+
+```
+https://innrapporteringfinansprodukter.api.{env}.no/v2/{inntektsaar}
+```
+
+#### Eksempel på innsending
+
+```json
+{
+  "innsenderKontaktinformasjon": {
+    "navn": "Kari Kontakt",
+    "telefonnummer": "80080000",
+    "epost": "test@skatteetaten.no"
+  },
+  "melding": {
+    "leveranse": {
+      "kildesystem": "Kildesystemet v2.0.5",
+      "oppgavegiver": {
+        "organisasjonsnummer": "987546231",
+        "kontaktinformasjon": {
+          "navn": "Kari Kontaktperson",
+          "telefonnummer": "80080000",
+          "varselEpostadresse": "kari.kontaktperson@skatteetaten.no",
+          "varselSmsMobilnummer": "80080000"
+        }
+      },
+      "inntektsaar": 2024,
+      "oppgavegiversLeveranseReferanse": "EksternLeveranseRef12345",
+      "leveransetype": "ordinaer",
+      "oppgave": [
+        {
+          "oppgaveeier": {
+            "person": {
+              "foedselsnummer": "00000000000",
+              "fornavn": "Scott",
+              "etternavn": "Tiger",
+              "foedselsdato": "1980-05-10"
+            },
+            "alternativIdentifikator": "4545454545",
+            "internasjonalIdentifikator": {
+              "identifikator": "454-54-5454",
+              "identifikatortype": "TIN",
+              "utstedtAvLand": "US"
+            },
+            "adresse": {
+              "landkode": "NO",
+              "adresseStrukturert": {
+                "byEllerStedsnavn": "Oslo"
+              }
+            }
+          },
+          "konto": {
+            "kontonummer": "NO0014437946",
+            "kontonummertype": "ISIN",
+            "finansprodukt": [
+              {
+                "finansprodukttype": "aksjer",
+                "finansproduktnavn": "aksjeverden",
+                "antall": "77.0",
+                "formuesverdi": {
+                  "beloepINOK": "7700.0"
+                },
+                "gevinstEllerTap": {
+                  "skattepliktigGevinst": "12.0"
+                },
+                "anvendtSkjerming": "8.0",
+                "returprovisjon": {
+                  "beloepINOK": "25.5",
+                  "beloepIAnnenValuta": "2.5",
+                  "valutakode": "EUR"
+                },
+                "salgsvederlag": {
+                  "beloepINOK": "90.0"
+                }
+              },
+              {
+                "finansprodukttype": "aksjer",
+                "finansproduktnavn": "aksjeland",
+                "antall": "4.0",
+                "formuesverdi": {
+                  "beloepINOK": "100.0"
+                },
+                "gevinstEllerTap": {
+                  "fradragsberettigetTap": "90.0"
+                },
+                "salgsvederlag": {
+                  "beloepINOK": "20.0"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "oppgaveeier": {
+            "organisasjon": {
+              "organisasjonsnummer": "876542310",
+              "organisasjonsnavn": "INVESTOR AS"
+            }
+          },
+          "konto": {
+            "kontonummer": "420042004200",
+            "kontonummertype": "OBAN",
+            "finansprodukt": [
+              {
+                "finansprodukttype": "ETN",
+                "finansproduktnavn": "olje",
+                "finansproduktID": "NOOB80000WW4",
+                "finansproduktIDType": "ISIN",
+                "oppgavegiverErFinansproduktetsForvalter": false,
+                "antall": "1.0",
+                "formuesverdi": {
+                  "beloepINOK": "200000.1",
+                  "beloepIAnnenValuta": "31250.22",
+                  "valutakode": "USD"
+                },
+                "renteinntekt": {
+                  "beloepINOK": "10000.0",
+                  "beloepIAnnenValuta": "1562.51",
+                  "valutakode": "USD"
+                }
+              },
+              {
+                "finansprodukttype": "ETN",
+                "finansproduktnavn": "terminderivatet",
+                "oppgavegiverErFinansproduktetsForvalter": false,
+                "antall": "1.0",
+                "formuesverdi": {
+                  "beloepINOK": "200000.0",
+                  "beloepIAnnenValuta": "20000.0",
+                  "valutakode": "GBP"
+                },
+                "skattepliktigUtbytte": {
+                  "beloepINOK": "10000.0"
+                },
+                "utdeltUtbytte": {
+                  "beloepINOK": "11000.0"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "oppgaveeier": {
+            "person": {
+              "foedselsnummer": "30108512345",
+              "fornavn": "John",
+              "etternavn": "Normann",
+              "foedselsdato": "1985-10-30"
+            },
+            "internasjonalIdentifikator": {
+              "identifikator": "454-54-5545",
+              "identifikatortype": "TIN",
+              "utstedtAvLand": "US"
+            },
+            "adresse": {
+              "landkode": "NO",
+              "adresseStrukturert": {
+                "adressenavn": "Nevadaplassen",
+                "adressenummer": "1",
+                "postkode": "1212 Stedet",
+                "byEllerStedsnavn": "Stedet"
+              },
+              "adresseBrukstype": "virksomhet"
+            }
+          },
+          "konto": {
+            "kontonummer": "420042004201",
+            "kontonummertype": "OBAN",
+            "finansprodukt": [
+              {
+                "finansprodukttype": "ETN",
+                "finansproduktnavn": "bytteavtale1",
+                "oppgavegiverErFinansproduktetsForvalter": false,
+                "antall": "5.0",
+                "formuesverdi": {
+                  "beloepINOK": "100000.0",
+                  "beloepIAnnenValuta": "12067.86",
+                  "valutakode": "EUR"
+                },
+                "renteinntekt": {
+                  "beloepINOK": "35000.0",
+                  "beloepIAnnenValuta": "4223.75",
+                  "valutakode": "EUR"
+                },
+                "annenInntektEllerUtbetaling": {
+                  "beloepINOK": "35000.0",
+                  "beloepIAnnenValuta": "4223.75",
+                  "valutakode": "EUR"
+                },
+                "salgsvederlag": {
+                  "beloepINOK": "45000.0",
+                  "beloepIAnnenValuta": "5430.53",
+                  "valutakode": "EUR"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "oppgaveeier": {
+            "person": {
+              "foedselsnummer": "30108512345",
+              "fornavn": "John",
+              "etternavn": "Normann",
+              "foedselsdato": "1985-10-30"
+            },
+            "internasjonalIdentifikator": {
+              "identifikator": "454-54-5545",
+              "identifikatortype": "TIN",
+              "utstedtAvLand": "US"
+            },
+            "adresse": {
+              "landkode": "NO",
+              "adresseStrukturert": {
+                "adressenavn": "Nevadaplassen",
+                "adressenummer": "1",
+                "postkode": "1212 Stedet",
+                "byEllerStedsnavn": "Stedet"
+              },
+              "adresseBrukstype": "virksomhet"
+            }
+          },
+          "konto": {
+            "kontonummer": "420042008899",
+            "kontonummertype": "OBAN",
+            "finansprodukt": [
+              {
+                "finansprodukttype": "tegningsretter",
+                "finansproduktnavn": "knall",
+                "oppgavegiverErFinansproduktetsForvalter": false,
+                "antall": "2.0",
+                "formuesverdi": {
+                  "beloepINOK": "80000.0"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "oppgaveoppsummering": {
+        "antallOppgaver": 4,
+        "sumFormuesverdi": "587800.1",
+        "sumSkattepliktigUtbytte": "10000.0",
+        "sumRenteinntekt": "45000.0",
+        "sumAnnenInntektEllerUtbetaling": "35000.0",
+        "sumGevinst": "12.0",
+        "sumTap": "90.0",
+        "sumAnvendtSkjerming": "8.0",
+        "sumUtdeltUtbytte": "11000.0",
+        "sumSalgsvederlag": "45110.0"
+      }
+    }
+  }
+}
+```
+
+### Innsending med v1
+
+#### Eksempel på request URL
 
 ```
 https://innrapporteringfinansprodukter.api.{env}.no/v1/{inntektsaar}
 ```
 
-### JSON
+#### JSON
 
 #### Eksempel på innsending
 
@@ -363,7 +632,7 @@ https://innrapporteringfinansprodukter.api.{env}.no/v1/{inntektsaar}
 }
 ```
 
-#### Eksempel på respons
+#### Eksempel på respons (v2 og v1)
 
 ```json
 {
