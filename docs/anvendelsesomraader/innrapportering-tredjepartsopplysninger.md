@@ -58,6 +58,7 @@ Følgende API-er er tilgjengelige pr. nå:
 | [Innrapportering boligsameie API](../api/innrapportering-boligsameie.md)                                                                | :white_check_mark:  | :white_check_mark: |
 | [Innrapportering boligselskap API](../api/innrapportering-boligselskap.md)                                                              | :white_check_mark:  | :white_check_mark: |
 | [Innrapportering BSU API](../api/innrapportering-bsu.md)                                                                                | :white_check_mark:  | :white_check_mark: |
+| [Innrapportering digital plattforminformasjon (DPI)](../api/innrapportering-tpo-filmottak.md)                                 | :white_check_mark:  | :white_check_mark: |
 | [Innrapportering drosjetjenester API](../api/innrapportering-drosjetjenester.md)                                                        | :white_check_mark:  | :white_check_mark: |
 | [Innrapportering fagforeningskontingent API](../api/innrapportering-fagforeningskontingent.md)                                          | :white_check_mark:  | :white_check_mark: |
 | [Innrapportering finansprodukter API](../api/innrapportering-finansprodukter.md)                                                        | :white_check_mark:  | :white_check_mark: |
@@ -74,6 +75,7 @@ Følgende API-er er tilgjengelige pr. nå:
 | [Innrapportering kjøp fra primærnæring - melk API](../api/innrapportering-melk.md)                                                      | :white_check_mark:  | :white_check_mark: |
 | [Innrapportering kjøp fra primærnæring - slakt API](../api/innrapportering-slakt.md)                                                    | :white_check_mark:  | :white_check_mark: |
 | [Innrapportering kjøp fra primærnæring - toemmer API](../api/innrapportering-toemmer.md)                                                | :white_check_mark:  | :white_check_mark: |
+| [Innrapportering kryptoeiendeler (CARF)](../api/innrapportering-tpo-filmottak.md)                                 | :white_check_mark:  | :white_check_mark: |
 | [Innrapportering livsforsikringer API](../api/innrapportering-livsforsikring.md)                                                        | :white_check_mark:  | :white_check_mark: |
 | [Innrapportering overskuddsstrøm API](../api/innrapportering-overskuddsstroem.md)                                                       | :white_check_mark:  | :white_check_mark: |
 | [Innrapportering pass og stell av barn API](../api/innrapportering-passogstell.md)                                                      | :white_check_mark:  | :white_check_mark: |
