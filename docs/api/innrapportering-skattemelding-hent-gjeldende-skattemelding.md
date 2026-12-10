@@ -99,8 +99,5 @@ Den viktigste kilden til utover XSD-filene i seg selv vil være [veilederen for 
 
 Se [hvordan teste](../anvendelsesomraader/skattemelding/skattemelding-introduksjon?tab=Hvordan+teste) for veiledning og lenke til demoapplikasjoner for å teste integrasjonene mot Maskinporten, ID-Porten og Skatteetatens API-er for utfylling og innrapportering av skattemeldingen.
 
-### Opprett part for test av skattemeldingen
-Tjenesten `POST /api/skattemelding/v2/opprettpart/{inntektsaar}/{identifikator}` kan benyttes for å klargjøre en part som kan brukes for test av skattemeldingen. Se demoapplikasjonen [opprett part](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test/testdata/opprett_part.ipynb) for fremgangsmåte.
-
 </TabItem>
 </Tabs>

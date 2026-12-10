@@ -194,15 +194,47 @@ Dette gjør at det er mulig å validere skattemeldingen med næringsspesifikasjo
 Opplasting av skattedata til Altinn gjøres i en konvolutt som inneholder aktuelle dokumenter, dokumentreferanse,
 inntektsår og innsendingsinformasjon.
 
-Nedenfor beskrives de ulike XSD-filene overordnet. Versjonsnummeret er tatt bort fra filnavnet fordi disse revideres årlig
-som vi beskriver i [årsrevisjon av spesifikasjonene](skattemelding-introduksjon#årsrevisjon-av-spesifikasjonene).
+Nedenfor beskrives de ulike XSD-filene overordnet.
 Dokumentasjonen vil ikke ta for seg alle felter i XSD-ene, men det henvises til [veilederen](https://skattemelding-veileder.formueinntekt.skatt.skatteetaten.no/) og [begrepskatalogen](https://data.skatteetaten.no/web/datakatalog/begreper) for informasjon om de ulike feltene.
+
+<div className="responsive-table">
+
+## Oversikt over inntektsår og XSD-versjoner
+
+| Inntektsår | Skattemelding personlig                                                                | Skattemelding upersonlig                                                                                 | Selskapsmeldingen                                                                                                                                  | Næringspesifikasjon                                                                                  | 
+|------------|----------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2026       | [skattemelding_v14_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skattemelding_v14_ekstern.xsd) | [skattemeldingUpersonlig_v6_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skattemeldingUpersonlig_v6_ekstern.xsd) | [selskapsmeldingSelskapMedDeltakerfastsetting_v5_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/selskapsmeldingSelskapMedDeltakerfastsetting_v5_ekstern.xsd) | [naeringsspesifikasjon_v7_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/naeringsspesifikasjon_v7_ekstern.xsd) |  
+| 2025       | [skattemelding_v13_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skattemelding_v13_ekstern.xsd) | [skattemeldingUpersonlig_v5_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skattemeldingUpersonlig_v5_ekstern.xsd) | [selskapsmeldingSelskapMedDeltakerfastsetting_v4_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/selskapsmeldingSelskapMedDeltakerfastsetting_v4_ekstern.xsd) | [naeringsspesifikasjon_v6_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/naeringsspesifikasjon_v6_ekstern.xsd) |  
+| 2024       | [skattemelding_v12_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skattemelding_v12_ekstern.xsd) | [skattemeldingUpersonlig_v4_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skattemeldingUpersonlig_v4_ekstern.xsd) | [selskapsmeldingSelskapMedDeltakerfastsetting_v3_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/selskapsmeldingSelskapMedDeltakerfastsetting_v3_ekstern.xsd) | [naeringsspesifikasjon_v5_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/naeringsspesifikasjon_v5_ekstern.xsd) |
+| 2023       | [skattemelding_v11_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skattemelding_v11_ekstern.xsd) | [skattemeldingUpersonlig_v3_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skattemeldingUpersonlig_v3_ekstern.xsd) | [selskapsmeldingSelskapMedDeltakerfastsetting_v2_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/selskapsmeldingSelskapMedDeltakerfastsetting_v2_ekstern.xsd) | [naeringsspesifikasjon_v4_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/naeringsspesifikasjon_v4_ekstern.xsd) |  
+| 2022       | [skattemelding_v10_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skattemelding_v10_ekstern.xsd) | [skattemeldingUpersonlig_v2_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skattemeldingUpersonlig_v2_ekstern.xsd) | [selskapsmeldingSelskapMedDeltakerfastsetting_v1_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/selskapsmeldingSelskapMedDeltakerfastsetting_v1_ekstern.xsd) | [naeringsspesifikasjon_v3_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/naeringsspesifikasjon_v3_ekstern.xsd) |  
+| 2021       | [skattemelding_v9_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skattemelding_v9_ekstern.xsd)   | [skattemeldingUpersonlig_v1_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skattemeldingUpersonlig_v1_ekstern.xsd) | N/A                                                                                                                                                 | [naeringsspesifikasjon_v2_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/naeringsspesifikasjon_v2_ekstern.xsd) |
+| 2020       | [skattemelding_v8_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skattemelding_v8_ekstern.xsd)   | N/A                                                                                                       | N/A                                                                                                                                                 | [naeringsopplysninger_v1_ekstern.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/naeringsopplysninger_v1_ekstern.xsd)   |
+
+Modeller som kan komme i retur etter beregning. Hvilke modeller som kommer i retur avhenger av om det er personlig eller
+upersonlig skattemelding som har blitt beregnet.
+
+| Inntektsår | Beregnet skatt personlig                                               | Beregnet skatt upersonlig                                                                                    | Skatteberegningsgrunnlag                                                                     | Summert skattegrunnlag for visning upersonlig|
+|------------|------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|------------------------------------------------------------------|
+| 2026       | [beregnet_skatt_v8.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/beregnet_skatt_v8.xsd) | [beregnetskatt_upersonlig_v6.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/beregnetskatt_upersonlig_v6.xsd)                   | [skatteberegningsgrunnlag_v11.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skatteberegningsgrunnlag_v11.xsd) | [summertSkattegrunnlagForVisning_upersonligskattyter_v4.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/summertSkattegrunnlagForVisning_upersonligskattyter_v4.xsd) |
+| 2025       | [beregnet_skatt_v7.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/beregnet_skatt_v7.xsd) | [beregnetskatt_upersonlig_v6.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/beregnetskatt_upersonlig_v6.xsd)                   | [skatteberegningsgrunnlag_v10.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skatteberegningsgrunnlag_v10.xsd) | [summertSkattegrunnlagForVisning_upersonligskattyter_v4.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/summertSkattegrunnlagForVisning_upersonligskattyter_v4.xsd) |
+| 2024       | [beregnet_skatt_v6.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/beregnet_skatt_v6.xsd) | [beregnetskatt_upersonlig_v5.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/beregnetskatt_upersonlig_v5.xsd)                   | [skatteberegningsgrunnlag_v9.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skatteberegningsgrunnlag_v9.xsd)   | [summertSkattegrunnlagForVisning_upersonligskattyter_v3.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/summertSkattegrunnlagForVisning_upersonligskattyter_v3.xsd) |
+| 2023       | [beregnet_skatt_v5.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/beregnet_skatt_v5.xsd) | [beregnetskatt_upersonligskattyter_v4.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/beregnetskatt_upersonligskattyter_v4.xsd) | [skatteberegningsgrunnlag_v8.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skatteberegningsgrunnlag_v8.xsd)   | [summertSkattegrunnlagForVisning_upersonligskattyter_v2.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/summertSkattegrunnlagForVisning_upersonligskattyter_v2.xsd) |
+| 2022       | [beregnet_skatt_v4.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/beregnet_skatt_v4.xsd) | [beregnetskatt_upersonligskattyter_v4.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/beregnetskatt_upersonligskattyter_v4.xsd) | [skatteberegningsgrunnlag_v7.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skatteberegningsgrunnlag_v7.xsd)   | [summertSkattegrunnlagForVisning_upersonligskattyter_v2.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/summertSkattegrunnlagForVisning_upersonligskattyter_v2.xsd) | 
+| 2021       | [beregnet_skatt_v3.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/beregnet_skatt_v3.xsd) | [beregnetskatt_upersonligskattyter_v2.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/beregnetskatt_upersonligskattyter_v2.xsd) | [skatteberegningsgrunnlag_v7.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skatteberegningsgrunnlag_v7.xsd)   | [summertSkattegrunnlagForVisning_upersonligskattyter_v1.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/summertSkattegrunnlagForVisning_upersonligskattyter_v1.xsd) |
+| 2020       | [beregnet_skatt_v2.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/beregnet_skatt_v2.xsd) | N/A                                                                                                           | [skatteberegningsgrunnlag_v6.xsd](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/xsd/skatteberegningsgrunnlag_v6.xsd)   | N/A|
+
+</div>
+
+Tabellen over gjelder kun ved normal fastsetting. Se [forhåndsfastsetting](?tab=Forhåndsfastsetting) for hvilke regler som gjelder
+for bruk av XSD-versjoner ved forhåndsfastsetting.
 
 ## Request-objekt
 XSD for request-objektet er `skattemeldingognaeringsspesifikasjonrequest_{versjon}.xsd`.
 
 Objektet inneholder følgende informasjon som må fylles ut av sluttbrukersystemet: <br/>
 * `dokumenter`: De ulike dokumentene for skattemelding, selskapsmelding og næringsspesifikasjon er beskrevet over.
+* `dokumentreferanseTilGjeldendeDokument`: Referanse til gjeldende skattemelding som skal endres. Dette er dokumentreferansen som ble returnert i responsen fra [hent gjeldende skattemelding](../../api/innrapportering-skattemelding-hent-gjeldende-skattemelding).
 * `inntektsaar`: Aktuelt inntektsår skattemelding gjelder for
 * `innsendingsinformasjon`:
   * `innsendingstype`: `komplett` eller `ikkeKomplett`
@@ -217,7 +249,7 @@ Objektet inneholder følgende informasjon som må fylles ut av sluttbrukersystem
 ## Respons-objekt
 XSD for respons-objektet er `skattemeldingognaeringsspesifikasjonrespons_{versjon}.xsd`.
 
-`dokumenter`-objektet kan inneholde flere av dokumenttypene i tabellen under basert skattepliktstype.
+`dokumenter`-objektet kan inneholde flere av dokumenttypene i tabellen under basert på skattepliktstype.
 Dette er for øvrig også dokumentert i [informasjonsmodellen på GitHub](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/informasjonsmodell/README.md) per skattepliktstype og inntektsår.
 
 <div className="responsive-table">
@@ -332,6 +364,18 @@ Andre elementer for vedlegg:
 * `forekomstidentifikator` (valgfri): `ìd` til forekomsten vedlegget knytter seg til
 
 Vedlegg kan knyttes direkte til en forekomst ved hjelp av de to sistnevnte elementene i vedleggsobjektet. Dette er ikke påkrevd.
+
+Binærfilen som lastes opp som vedlegg gjøres via Altinn3-appen, se [Laste opp vedlegg til skattemeldingen](../../api/innrapportering-skattemelding-innsending?tab=Om+tjenesten#2--laste-opp-vedlegg-til-skattemeldingen) for
+fremgangsmåte.
+
+Opplastede vedlegg fra fastsatt skattemelding kan lastes ned via tjenesten [Hent innsendte vedlegg](../../api/innrapportering-skattemelding-hent-innsendte-vedlegg).
+
+#### Begrensninger
+Det er noen begrensninger på antall vedlegg og størrelse på vedlegg som kan lastes opp via Altinn3-appen:
+- Opptil 70 vedlegg per innsending
+- Opptil 100 MB per vedlegg
+
+Merk at disse begrensningene gjelder spesifikt for vedlegg til skattemeldingen. Næringsspesifikasjonen har en egen begrensning på 10 MB per innsending. Om dette er tilfellet må tjenestene for [Asynkron validering og innsending](../../api/innrapportering-skattemelding-innsending-asynkront) benyttes.
 
 ## Revisors bekreftelse
 Om revisjonsplikt foreligger og det er forekomster i skattemeldingen eller næringsspesifikasjonen som skal bekreftes av revisor,
@@ -462,6 +506,16 @@ Navnerommet ligger som en attributt i XSD-en til skattemeldingen og næringsspes
 ### 5. Valider og send inn på vanlig måte
 Når skattemeldingen og næringsspesifikasjonen er utfylt, valideres og sendes disse inn på vanlig måte som beskrevet i fanene
 [Validering](?tab=Validering) og [Altinn3-app](?tab=Innsending).
+
+## Forhåndsfastsetting på fjorårets format og kodelister
+Hovedregelen for forhåndsfastsetting på "fjorårets format" er at kodelistene for det formatet en bruker er gjeldende.
+Ingen regel uten unntak, det er kodelister som inneholder satser og kommunenummer. For eksempel:
+Ved forhåndsfastsetting av 2027 på 2026-format, så skal følgende kodelister "overstyres":
+- 2027_aktiveKommunenummer
+- 2027_satserIFormuesOgInntektsskatt
+- 2027_formuesobjekttypeUpersonligSkattepliktig
+- 2027_grunnlagFraFastsetting
+- 2027_prissoneOgKostnadssjablongPerKommunenummerVedFormuesfastsettingAvSkogeiendom
 
 </TabItem>
 <TabItem headerText="Innsending av klage" itemKey="itemKey-6">

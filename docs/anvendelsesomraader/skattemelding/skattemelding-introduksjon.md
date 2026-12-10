@@ -14,7 +14,7 @@ import Onboarding from './skattemelding-onboarding.md';
 import Oversikt from './skattemelding-oversikt.md';
 import Test from './skattemelding-test.md';
 
-<Summary>API-er for innrapportering og deling for skattemeldingen</Summary>
+<Summary>API-er for innrapportering for skattemeldingen</Summary>
 
 <Tabs underline="true">
 <TabItem headerText = "Introduksjon" itemKey="itemKey-1">

@@ -28,7 +28,7 @@ For generell informasjon om tjenestene, se egne sider om:
 Se [Tilgang til API-ene](../anvendelsesomraader/skattemelding/skattemelding-introduksjon?tab=Introduksjon#tilgang-til-api-ene) i onboardingsguiden til skattemeldingen for mer informasjon om hvordan dere får tilgang til tjenesten og hvilke scopes som kreves.
 
 :::info
-Tjenesten støtter kun autentisering med ID-Porten, ikke Maskinporten.
+Tjenesten støtter kun autentisering med ID-Porten for personlig skattepliktige, ikke Maskinporten.
 :::
 
 ## Teknisk spesifikasjon
