@@ -30,7 +30,11 @@ Figuren nedenfor viser arkitekturen og grensesnitt. Det vil i fremtiden kunne le
 
 ## Teknisk spesifikasjon - API
 ### Open API spesifikasjon
-Spesifikasjonen av  API-et med endepunkter, parameterne, og informasjon ligger i [Open API spesifikasjonen](https://app.swaggerhub.com/apis/skatteetaten/dataprodukt-saksgang-siro-api) på SwaggerHub.
+Spesifikasjonen av  API-et med endepunkter, parametere, og informasjon ligger i [Open API spesifikasjonen](https://app.swaggerhub.com/apis/skatteetaten/dataprodukt-saksgang-siro-api) på SwaggerHub.
+
+### URL-adresse for tjenesten
+For å nå tjenesten i bruk URL-en: https://dataprodukt.innkreving.api.skatteetaten.no/v1/dataprodukt/saksgang  
+Merk: Denne adressen avviker litt fra endepunkt-stien som er angitt i SwaggerHub.
 
 ## Bruk av tjenesten
 Konsumenten henter dataprodukter ved å kalle GET /api/v1/dataprodukt/saksgang med parametrene fraSekvensnummer og maksAntall, der fraSekvensnummer angir startpunktet for nyere data og maksAntall begrenser antall treff per kall. 
@@ -73,15 +77,15 @@ OpenAPI spesifikasjonen på SwaggerHub viser detaljert informasjon om feltene so
 
 En grafisk fremstilling av informasjonsmodellen er vist nedenfor.
 
-![Informasjonsmodell-innsyn-trekk](../../static/download/utlegg_dataprodukt_namsfogden/dataprodukt-saksgang-an_infomodell.png)
+![Informasjonsmodell-innsyn-trekk](../../static/download/utlegg_dataprodukt_namsfogden/dataprodukt-saksgang-an_infomodell_v1.1.png)
 </TabItem>
 
 <TabItem headerText="Eksempler" itemKey="itemKey-3"> 
 ### Her er et eksempel på en request utført i test-verktøyet Bruno:
 
-![Request](../../static/download/utlegg_dataprodukt_namsfogden/eksempel_request1.png)
+![Request](../../static/download/utlegg_dataprodukt_namsfogden/eksempel_requestv1.1.png)
 
-### Her er et eksempel på en respons fra tjenesten, med et dataprodukt som inneholder informasjon om en utleggsbegjæring:   
+### Her er et eksempel på en respons fra tjenesten:   
 [Last ned JSON-eksempel](../../static/download/utlegg_dataprodukt_namsfogden/eksempel_dataprodukt_response.json)
 
 </TabItem>
