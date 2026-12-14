@@ -5,7 +5,7 @@ folder: anvendelsesomraader
 sidebar: mydoc_sidebar
 datatable: true
 tags: [API, Skattemelding, test]
-keywords: [skattemelding]
+keywords: [skattemelding, test]
 last_updated: Oct 22, 2026
 hide_table_of_contents: true
 unlisted: false
@@ -29,23 +29,21 @@ Konkret må sluttbrukersystemet gjøre følgende:
    - Kaller Altinn for å laste opp skattemelding og næringsspesifikasjon på den instansierte App'en fra forrige punkt.
    - Kaller Altinn for å laste ned kvittering/tilbakemelding fra Skatteetaten.
 
-Skatteetaten har tilgjengeliggjort en testapplikasjon som viser hvordan trinnene beskrevet over kan utføres.
-Den er skrevet i [Jupyter notebook-formatet](https://jupyter.org/):
+Skatteetaten har tilgjengeliggjort en testapplikasjon skrevet i [Jupyter notebook-formatet](https://jupyter.org/) som viser hvordan trinnene beskrevet over kan utføres:
 
 1. [Jupyter notebook demo for henting, validering og innsending](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test/testinnsending/person-enk-med-vedlegg-2021.ipynb). Last ned katalogen testinnsending og kjør skriptet demo.ipynb (skriptet vil utføre alle trinn som inngår i prosessen: hente/validere skattemelding og innsending av skattemelding til Altinn)  
 2. [Eksempel XML-er](https://github.com/Skatteetaten/skattemeldingen/blob/master/src/resources/eksempler)
 3. Flere demoklienter finnes på [Skatteetatens GitHub](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test)
 
-Det er også laget en [brukerveiledning for testdata](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test/testdata/Brukerveiledning%20testdata.pptx)
-i PowerPoint.
+Det er også laget en veiledning for å finne testdata som du finner [nederst på denne siden](#testdata-i-tenor-testdatasøk). Vi anbefaler at du leser denne før du starter med testingen.
 
 ## Ta i bruk ID-porten
 
-Det første som en konsument av skattemeldings-API må gjøre er å etablere et kundeforhold hos Digitaliseringsdirektoratet (DigDir). Detaljer rundt hvordan ta i bruk ID-porten er beskrevet her: https://samarbeid.digdir.no/id-porten/ta-i-bruk-id-porten/94. Denne prosessen er delvis manuell så det er lurt å starte prosessen tidlig slik at dere kan komme i gang med testingen. Ved bestilling må dere oppgi at dere ønsker tilgang til skattemeldings-API fra skatteetaten.
+Det første en konsument av skattemeldings-API må gjøre er å etablere et kundeforhold hos Digitaliseringsdirektoratet (DigDir). Detaljer rundt hvordan ta i bruk ID-porten er beskrevet her: https://samarbeid.digdir.no/id-porten/ta-i-bruk-id-porten/94. Denne prosessen er delvis manuell så det er lurt å starte prosessen tidlig slik at dere kan komme i gang med testingen. Ved bestilling må dere oppgi at dere ønsker tilgang til skattemeldings-API fra Skatteetaten.
 
 Et kundeforhold hos DigDir gir tilgang til deres selvbetjeningsløsning som igjen gir tilgang til administrasjon av Kundens bruk av ID-porten. I selvbetjeningsløsning kan kunden genere et såkalt client_id og definere et callback-url:
 
-- client_id: er unik automatisk generert identifikator for tjenesten.
+- client_id: unik automatisk generert identifikator for tjenesten.
 - callback-url: URI-en som klienten får lov å gå til etter innlogging. Etter en vellykket innlogging i ID-Porten vil denne URL-en bli kalt.
   Dersom det skulle ta for lang tid å få opprettet et kundeforhold hos DigDir kan sluttbrukersystemene i mellomtiden benytte Skatteetatens client_id. For denne testen har Skatteetaten opprettet følgende client_id som kan benyttes av sluttbrukersystemene:
 
@@ -59,7 +57,6 @@ Andre nyttige lenker:
 - Klienten bruker test-miljøet i DigDir, "verifikasjon 2": https://www.skatteetaten.no/skjema/testdata/.
 - OIDC-integrasjonen er beskrevet her: https://docs.digdir.no/docs/idporten/oidc/oidc_guide_idporten
 - Hvordan lage en klient i selvregistreringen: https://docs.digdir.no/docs/idporten/oidc/oidc_api_admin.html
-- Tenor testdatasøk: https://www.skatteetaten.no/skjema/testdata
 
 ## Logge inn hos ID-porten
 
@@ -67,7 +64,7 @@ Klienten må foreta følgende REST-kall mot ID-porten:
 
 - Starte system browser og gjøre autorisasjonskall mot ID-porten. Les mer om det her: https://docs.digdir.no/docs/idporten/oidc/oidc_protocol_authorize
 - Brukeren blir da sendt til ID-porten for innlogging. Dere kan benytte eksisterende testbrukere som dere benytter til test mot skattemeldingen i dag.
-- Sette opp en webserver som venter på callback fra browseren. Etter vellykket pålogging i ID-porten sendes brukes til denne webserveren. Denne webserveren må være satt til å lytte på callback-URL http://localhost:12345/token (ref. forrige kapittel).
+- Sette opp en webserver som venter på callback fra browseren. Etter vellykket pålogging i ID-porten sendes brukeren til denne webserveren. Denne webserveren må være satt til å lytte på callback-URL http://localhost:12345/token (ref. forrige kapittel).
 - Gjøre et tokenforespørsel. Les mer om det her: https://docs.digdir.no/docs/idporten/oidc/oidc_protocol_token
 
 Vi benytter følgende testmiljø hos ID-porten:
@@ -79,28 +76,66 @@ For detaljer rundt hvilke HTTP-parametere som må sendes med i kallet, se filen 
 
 ## Kalle skattemeldings-API
 
-Når callback-URL blir kalt må klienten plukke ut JWT-tokenet fra responsen og legge det i header-feltet Authorization og kalle skattemeldings-API. For detaljer, se [demo klient](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test/testinnsending/person-enk-2022.ipynb)
+Når callback-URL blir kalt må klienten plukke ut JWT-tokenet fra responsen og legge det i header-feltet Authorization og kalle skattemeldings-API. For detaljer, se [demoklient](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test/testinnsending/person-enk-2022.ipynb)
 
 URL til skattemeldings-API i test er: https://idporten-api-test.sits.no/
 
-Første testen bør være å teste at klienten når frem, dette kan gjøres ved å kalle ping tjenesten:
+Første testen bør være å teste at klienten når frem, dette kan gjøres ved å kalle ping-tjenesten:
 
 - `GET https://<env>/api/skattemelding/v2/ping`
 - `Eksempel: GET https://idporten-api-test.sits.no/api/skattemelding/v2/ping`
 
-# Se skattemelding i portal
+## Se skattemelding i portal
 
-Hvis du gjør en ikke-komplett insending så dukker det opp en melding i innboksen i Altinn. Denne sier at du må logge på Skatteetatens sider for å fullføre innsendingen, med en lenke til "Min skatt"-sidene i produksjon. 
-Lenken i testmiljøet til "Min skatt" sidene er: https://skatt-test.sits.no/web/mineskatteforhold/
+Hvis du gjør en ikke-komplett insending så dukker det opp en melding i innboksen i Altinn. Denne sier at du må logge på Skatteetatens sider for å fullføre innsendingen, med en lenke til "Min Skatt"-sidene i produksjon. 
+Lenken i testmiljøet til "Min skatt"-sidene er: https://skatt-test.sits.no/web/mineskatteforhold/
 
 Det er også mulig å gå direkte til Skattemeldingsportalen.  
 Direkte URL til Skattemeldingsportalen: https://skatt-test.sits.no/web/skattemeldingen/2021
 
-Bruk innlogging med TestId med fødselsnummeret til testbrukeren.
+Bruk innlogging med TestID med fødselsnummeret til testbrukeren.
 
 Merk at dere også kan endre/tilføye opplysninger og sende inn skattemelding. Fastsatt skattemelding (endret skattemelding) vil da også være tilgjengelig for nedlasting.
 
-## Testdata
-Testdata kan søkes opp i Tenor testdatasøk. Du kan lese mer om tjenesten under [Test](../../test/tenor.md).
+## Testdata i Tenor testdatasøk
+Testdata kan søkes opp i Tenor testdatasøk. Dere kan lese mer om tjenesten under den [generelle siden for test](../../test/tenor.md).
 
-For å teste eiendomstjenestene er det laget en oversikt over hvilke eiendommer som kan søkes opp i en [egen CSV-fil på Skatteetatens GitHub](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/api-v2/Syntetiske_eiendommer_v5.csv).
+### Pålogging til Tenor
+Pålogging gjøres med personlig ID fra [Tenor testdata](https://www.skatteetaten.no/testdata/).
+
+Har dere ikke norsk personlig ID, kan dere benytte TestID for innlogging. Fremgangsmåte for tilgang til TestID finner dere hos [DigDir](https://docs.digdir.no/docs/idporten/idporten/idporten_testbrukere.html). Dere må da benytte [skatt-test.sits.no/web/testnorge/](https://skatt-test.sits.no/web/testnorge/) for å logge på. Hvis dere får spørsmål om
+kontaktinformasjon, vennligst ikke benytt eget telefonnummer eller e-postadresse med mindre dere må.
+Ved førstegangspålogging er det også lurt å logge på Altinns tt02-miljø for å aktivere brukeren hos Altinn.
+
+Vi anbefaler at dere bruker egen ID der mulig.
+
+### Finn testpart i Tenor
+* **Personlige testbrukere** bør være eldre enn 16 år.
+* For **aksjeselskap** søker dere på organisasjonsform _Aksjeselskap_ under _Virksomhet_.
+* For **selskaper med deltakerfastsetting** velger dere _Ansvarlig selskap med delt ansvar_.
+For aksjeselskap og selskaper med deltakerfastsetting må dere finne en daglig leder dere kan logge dere på med og sende inn på vegne av.
+Dette finner dere under fanen _Kildedata_ på selskapet i Tenor.
+
+For å finne en ubrukt testpart kan dere filtrere på _Opplysninger fra Skatteetatens innsendingsmiljø_ i menyen på venstresiden
+og finne en part som har eller ikke har utkast til skattemelding eller fastsatt skattemelding.
+
+På grunn av to forskjellige testmiljøer hos Skatteetaten, fungerer ikke følgende søkekriterier i Tenor:
+* Tjenestepensjonsavtale
+* Skattemelding
+* Inntekt A-ordningen
+* Skatteplikt
+* Tilleggsskatt
+* Arbeidsforhold
+* Beregnet skatt
+* Summert skattegrunnlag
+* Spesifisert summert skattegrunnlag
+
+[![Tenor testdatasøk](../../../static/download/skattemeldingupersonlig/tenor-aksjeselskap.png)](../../../static/download/skattemeldingupersonlig/tenor-aksjeselskap.png)
+_Skjermbilde av Tenor testdatasøk for aksjeselskap._
+
+### Klargjøring av testbruker
+For å opprette utkast til skattemelding for en testbruker, må dere opprette parten hos Skatteetaten ved å kalle
+tjenesten [`POST /api/skattemelding/v2/opprettpart/{inntektsaar}/{identifikator}`](pathname:///download/skattemeldingupersonlig/openapi.html).
+Se demoapplikasjonen [opprett part](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test/testdata/opprett_part.ipynb) for fremgangsmåte.
+
+For å teste eiendomstjenestene er det laget en oversikt over hvilke eiendommer som kan søkes opp i en [egen CSV-fil på Skatteetatens GitHub](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test/testdata/Syntetiske_eiendommer_v5.csv).

@@ -52,7 +52,7 @@
 .responsive-table table {
   display: table;
   width: 100%;
-  table-layout: fixed;
+  table-layout: auto;
 }
 
 .responsive-table th,
@@ -60,4 +60,3 @@
 .responsive-table code {
   overflow-wrap: anywhere;
 }
-

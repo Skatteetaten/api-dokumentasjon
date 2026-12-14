@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns="urn:ske:fastsetting:innsamling:aksjonaeroppgave:ar_til_mag:v0_1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:ske:fastsetting:innsamling:aksjonaeroppgave:ar_til_mag:v0_1" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xsd:element name="tilbakemelding" type="Tilbakemelding"/>
+	<xsd:complexType name="Tilbakemelding">
+		<xsd:sequence>
+			<xsd:element name="magnetArInfo" type="MagnetArInfo"/>
+			<xsd:element name="leveranse" type="Leveranse"/>
+			<xsd:element name="aksjeklasser" type="Aksjeklasseliste" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element name="utenlandskeAkjsonaerer" type="Utenlandskaskjonaerliste" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="MagnetArInfo">
+		<xsd:sequence>
+			<xsd:element name="innsendingsId" type="UUID"/>
+			<xsd:element name="vaarLeveransereferanse" type="Leveransereferanse"/>
+			<xsd:element name="oppgavegiversLeveransereferanse" type="Leveransereferanse"/>
+			<xsd:element name="leveranseSkalMedIInnsendingstilbakemelding" type="xsd:string"/>
+			<xsd:element name="antallLeveranserForInnsending" type="xsd:int"/>
+			<xsd:element name="innsendingstidspunkt" type="InnsendtTidspunkt"/>
+			<xsd:element name="innsenderOrgnummer" type="Organisasjonsnummer"/>
+			<xsd:element name="rekjoering" type="Boolsk"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Leveranse">
+		<xsd:sequence>
+			<xsd:element name="oppgavegiver" type="Oppgavegiver"/>
+			<xsd:element name="inntektsaar" type="Inntektsaar"/>
+			<xsd:element name="arkivreferanse" type="Arkivreferanse" minOccurs="1"/>
+			<xsd:element name="leveranseoppsummering" type="Leveranseoppsummering"/>
+			<xsd:element name="avviksliste" type="Avviksliste" minOccurs="0" />
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Leveranseoppsummering">
+		<xsd:sequence>
+			<xsd:element name="leveransestatus" type="Leveransestatus"/>
+			<xsd:element name="vaarLeveransereferanse" type="Leveransereferanse" minOccurs="0"/>
+			<xsd:element name="behandletTidspunkt" type="Tidspunkt"/>
+			<xsd:element name="innsendingstidspunkt" type="Tidspunkt"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Oppgavegiver">
+		<xsd:sequence>
+			<xsd:element name="organisasjonsnummer" type="Organisasjonsnummer"/>
+			<xsd:element name="organisasjonsnavn" type="Organisasjonsnavn" minOccurs="0"/>
+			<xsd:element name="leveransekontakt" type="Kontaktinformasjon" minOccurs="0"/>
+			<xsd:element name="leveransereferanse" type="Leveransereferanse" minOccurs="0"/>
+			<xsd:element name="adresse" type="GenerellAdresse"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Kontaktinformasjon">
+		<xsd:sequence>
+			<xsd:element name="varselEpostadresseKontaktperson" type="Epostadresse" minOccurs="0" maxOccurs="1"/>
+			<xsd:element name="varselEpostadresseRegnskapsfoerer" type="Epostadresse" minOccurs="0" maxOccurs="1"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="GenerellAdresse">
+		<xsd:sequence>
+			<xsd:element name="adressetekst" type="xsd:string" minOccurs="0"/>
+			<xsd:element name="postnummer" type="xsd:string" minOccurs="0"/>
+			<xsd:element name="poststedsnavn" type="xsd:string" minOccurs="0"/>
+			<xsd:element name="landkode" type="Landkode" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Aksjeklasseliste">
+		<xsd:sequence>
+			<xsd:element name="aksjeklassenavn" type="xsd:string"/>
+			<xsd:element name="avviksliste" type="Avviksliste"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Avviksliste">
+		<xsd:sequence>
+			<xsd:element name="avvik" type="Avvik" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Avvik">
+		<xsd:sequence>
+			<xsd:element name="post" type="Avvikskode"/>
+			<xsd:element name="avvikskode" type="Avvikskode"/>
+			<xsd:element name="avvikstekst" type="Avvikstekst"/>
+			<xsd:element name="veiledning" type="Beskrivelse"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Utenlandskaskjonaerliste">
+		<xsd:sequence>
+			<xsd:element name="utenlandskaksjonaer" type="Utenlandskaksjonaer" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="Utenlandskaksjonaer">
+		<xsd:sequence>
+			<xsd:element name="navn" type="Navn"/>
+			<xsd:element name="utenlandskId" type="Navn"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:simpleType name="utenlandskId">
+		<xsd:restriction base="xsd:string">
+			<xsd:length value="12"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<xsd:simpleType name="Altinnreferanse">
+		<xsd:restriction base="xsd:string"/>
+	</xsd:simpleType>
+	<xsd:simpleType name="Avvikskode">
+		<xsd:restriction base="xsd:string"/>
+	</xsd:simpleType>
+	<xsd:simpleType name="Avvikstekst">
+		<xsd:restriction base="xsd:string"/>
+	</xsd:simpleType>
+	<xsd:simpleType name="Beskrivelse">
+		<xsd:restriction base="xsd:string"/>
+	</xsd:simpleType>
+	<xsd:simpleType name="Filnavn">
+		<xsd:restriction base="xsd:string"/>
+	</xsd:simpleType>
+	<xsd:simpleType name="Inntektsaar">
+		<xsd:restriction base="xsd:int">
+			<xsd:totalDigits value="4"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<xsd:simpleType name="Kontaktnavn">
+		<xsd:restriction base="xsd:string"/>
+	</xsd:simpleType>
+	<xsd:simpleType name="Landkode">
+		<xsd:restriction base="xsd:string">
+			<xsd:pattern value="|([A-Z]){2}"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<xsd:simpleType name="Arkivreferanse">
+		<xsd:restriction base="xsd:string"/>
+	</xsd:simpleType>
+	<xsd:simpleType name="Leveransestatus">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="godkjent"/>
+			<xsd:enumeration value="avvist"/>
+      <xsd:enumeration value="utsatt"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<xsd:simpleType name="Navn">
+		<xsd:restriction base="xsd:string"/>
+	</xsd:simpleType>
+	<xsd:simpleType name="Organisasjonsnavn">
+		<xsd:restriction base="xsd:string"/>
+	</xsd:simpleType>
+	<xsd:simpleType name="Organisasjonsnummer">
+		<xsd:restriction base="xsd:string"/>
+	</xsd:simpleType>
+	<xsd:simpleType name="Tekst">
+		<xsd:restriction base="xsd:string"/>
+	</xsd:simpleType>
+	<xsd:simpleType name="Epostadresse">
+		<xsd:restriction base="xsd:string">
+			<xsd:maxLength value="254"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<xsd:simpleType name="Leveransereferanse">
+		<xsd:restriction base="xsd:string"/>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="Tidspunkt">
+		<xsd:restriction base="xsd:date"/>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="InnsendtTidspunkt">
+		<xsd:restriction base="xsd:dateTime"/>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="Boolsk">
+		<xsd:restriction base="xsd:boolean" />
+	</xsd:simpleType>
+
+
+
+	<xsd:simpleType name="UUID">
+		<xsd:restriction base="xsd:string">
+			<xsd:maxLength value="36"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+
+
+</xsd:schema> 
