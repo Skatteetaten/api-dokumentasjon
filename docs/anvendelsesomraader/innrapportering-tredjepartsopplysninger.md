@@ -96,3 +96,5 @@ Tilbakemelding på innrapportering av grunnlagsdata kan hentes ut via API, eller
 Innsendingstilbakemelding [XSD](../../static/download/gld_innsendingstilbakemelding_xml_v2_2.xsd)
 
 Leveransetilbakemelding [XSD](../../static/download/gld_leveransetilbakemelding_xml_v2_2.xsd)
+
+Innsendingstilbakemelding for Aksjonærregisteroppgaven [XSD](../../static/download/arTilMagleveransetilbakemelding_xml_v0_1.xsd)
