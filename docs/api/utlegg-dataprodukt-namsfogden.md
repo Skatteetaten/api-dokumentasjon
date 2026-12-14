@@ -30,7 +30,7 @@ Figuren nedenfor viser arkitekturen og grensesnitt. Det vil i fremtiden kunne le
 
 ## Teknisk spesifikasjon - API
 ### Open API spesifikasjon
-Spesifikasjonen av  API-et med endepunkter, parametere, og informasjon ligger i [Open API spesifikasjonen](https://app.swaggerhub.com/apis/skatteetaten/dataprodukt-saksgang-siro-api) på SwaggerHub.
+Spesifikasjonen av  API-et med endepunkter, parametere, og informasjon ligger i [Open API spesifikasjonen](https://app.swaggerhub.com/apis/skatteetaten/dataprodukt-saksgang-siro-api/1.0.11) på SwaggerHub.
 
 ### URL-adresse for tjenesten
 For å nå tjenesten i bruk URL-en: https://dataprodukt.innkreving.api.skatteetaten.no/v1/dataprodukt/saksgang  
