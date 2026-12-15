@@ -72,7 +72,7 @@ Teknisk spesifikasjon for tjenesten finner du på siden [Valider innsending](../
 
 Informasjonsmodellen for valideringstjenesten er beskrevet i fanen [Informasjonsmodeller](?tab=Informasjonsmodeller).
 
-Endepunktet med informasjonsmodell er også dokumentert under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Endepunktet med informasjonsmodell er også dokumentert under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 
 ## Neste steg
 Når dere har integrert med valideringstjenesten og laget støtte for at brukerne kan rette opp eventuelle avvik, kan dere gå videre til prosessen for innsending av skattemelding med næringsspesifikasjon via Altinn3-appen i [neste fane](?tab=Altinn3-app).
@@ -90,7 +90,7 @@ som lar sluttbrukerne se innholdet i XML-dokumentene som er lastet opp på Altin
 Signering av den skattepliktige og eventuell revisor kan også utføres via klienten.
 Etter at skattemeldingen er sendt inn vil det være mulig å hente ut innholdet som ble sendt inn via klienten.
 
-[![Forretningsprosess Altinn3](../../../static/download/skattemeldingupersonlig/BPMN%20Altinn3%20innrapportering%20skattemelding.png)](../../../static/download/skattemeldingupersonlig/BPMN%20Altinn3%20innrapportering%20skattemelding.png)
+[![Forretningsprosess Altinn3](../../../static/download/skattemelding/BPMN%20Altinn3%20innrapportering%20skattemelding.png)](../../../static/download/skattemelding/BPMN%20Altinn3%20innrapportering%20skattemelding.png)
 <br/>_Overordnet forretningsprosess for Altinn3-appen._
 
 ## API for Altinn3-appen
@@ -120,7 +120,7 @@ Når en næringsspesifikasjon sendes inn fra sluttbrukersystemet, regnes den som
 låses da for redigering i skattemeldingen, og den skattepliktige må gjøre eventuelle endringer i regnskapssystemet og
 rapportere inn på nytt.
 
-[![nsp-laast-i-portal.png](../../../static/download/skattemeldingupersonlig/nsp-laast-i-portal.png)](../../../static/download/skattemeldingupersonlig/nsp-laast-i-portal.png)
+[![nsp-laast-i-portal.png](../../../static/download/skattemelding/nsp-laast-i-portal.png)](../../../static/download/skattemelding/nsp-laast-i-portal.png)
 
 Dette gjelder både for `komplett` og `ikkeKomplett` innsending.
 
@@ -161,7 +161,7 @@ næringsspesifikasjon, låses ikke. Når næringsspesifikasjonen ikke sendes inn
 3. Den skattepliktige logger inn i skattemeldingen, fyller ut næringsspesifikasjonen og sender inn.
    Næringsspesifikasjonen er ikke levert fra SBS, og forblir redigerbar:
 
-[![nsp-redigerbar-i-portal.png](../../../static/download/skattemeldingupersonlig/nsp-redigerbar-i-portal.png)](../../../static/download/skattemeldingupersonlig/nsp-redigerbar-i-portal.png)
+[![nsp-redigerbar-i-portal.png](../../../static/download/skattemelding/nsp-redigerbar-i-portal.png)](../../../static/download/skattemelding/nsp-redigerbar-i-portal.png)
 
 #### Ny innsending
 
@@ -226,8 +226,10 @@ upersonlig skattemelding som har blitt beregnet.
 
 </div>
 
-Tabellen over gjelder kun ved normal fastsetting. Se [forhåndsfastsetting](?tab=Forhåndsfastsetting) for hvilke regler som gjelder
+Tabellene over gjelder kun ved normal fastsetting. Se [forhåndsfastsetting](?tab=Forhåndsfastsetting) for hvilke regler som gjelder
 for bruk av XSD-versjoner ved forhåndsfastsetting.
+
+UML-diagrammer for de ulike XSD-ene per inntektsår finnes i [Skattemeldingen på GitHub](https://github.com/Skatteetaten/skattemeldingen/tree/master/docs/informasjonsmodell).
 
 ## Request-objekt
 XSD for request-objektet er `skattemeldingognaeringsspesifikasjonrequest_{versjon}.xsd`.
@@ -249,8 +251,8 @@ Objektet inneholder følgende informasjon som må fylles ut av sluttbrukersystem
 ## Respons-objekt
 XSD for respons-objektet er `skattemeldingognaeringsspesifikasjonrespons_{versjon}.xsd`.
 
-`dokumenter`-objektet kan inneholde flere av dokumenttypene i tabellen under basert på skattepliktstype.
-Dette er for øvrig også dokumentert i [informasjonsmodellen på GitHub](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/informasjonsmodell/README.md) per skattepliktstype og inntektsår.
+`dokumenter`-objektet kan inneholde flere av dokumenttypene i tabellen under basert på skattepliktstype som dokumentert
+i tabellen for returmodeller over.
 
 <div className="responsive-table">
 
@@ -465,7 +467,7 @@ Alle som har en næringsspesifikasjon som er større enn 10MB skal bruke API-ene
 
 Tjenestene og integrasjonsflyten er nærmere beskrevet i [Asynkron validering og innsending](../../api/innrapportering-skattemelding-innsending-asynkront)  under API-er for innrapportering.
 
-Endepunktene med informasjonsmodell er også dokumentert under _Skattemelding innsending_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Endepunktene med informasjonsmodell er også dokumentert under _Skattemelding innsending_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 
 </TabItem>
 <TabItem headerText="Forhåndsfastsetting" itemKey="itemKey-5">
@@ -478,7 +480,7 @@ foregående inntektsår leveres på foregående års informasjonsmodell.
 
 Slik ser den funksjonelle flyten for forhåndsfastsetting ut:
 
-[![Forhåndsfastsetting](../../../static/download/skattemeldingupersonlig/forhaandsfastsetting.png)](../../../static/download/skattemeldingupersonlig/forhaandsfastsetting.png)[_Lenke til BPMN-diagram for forhåndsfastsetting_](../../../static/download/skattemeldingupersonlig/forhaandsfastsetting.bpmn)
+[![Forhåndsfastsetting](../../../static/download/skattemelding/forhaandsfastsetting.png)](../../../static/download/skattemelding/forhaandsfastsetting.png)[_Lenke til BPMN-diagram for forhåndsfastsetting_](../../../static/download/skattemelding/forhaandsfastsetting.bpmn)
 
 ### 1. Hent gjeldende skattemelding for inneværende år
 For å forhåndsfastsette må først gjeldende skattemelding for året som skal forhåndsfastsettes hentes vha. [tjenesten for å hente gjeldende skattemelding](../../api/innrapportering-skattemelding-hent-gjeldende-skattemelding).

@@ -38,7 +38,7 @@ API-ene er rettet mot brukere av sluttbrukersystemer som bistår skattepliktige 
 API-ene gir tilgang til å hente, vurdere og lagre periodegrunnlaget med hensikten å korrigere tolvdeler og skatteplikt for den skattepliktige.
 Tolvdeler og skatteplikt kan ikke registreres eller overstyres manuelt, de beregnes automatisk basert på den skattepliktiges registrerte oppholdsperioder og arbeidsforholdsperioder.
 
-Endepunktene er dokumentert under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html). Nedenfor er en kortfattet beskrivelse av de tilgjengelige tjenestene.
+Endepunktene er dokumentert under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html). Nedenfor er en kortfattet beskrivelse av de tilgjengelige tjenestene.
 
 ### Hent perioder
 
@@ -49,7 +49,7 @@ API-et returnerer gjeldende antall tolvdeler, skatteplikt og alle registrerte op
 **Respons** :
 Responsobjektet er i henhold til [XSD for oppholds- og arbeidsforholdsperioder](#XSD-for-oppholds--og-arbeidsforholdsperioder).
 
-Eksempelrespons finnes under [Eksempler](?tab=Eksempler) og med forklaring av responsen i [OpenAPI-spesifikasjonen for tjenesten](pathname:///download/skattemeldingupersonlig/openapi.html).
+Eksempelrespons finnes under [Eksempler](?tab=Eksempler) og med forklaring av responsen i [OpenAPI-spesifikasjonen for tjenesten](pathname:///download/skattemelding/openapi.html).
 
 ### Beregne perioder
 API‑et mottar alle endrede perioder, validerer dem og beregner skatteplikt samt tolvdeler, som returneres i responsen. Endringene lagres ikke, men API‑et opplyser om beregningen ville ha medført et nytt utkast til skattemeldingen.
@@ -59,7 +59,7 @@ API‑et mottar alle endrede perioder, validerer dem og beregner skatteplikt sam
 **Request og respons** :
 Request-objektet er i henhold til [XSD for oppholds- og arbeidsforholdsperioder](#XSD-for-oppholds--og-arbeidsforholdsperioder).
 
-Eksempelrequest og respons finnes under [Eksempler](?tab=Eksempler) og med forklaring av responsen i [OpenAPI-spesifikasjonen for tjenesten](pathname:///download/skattemeldingupersonlig/openapi.html).
+Eksempelrequest og respons finnes under [Eksempler](?tab=Eksempler) og med forklaring av responsen i [OpenAPI-spesifikasjonen for tjenesten](pathname:///download/skattemelding/openapi.html).
 
 ### Lagre perioder
 

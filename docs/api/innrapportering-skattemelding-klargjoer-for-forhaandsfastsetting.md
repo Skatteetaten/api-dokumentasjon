@@ -40,12 +40,12 @@ Dersom skattemeldingen for inntektsåret ikke er klar på forhåndsfastsettingti
 
 Når det er gjort, skal utkast kunne hentes for den skattepliktige. Utkastet vil da inneholde objektet `gjelderForhaandsfastsetting`.
 
-Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 
 </TabItem>
 <TabItem headerText="Informasjonsmodell" itemKey="itemKey-2">
 
-Se [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html) for informasjonsmodellen for responsobjektet.
+Se [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html) for informasjonsmodellen for responsobjektet.
 
 </TabItem>
 <TabItem headerText="Test" itemKey="itemKey-3">

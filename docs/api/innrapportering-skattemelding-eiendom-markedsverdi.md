@@ -30,7 +30,7 @@ Se [Tilgang til API-ene](../anvendelsesomraader/skattemelding/skattemelding-intr
 For denne tjenesten trengs det et eget scope `skatteetaten:formueinntekt/skattemelding/eiendom` for å få tilgang.
 
 ## Teknisk spesifikasjon
-Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 Her finner du også informasjonsmodellen for repsonsobjektet og eksempelrespons.
 
 Det er to tjenester som benyttes for å beregne markedsverdi for eiendommer basert på eiendomstype:
@@ -77,7 +77,7 @@ I responsen returneres justert markedsverdi for flerboligbygning i feltet `juste
 </TabItem>
 <TabItem headerText="Informasjonsmodell" itemKey="itemKey-2">
 
-Se [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html) for informasjonsmodellen
+Se [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html) for informasjonsmodellen
 med eksempler for forespørsels- og responsobjektet.
 
 </TabItem>
@@ -88,7 +88,7 @@ Se [hvordan teste](../anvendelsesomraader/skattemelding/skattemelding-introduksj
 Demoklienten [eiendom.ipynb](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test/testinnsending/eiendom.ipynb)
 er laget spesifikt for å teste eiendomstjenester.
 
-For å teste eiendomstjenestene er det laget en oversikt over hvilke eiendommer som kan søkes opp i en [egen CSV-fil på Skatteetatens GitHub](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/api-v2/Syntetiske_eiendommer_v5.csv).
+For å teste eiendomstjenestene er det laget en oversikt over hvilke eiendommer som kan søkes opp i en [egen CSV-fil på Skatteetatens GitHub](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test/testdata/Syntetiske_eiendommer_v5.csv).
 
 </TabItem>
 </Tabs>

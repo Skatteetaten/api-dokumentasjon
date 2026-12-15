@@ -198,10 +198,6 @@ Dette trigges av nok et kall til [`PUT /skd/formueinntekt-skattemelding-v2/insta
 Prosessen i instansen vil da settes til status `Tilbakemelding`.
 
 ## 7 &nbsp; Opprettelse av gjeldende fastsetting og kvittering på innsendt skattemelding
-:::info
-Ny flyt for arkivering er under utvikling. Denne seksjonen vil derfor bli oppdatert når ny prosess er klar.
-:::
-
 Etter at Skatteetaten har mottatt skattemeldingen med næringsspesifikasjon vil det sendes en kvittering i XML-format tilbake til Altinn3-appen.
 Denne kan hentes ut på følgende måte:
 1. Hent ut instansdata fra endepunktet [`GET /skd/formueinntekt-skattemelding-v2/instances/{instanceOwnerPartyId}/{instanceGuid}`](https://skd.apps.altinn.no/skd/formueinntekt-skattemelding-v2/swagger/index.html?urls.primaryName=End+user+app+API+for+skd%2Fformueinntekt-skattemelding-v2).
@@ -254,7 +250,7 @@ Request body er skattemeldingen med næringsspesifikasjon på samme format som i
 
 Skattemeldingen vil bli lagret i 24 timer for visning via `url`-feltet som returneres i responsen.
 
-Tjenesten er dokumentert under _Skattemelding innsending_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Tjenesten er dokumentert under _Skattemelding innsending_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 
 :::info
 Tjenesten støtter kun autentisering med ID-Porten, ikke Maskinporten.

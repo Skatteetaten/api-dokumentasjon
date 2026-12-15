@@ -32,13 +32,11 @@ Tjenestene for søknad om utsatt frist støtter kun autentisering med ID-Porten,
 :::
 
 ## Teknisk spesifikasjon
-Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 Her finner du også informasjonsmodellen for repsonsobjektet og eksempelrespons.
 
 Den skattepliktige kan søke om utsatt frist for levering av skattemeldingen før ordinær innleveringsfrist.
 Informasjon og innleveringsfrister finnes på [Skatteetatens nettsider](https://www.skatteetaten.no/person/skatt/skattemelding/utsattfrist/).
-
-Leverandører kan søke om utsettelse på vegne av inntil 10 prosent av klientmassen.
 
 For å søke om utsatt frist fra sluttbrukersystem kan endepunktet `POST /api/skattemelding/v2/utsattfristsoeknad/{identifikator}` benyttes.
 Informasjon om den skattepliktige sendes inn i request body.
@@ -53,7 +51,7 @@ Her er `referanse` den samme som ble sendt inn av sluttbrukersystemet i søknade
 </TabItem>
 <TabItem headerText="Informasjonsmodell" itemKey="itemKey-2">
 
-Se [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html) under _Andre tjenester_.
+Se [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html) under _Andre tjenester_.
 
 </TabItem>
 <TabItem headerText="Test" itemKey="itemKey-3">

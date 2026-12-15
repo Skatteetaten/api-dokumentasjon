@@ -41,7 +41,7 @@ Følgende endepunkt benyttes for å hente ut innsendte vedlegg: `GET /api/skatte
 returnert fra Altinn3-appen ved opplasting av vedlegget, og referert til i skattemeldingen. Se [innending av skattemelding](innrapportering-skattemelding-innsending#2--laste-opp-vedlegg-til-skattemeldingen) for informasjon om
 opplasting av vedlegg.
 
-Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 Her finner du også informasjonsmodellen for repsonsobjektet og eksempelrespons.
 
 </TabItem>

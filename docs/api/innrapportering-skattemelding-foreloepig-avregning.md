@@ -40,12 +40,12 @@ Hvis skattyter har et skatteoppgjør og fått utbetalt tilgode, og skal gjøre e
 
 Endepunktet som benyttes er `POST /api/skattemelding/v2/avregning/avregn/{inntektsår}/{identifikator}`.
 
-Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 
 </TabItem>
 <TabItem headerText="Informasjonsmodell" itemKey="itemKey-2">
 
-Se [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html) for informasjonsmodellen for forespørsels- og repsonsobjektet.
+Se [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html) for informasjonsmodellen for forespørsels- og repsonsobjektet.
 
 </TabItem>
 <TabItem headerText="Test" itemKey="itemKey-3">

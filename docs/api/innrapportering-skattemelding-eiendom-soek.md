@@ -32,7 +32,7 @@ For denne tjenesten trengs det et eget scope `skatteetaten:formueinntekt/skattem
 ## Teknisk spesifikasjon
 Bruk endepunktet `/api/skattemelding/v2/eiendom/soek/v2/{inntektsår}?query={query}&resultSize={resultSize}` for å søke etter eiendommer.
 
-Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 Her finner du også informasjonsmodellen for repsonsobjektet og eksempelrespons.
 
 Søketjenesten brukes til å identifisere den skattepliktiges eiendommer som skal inngå i skattemeldingen hvis eiendommen ikke allerede er preutfylt.
@@ -53,7 +53,7 @@ Den funksjonelle flyten for bruk av eiendomstjenester er dokumentert på [anveld
 
 <TabItem headerText="Informasjonsmodell" itemKey="itemKey-2">
 
-Se [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html) for informasjonsmodellen for repsonsobjektet og eksempelrespons.
+Se [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html) for informasjonsmodellen for repsonsobjektet og eksempelrespons.
 
 </TabItem>
 <TabItem headerText="Test" itemKey="itemKey-3">
@@ -63,7 +63,7 @@ Se [hvordan teste](../anvendelsesomraader/skattemelding/skattemelding-introduksj
 Demoklienten [eiendom.ipynb](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test/testinnsending/eiendom.ipynb)
 er laget spesifikt for å teste denne og andre eiendomstjenester.
 
-For å teste eiendomstjenestene er det laget en oversikt over hvilke eiendommer som kan søkes opp i en [egen CSV-fil på Skatteetatens GitHub](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/api-v2/Syntetiske_eiendommer_v5.csv).
+For å teste eiendomstjenestene er det laget en oversikt over hvilke eiendommer som kan søkes opp i en [egen CSV-fil på Skatteetatens GitHub](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test/testdata/Syntetiske_eiendommer_v5.csv).
 
 </TabItem>
 </Tabs>

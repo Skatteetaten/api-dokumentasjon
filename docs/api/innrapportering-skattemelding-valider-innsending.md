@@ -31,7 +31,7 @@ Se [Tilgang til API-ene](../anvendelsesomraader/skattemelding/skattemelding-intr
 
 ## Teknisk spesifikasjon
 Endepunktet som benyttes for validering er `/api/skattemelding/v2/valider/{inntektsår}/{identifikator}`.
-Endepunktet er dokumentert under _Skattemelding innsending_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html). 
+Endepunktet er dokumentert under _Skattemelding innsending_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html). 
 
 Valideringen utfører følgende steg:
 1. Kontroll av XML-meldingsformatet for skattemeldingen og næringsspesifikasjon mot de tilhørende XSD-filene.
@@ -75,7 +75,7 @@ Dette vil kun forekomme på en fastsatt skattemelding ved [myndighetsfastsetting
 Ved validering av skattemelding som inneholder endringer på et felt som er låst vil følgende valideringsresultat returneres: `KanIkkeOverskriveMyndighetsfastsattVerdi` eller `KanIkkeSletteMyndighetsfastsattVerdi`
 Dette skyldes at en forekomst som har blitt låst har blitt endret eller slettet.
 
-[![myndighetsfastsatt_kort.png](../../static/download/skattemeldingupersonlig/myndighetsfastsatt_kort.png)](../../static/download/skattemeldingupersonlig/myndighetsfastsatt_kort.png)
+[![myndighetsfastsatt_kort.png](../../static/download/skattemelding/myndighetsfastsatt_kort.png)](../../static/download/skattemelding/myndighetsfastsatt_kort.png)
 <br/>_Eksempel på låst felt i Skattemeldingsportalen_.
 
 </TabItem>
@@ -100,7 +100,7 @@ Den er helt lik som valideringstjenesten, men krever ikke `dokumentreferanseTilG
 Denne tjenesten skal ikke brukes for validering før innsending, da det er en del kontroller som sjekker mot gjeldende utkast som denne tjenesten ikke utfører.
 
 Endepunktet for denne tjenesten er `POST /api/skattemelding/v2/validertest/{inntektsår}/{identifikator}` og er dokumentert
-under _Skattemelding innsending_ i [OpenAPI-spesifikasjonen](pathname:///download/skattemeldingupersonlig/openapi.html).
+under _Skattemelding innsending_ i [OpenAPI-spesifikasjonen](pathname:///download/skattemelding/openapi.html).
 
 </TabItem>
 </Tabs>

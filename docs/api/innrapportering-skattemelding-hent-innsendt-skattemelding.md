@@ -32,7 +32,7 @@ Se [Tilgang til API-ene](../anvendelsesomraader/skattemelding/skattemelding-intr
 ## Teknisk spesifikasjon
 For å hente den siste innsendte skattemeldingen for gitt inntektsår kan endepunktet `GET /api/skattemelding/v2/innsendt/{inntektsår}/{identifikator}` benyttes.
 
-Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 Her finner du også informasjonsmodellen for repsonsobjektet og eksempelrespons.
 
 </TabItem>

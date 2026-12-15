@@ -19,7 +19,7 @@ enkeltpersonforetak (ENK), upersonlig skattepliktige (selskaper) og for selskape
 skal innsendingen også __alltid__ inneholde næringsspesifikasjon. Det er kun lønnstakere og pensjonister som kun sender inn
 skattemelding. Dette illustreres her:
 
-[![Skattemeldingsvarianter.png](../../../static/download/skattemeldingupersonlig/Skattemeldingsvarianter.png)](../../../static/download/skattemeldingupersonlig/Skattemeldingsvarianter.png)
+[![Skattemeldingsvarianter.png](../../../static/download/skattemelding/Skattemeldingsvarianter.png)](../../../static/download/skattemelding/Skattemeldingsvarianter.png)
 <br/>_Illustrasjon av skattemeldingsvarianter for personlige og upersonlige skattepliktige._
 
 Vi anbefaler at du leser følgende generelle sider før denne onboardingsguiden:
@@ -43,7 +43,7 @@ Det tilbys to sett med tjenester for innrapportering:
   - Skattemelding innsending
   - Skattemelding andre tjenester
 
-  OpenAPI-spesifikasjon for Skattemeldingen finnes [her](pathname:///download/skattemeldingupersonlig/openapi.html).
+  OpenAPI-spesifikasjon for Skattemeldingen finnes [her](pathname:///download/skattemelding/openapi.html).
 
 - Skatteetaten har opprettet en egen app i Altinn3 som håndterer innsendingen av skattemeldingen med næringsspesifikasjon,
   opplasting av vedlegg, signering av skattepliktig og eventuell revisor, og å hente ut kvittering på innsendt skattemelding i ettertid.
@@ -156,7 +156,7 @@ på vegne av den skattepliktige. For selskaper representerer daglig leder eller 
 
 Følgende figur gir en overordnet flyt med aktører og komponenter for innsending av skattemelding med næringsspesifikasjon:
 
-[![Overordnet løsningsoversikt](../../../static/download/skattemeldingupersonlig/Komponentoversikt%20skattemelding%20næring%20for%20SBS.png)](../../../static/download/skattemeldingupersonlig/Komponentoversikt%20skattemelding%20næring%20for%20SBS.png)
+[![Overordnet løsningsoversikt](../../../static/download/skattemelding/Komponentoversikt%20skattemelding%20næring%20for%20SBS.png)](../../../static/download/skattemelding/Komponentoversikt%20skattemelding%20næring%20for%20SBS.png)
 <br/> _Overordnet løsningsoversikt for innrapportering av skattemelding med næringsspesifikasjon fra sluttbrukersystem._
 
 Som det fremkommer av figuren kan skattemeldingen med tilhørende næringsspesifikasjon sendes inn som _komplett_ eller _ikke-komplett_.
@@ -310,4 +310,4 @@ Til slutt sendere dere skattemeldingen inn ved å følge prosessen i [Altinn3-ap
 # Sekvensdiagram for innsending av skattemelding med næringsspesifikasjon
 Dette sekvensdiagrammet illustrerer hovedflyten for bruk av de ulike API-ene for en
 [komplett innsending med integrert valideringstjeneste](#komplett-innsending-med-integrert-valideringstjeneste):
-[![Flytdiagram innrapportering av skattemelding næring.png](../../../static/download/skattemeldingupersonlig/Flytdiagram%20innrapportering%20av%20skattemelding%20næring.png)](../../../static/download/skattemeldingupersonlig/Flytdiagram%20innrapportering%20av%20skattemelding%20næring.png)
+[![Flytdiagram innrapportering av skattemelding næring.png](../../../static/download/skattemelding/Flytdiagram%20innrapportering%20av%20skattemelding%20næring.png)](../../../static/download/skattemeldingupersonlig/Flytdiagram%20innrapportering%20av%20skattemelding%20næring.png)

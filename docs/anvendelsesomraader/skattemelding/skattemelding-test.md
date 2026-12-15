@@ -130,12 +130,12 @@ På grunn av to forskjellige testmiljøer hos Skatteetaten, fungerer ikke følge
 * Summert skattegrunnlag
 * Spesifisert summert skattegrunnlag
 
-[![Tenor testdatasøk](../../../static/download/skattemeldingupersonlig/tenor-aksjeselskap.png)](../../../static/download/skattemeldingupersonlig/tenor-aksjeselskap.png)
+[![Tenor testdatasøk](../../../static/download/skattemelding/tenor-aksjeselskap.png)](../../../static/download/skattemelding/tenor-aksjeselskap.png)
 _Skjermbilde av Tenor testdatasøk for aksjeselskap._
 
 ### Klargjøring av testbruker
 For å opprette utkast til skattemelding for en testbruker, må dere opprette parten hos Skatteetaten ved å kalle
-tjenesten [`POST /api/skattemelding/v2/opprettpart/{inntektsaar}/{identifikator}`](pathname:///download/skattemeldingupersonlig/openapi.html).
+tjenesten [`POST /api/skattemelding/v2/opprettpart/{inntektsaar}/{identifikator}`](pathname:///download/skattemelding/openapi.html).
 Se demoapplikasjonen [opprett part](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test/testdata/opprett_part.ipynb) for fremgangsmåte.
 
 For å teste eiendomstjenestene er det laget en oversikt over hvilke eiendommer som kan søkes opp i en [egen CSV-fil på Skatteetatens GitHub](https://github.com/Skatteetaten/skattemeldingen/blob/master/docs/test/testdata/Syntetiske_eiendommer_v5.csv).

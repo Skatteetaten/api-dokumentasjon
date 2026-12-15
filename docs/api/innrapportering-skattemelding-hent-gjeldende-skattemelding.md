@@ -30,7 +30,7 @@ Se [Tilgang til API-ene](../anvendelsesomraader/skattemelding/skattemelding-intr
 ## Teknisk spesifikasjon
 Tjenesten som benyttes for å hente ut den siste gjeldende skattemeldingen er `GET /api/skattemelding/v2/{inntektsår}/{identifikator}`.
 
-Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 Her finner du også informasjonsmodellen for repsonsobjektet og eksempelrespons.
 
 Den siste gjeldende skattemeldingen er enten et utkast som benyttes til utfylling og innsending, eller en fastsatt skattemelding som er resultatet av en tidligere innsending.

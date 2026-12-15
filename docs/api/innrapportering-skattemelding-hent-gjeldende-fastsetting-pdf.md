@@ -31,14 +31,14 @@ Se [Tilgang til API-ene](../anvendelsesomraader/skattemelding/skattemelding-intr
 For å hente ut gjeldende fastsetting i PDF-format kan følgende endepunkt benyttes:
 `/api/skattemelding/v2/{inntektsår}/{identifikator}/gjeldende-fastsetting.pdf`
 
-Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 
 Query-parameteren `spraak` benyttes for å angi ønsket språk i PDF-en. Norsk bokmål returneres om ikke spraak er satt.
 
 </TabItem>
 <TabItem headerText="Informasjonsmodell" itemKey="itemKey-2">
 
-Se _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Se _Skattemelding andre tjenester_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 Tjenesten returnerer PDF-en med `Content-Type` `application/pdf`.
 
 </TabItem>

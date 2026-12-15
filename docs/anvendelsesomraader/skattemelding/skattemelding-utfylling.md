@@ -113,7 +113,7 @@ Siste gjeldende skattemelding kan ha status utkast eller fastsatt:
 Se [Hent gjeldende skattemelding](../../api/innrapportering-skattemelding-hent-gjeldende-skattemelding) under API-er for innrapportering
 for beskrivelse av tjenesten.
 
-Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Du finner OpenAPI-spesifikasjonen for tjenesten under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen](pathname:///download/skattemelding/openapi.html).
 Endepunktet som benyttes for å hente ut den siste gjeldende skattemeldingen er `GET /api/skattemelding/v2/{inntektsår}/{identifikator}`.
 
 ## Neste steg
@@ -139,7 +139,7 @@ eiendommene, og verdi før verdsettingsrabatt for den skattepliktiges formuesand
 
 Eiendomsopplysninger preutfylles i utkastet til gjeldende skattemelding for personlige skattepliktige, men må egenfastsettes for upersonlige.
 
-[![Funksjonell flyt eiendom](../../../static/download/skattemeldingupersonlig/eiendom_oversikt.png)](../../../static/download/skattemeldingupersonlig/eiendom_oversikt.png)
+[![Funksjonell flyt eiendom](../../../static/download/skattemelding/eiendom_oversikt.png)](../../../static/download/skattemelding/eiendom_oversikt.png)
 <br/> _Funksjonell flyt for beregning av markedsverdi for eiendommer som inngår i skattemeldingen_
 
 ## Scope
@@ -156,7 +156,7 @@ Under API-er for innrapportering er API-ene for eiendom dokumentert. Flyten for 
 I tjenestene for å beregne markedsverdi og utleieverdi er det definerte hvilke eiendomstyper disse tjenestene skal benyttes for.
 For andre eiendomstyper gjør valideringstjenesten nødvendige beregninger for å fastsette formuesverdien, og det er ikke nødvendig å kalle tjenestene for beregning av markedsverdi.
 
-Endepunktene med informasjonsmodeller er ytterligere dokumentert under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html).
+Endepunktene med informasjonsmodeller er ytterligere dokumentert under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html).
 
 ## Neste steg
 Når dere har beregnet markedsverdien og fylt inn eiendomsinformasjonen i skattemeldingsobjektet, kan dere gå videre til [valideringstjenesten](skattemelding-innsending?tab=Validering) under _Innsendingstjenester_ for å sende inn den utfylte
@@ -177,7 +177,7 @@ Funksjonaliteten tilsvarer det som er tilgjengelig i Min skatt under «Arbeid og
 Tjenestene er dokumentert på siden [Oppholds- og arbeidsperioder](../../api/innrapportering-skattemelding-perioder) 
 under API-er for innrapportering. 
 
-Endepunktene med informasjonsmodeller er nærmere dokumentert under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemeldingupersonlig/openapi.html). 
+Endepunktene med informasjonsmodeller er nærmere dokumentert under _Skattemelding utfylling_ i [OpenAPI-spesifikasjonen for skattemeldingen](pathname:///download/skattemelding/openapi.html). 
 
 </TabItem>
 </Tabs>
