@@ -14,7 +14,7 @@ Krav og betalinger er et api med samlet oversikt over næringsdrivendes skat
 
 Gjennom tjenesten ønsker Skatteetaten å legge til rette for at systemleverandørene kan lage verdiøkende tjenester til sine kunder, noe som bidrar til forenkling for næringslivet og effektivisering i oppgaveløsning. 
 
-Dersom du ønsker å ta i bruk krav og betalinger i ditt system eller har spørsmål knyttet til dette, ta kontakt med fremtidensinnkreving@skatteetaten.no med vår [Brukerstøttetjeneste](https://www.skatteetaten.no/deling/kontakt/).
+Dersom du ønsker å ta i bruk krav og betalinger i ditt system eller har spørsmål knyttet til dette, ta kontakt med vår [Brukerstøttetjeneste](https://www.skatteetaten.no/deling/kontakt/).
 
 ## Fremtidens innkreving
 Skatteetaten er i gang med arbeidet for å transformere statlig innkreving, og Fremtidens innkreving er for tiden det største digitaliseringsprogrammet i Norge. Les mer på [skatteetaten.no](https://www.skatteetaten.no/fremtidensinnkreving/). Krav og betalinger er en del av Fremtidens innkreving.
