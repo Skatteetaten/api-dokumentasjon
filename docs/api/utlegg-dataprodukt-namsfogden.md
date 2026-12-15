@@ -32,10 +32,6 @@ Figuren nedenfor viser arkitekturen og grensesnitt. Det vil i fremtiden kunne le
 ### Open API spesifikasjon
 Spesifikasjonen av  API-et med endepunkter, parametere, og informasjon ligger i [Open API spesifikasjonen](https://app.swaggerhub.com/apis/skatteetaten/dataprodukt-saksgang-siro-api/1.0.11) på SwaggerHub.
 
-### URL-adresse for tjenesten
-For å nå tjenesten i bruk URL-en: https://dataprodukt.innkreving.api.skatteetaten.no/v1/dataprodukt/saksgang  
-Merk: Denne adressen avviker litt fra endepunkt-stien som er angitt i SwaggerHub.
-
 ## Bruk av tjenesten
 Konsumenten henter dataprodukter ved å kalle GET /api/v1/dataprodukt/saksgang med parametrene fraSekvensnummer og maksAntall, der fraSekvensnummer angir startpunktet for nyere data og maksAntall begrenser antall treff per kall. 
 Svaret er en liste med dataprodukter i JSON-format, og konsumenten må oppdatere fraSekvensnummer til siste returnerte sekvensnummer for å hente ny data i neste poll. 
