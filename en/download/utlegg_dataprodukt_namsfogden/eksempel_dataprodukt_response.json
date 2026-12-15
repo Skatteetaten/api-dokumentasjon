@@ -1,1 +1,606 @@
-[{"sekvensnummer":1,"sakId":221,"sakstype":"proevingBegjaering","informasjonsmodell":"no.skatteetaten.innkreving.an.isak.uttrekk.v1","saksdata":{"sak":{"saksnummer":"UTLBGJ/2026/22","sakstype":"proevingBegjaering","status":"underBehandling","opprettetTidspunktDb":"2026-02-17T13:07:49.63585Z","opprettetAvSystem":"spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend","prosess":[{"aktivitet":[{"aktivitetIdentifikator":"1090","aktivitetstype":"proevingMottaUtleggsbegjaering","aktivitetsstatus":"utført","opprettetTidspunktDb":"2026-02-17T13:07:49.63585Z","opprettetAvSystem":"spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend","maskineltUtfoert":true,"partISak":null,"opprettetAvSaksbehandler":null,"utfall":"proevingUtleggsbegjaeringMottatt","endretTidspunkt":"2026-02-17T13:07:49.846026Z","fullfoertAv":{"system":"spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend","saksbehandlerId":null},"relatertSak":[]}],"prosessIdentifikator":"427","prosesstype":"proevingMottakOgProeving","opprettetTidspunktDb":"2026-02-17T13:07:49.63585Z","opprettetAvSystem":"spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend","opprettetAvSaksbehandler":null}],"partISak":[{"foedselsEllerOrgnummer":"04842749862","partsnummer":"3000060793","rollenavn":"skyldner","opprettetTidspunkt":"2026-02-17T13:07:49.63585Z","rollekategori":"part","gjelderFraTidspunkt":null,"gjelderTilTidspunkt":null},{"foedselsEllerOrgnummer":"312597772","partsnummer":"3001397331","rollenavn":"innsender","opprettetTidspunkt":"2026-02-17T13:07:49.63585Z","rollekategori":"tredjeperson","gjelderFraTidspunkt":null,"gjelderTilTidspunkt":null},{"foedselsEllerOrgnummer":"312597772","partsnummer":"3001397331","rollenavn":"prosessfullmektig","opprettetTidspunkt":"2026-02-17T13:07:49.63585Z","rollekategori":"tredjeperson","gjelderFraTidspunkt":null,"gjelderTilTidspunkt":null},{"foedselsEllerOrgnummer":"314441052","partsnummer":"3001565165","rollenavn":"kreditor","opprettetTidspunkt":"2026-02-17T13:07:49.63585Z","rollekategori":"part","gjelderFraTidspunkt":null,"gjelderTilTidspunkt":null}],"relatertSak":[],"opprettetAvSaksbehandler":"null","endretTidspunkt":"2026-02-17T13:07:49.8774Z","endretAv":"INTERNT_SYSTEM:spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend","kravISak":[],"tilhoerighet":{"ansvarligMyndighet":"AN","behandlendeKontor":"988894907"}},"endringsaarsak":"begjaeringssakOpprettet"}}]
+[
+  {
+    "sekvensnummer": 25556,
+    "sakId": 129483,
+    "sakstype": "proevingBegjaering",
+    "informasjonsmodell": "no.skatteetaten.innkreving.an.isak.uttrekk.v1.1",
+    "saksdata": {
+      "sak": {
+        "saksnummer": "UTLBGJ/2026/2793",
+        "sakstype": "proevingBegjaering",
+        "status": "underBehandling",
+        "opprettetTidspunktDb": "2026-12-09T10:01:52.772285Z",
+        "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+        "prosess": [
+          {
+            "prosessIdentifikator": "156277",
+            "prosesstype": "proevingMottakOgProeving",
+            "opprettetTidspunktDb": "2026-12-09T10:01:52.772285Z",
+            "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+            "aktivitet": [
+              {
+                "aktivitetIdentifikator": "489379",
+                "aktivitetstype": "proevingMottaUtleggsbegjaering",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:01:52.772285Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": true,
+                "partISak": [
+                  {
+                    "foedselsEllerOrgnummer": "24820399656",
+                    "partsnummer": "3000655043",
+                    "rollenavn": "innsender",
+                    "opprettetTidspunkt": "2026-12-09T10:01:52.772285Z",
+                    "rollekategori": "tredjepart",
+                    "gjelderFraTidspunkt": null,
+                    "gjelderTilTidspunkt": null,
+                    "relatertPart": null
+                  },
+                  {
+                    "foedselsEllerOrgnummer": "21844896074",
+                    "partsnummer": "3000583006",
+                    "rollenavn": "skyldner",
+                    "opprettetTidspunkt": "2026-12-09T10:01:52.772285Z",
+                    "rollekategori": "part",
+                    "gjelderFraTidspunkt": null,
+                    "gjelderTilTidspunkt": null,
+                    "relatertPart": null
+                  },
+                  {
+                    "foedselsEllerOrgnummer": "24820399656",
+                    "partsnummer": "3000655043",
+                    "rollenavn": "kreditor",
+                    "opprettetTidspunkt": "2026-12-09T10:01:52.772285Z",
+                    "rollekategori": "part",
+                    "gjelderFraTidspunkt": null,
+                    "gjelderTilTidspunkt": null,
+                    "relatertPart": null
+                  }
+                ],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingUtleggsbegjaeringMottatt",
+                "endretTidspunkt": "2026-12-09T10:01:53.132134Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": null
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-05-21T22:00:00Z"
+              },
+              {
+                "aktivitetIdentifikator": "489380",
+                "aktivitetstype": "proevingRegistrereUtleggsbegjaering",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:01:53.891593Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": false,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingRegistrert",
+                "endretTidspunkt": "2026-12-09T10:45:20.608981Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": "e76111e4-b959-494c-b5ff-88a4f93f18fe"
+                },
+                "relatertSak": [],
+                "saksegenskap": [
+                  {
+                    "noekkel": "72F",
+                    "verdi": "true"
+                  }
+                ],
+                "opprettetTidspunktApp": "2026-12-09T10:01:53.861913Z"
+              },
+              {
+                "aktivitetIdentifikator": "489403",
+                "aktivitetstype": "proevingIdentifisereParter",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:45:23.345179Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": true,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingPartIdentifisert",
+                "endretTidspunkt": "2026-12-09T10:45:23.69484Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": null
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-12-09T10:45:23.33501Z"
+              },
+              {
+                "aktivitetIdentifikator": "489404",
+                "aktivitetstype": "proevingVurderePartenesAdresser",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:45:25.325656Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": true,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingPartenesAdresserVurdert",
+                "endretTidspunkt": "2026-12-09T10:45:25.457802Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": null
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-12-09T10:45:25.31657Z"
+              },
+              {
+                "aktivitetIdentifikator": "489405",
+                "aktivitetstype": "proevingProeveUtleggsbegjaering",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:45:27.798568Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": false,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingKorrigeres",
+                "endretTidspunkt": "2026-12-09T10:50:34.470613Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": "e76111e4-b959-494c-b5ff-88a4f93f18fe"
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-12-09T10:45:27.792112Z"
+              },
+              {
+                "aktivitetIdentifikator": "489406",
+                "aktivitetstype": "proevingRegistrereUtleggsbegjaering",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:50:35.866037Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": false,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingRegistrert",
+                "endretTidspunkt": "2026-12-09T10:52:04.468012Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": "e76111e4-b959-494c-b5ff-88a4f93f18fe"
+                },
+                "relatertSak": [],
+                "saksegenskap": [
+                  {
+                    "noekkel": "72F",
+                    "verdi": "true"
+                  }
+                ],
+                "opprettetTidspunktApp": "2026-12-09T10:50:35.853254Z"
+              },
+              {
+                "aktivitetIdentifikator": "489407",
+                "aktivitetstype": "proevingIdentifisereParter",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:52:05.341117Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": true,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingPartIdentifisert",
+                "endretTidspunkt": "2026-12-09T10:52:05.481338Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": null
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-12-09T10:52:05.331174Z"
+              },
+              {
+                "aktivitetIdentifikator": "489408",
+                "aktivitetstype": "proevingVurderePartenesAdresser",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:52:07.348775Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": true,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingPartenesAdresserVurdert",
+                "endretTidspunkt": "2026-12-09T10:52:07.508439Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": null
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-12-09T10:52:07.342417Z"
+              },
+              {
+                "aktivitetIdentifikator": "489409",
+                "aktivitetstype": "proevingProeveUtleggsbegjaering",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:52:09.781598Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": false,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingKorrigeres",
+                "endretTidspunkt": "2026-12-09T10:53:03.772932Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": "e76111e4-b959-494c-b5ff-88a4f93f18fe"
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-12-09T10:52:09.774751Z"
+              }
+            ],
+            "opprettetAvSaksbehandler": null,
+            "opprettetTidspunktApp": "2026-05-21T22:00:00Z"
+          }
+        ],
+        "partISak": [
+          {
+            "foedselsEllerOrgnummer": "24820399656",
+            "partsnummer": "3000655043",
+            "rollenavn": "innsender",
+            "opprettetTidspunkt": "2026-12-09T10:01:52.772285Z",
+            "rollekategori": "tredjepart",
+            "gjelderFraTidspunkt": null,
+            "gjelderTilTidspunkt": null,
+            "relatertPart": null
+          },
+          {
+            "foedselsEllerOrgnummer": "21844896074",
+            "partsnummer": "3000583006",
+            "rollenavn": "skyldner",
+            "opprettetTidspunkt": "2026-12-09T10:01:52.772285Z",
+            "rollekategori": "part",
+            "gjelderFraTidspunkt": null,
+            "gjelderTilTidspunkt": null,
+            "relatertPart": null
+          },
+          {
+            "foedselsEllerOrgnummer": "24820399656",
+            "partsnummer": "3000655043",
+            "rollenavn": "kreditor",
+            "opprettetTidspunkt": "2026-12-09T10:01:52.772285Z",
+            "rollekategori": "part",
+            "gjelderFraTidspunkt": null,
+            "gjelderTilTidspunkt": null,
+            "relatertPart": null
+          }
+        ],
+        "relatertSak": [],
+        "opprettetAvSaksbehandler": null,
+        "endretTidspunkt": "2026-12-09T10:53:03.801662Z",
+        "endretAv": "INTERNT_SYSTEM:spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+        "kravISak": [],
+        "tilhoerighet": {
+          "ansvarligMyndighet": "AN",
+          "behandlendeKontor": "988894907"
+        },
+        "saksegenskap": [
+          {
+            "noekkel": "72F",
+            "verdi": "true"
+          }
+        ],
+        "eksternReferanse": "de29a0a8-adf8-43ba-bd58-256a1728ed3a2026-05-22T00:00",
+        "fagsystemDato": "2026-05-21T22:00:00Z",
+        "opprettetTidspunktApp": "2026-05-21T22:00:00Z"
+      },
+      "endringsaarsak": "proevingKorrigeres"
+    }
+  },
+  {
+    "sekvensnummer": 25557,
+    "sakId": 129483,
+    "sakstype": "proevingBegjaering",
+    "informasjonsmodell": "no.skatteetaten.innkreving.an.isak.uttrekk.v1.1",
+    "saksdata": {
+      "sak": {
+        "saksnummer": "UTLBGJ/2026/2793",
+        "sakstype": "proevingBegjaering",
+        "status": "underBehandling",
+        "opprettetTidspunktDb": "2026-12-09T10:01:52.772285Z",
+        "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+        "prosess": [
+          {
+            "prosessIdentifikator": "156277",
+            "prosesstype": "proevingMottakOgProeving",
+            "opprettetTidspunktDb": "2026-12-09T10:01:52.772285Z",
+            "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+            "aktivitet": [
+              {
+                "aktivitetIdentifikator": "489379",
+                "aktivitetstype": "proevingMottaUtleggsbegjaering",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:01:52.772285Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": true,
+                "partISak": [
+                  {
+                    "foedselsEllerOrgnummer": "24820399656",
+                    "partsnummer": "3000655043",
+                    "rollenavn": "innsender",
+                    "opprettetTidspunkt": "2026-12-09T10:01:52.772285Z",
+                    "rollekategori": "tredjepart",
+                    "gjelderFraTidspunkt": null,
+                    "gjelderTilTidspunkt": null,
+                    "relatertPart": null
+                  },
+                  {
+                    "foedselsEllerOrgnummer": "21844896074",
+                    "partsnummer": "3000583006",
+                    "rollenavn": "skyldner",
+                    "opprettetTidspunkt": "2026-12-09T10:01:52.772285Z",
+                    "rollekategori": "part",
+                    "gjelderFraTidspunkt": null,
+                    "gjelderTilTidspunkt": null,
+                    "relatertPart": null
+                  },
+                  {
+                    "foedselsEllerOrgnummer": "24820399656",
+                    "partsnummer": "3000655043",
+                    "rollenavn": "kreditor",
+                    "opprettetTidspunkt": "2026-12-09T10:01:52.772285Z",
+                    "rollekategori": "part",
+                    "gjelderFraTidspunkt": null,
+                    "gjelderTilTidspunkt": null,
+                    "relatertPart": null
+                  }
+                ],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingUtleggsbegjaeringMottatt",
+                "endretTidspunkt": "2026-12-09T10:01:53.132134Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": null
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-05-21T22:00:00Z"
+              },
+              {
+                "aktivitetIdentifikator": "489380",
+                "aktivitetstype": "proevingRegistrereUtleggsbegjaering",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:01:53.891593Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": false,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingRegistrert",
+                "endretTidspunkt": "2026-12-09T10:45:20.608981Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": "e76111e4-b959-494c-b5ff-88a4f93f18fe"
+                },
+                "relatertSak": [],
+                "saksegenskap": [
+                  {
+                    "noekkel": "72F",
+                    "verdi": "true"
+                  }
+                ],
+                "opprettetTidspunktApp": "2026-12-09T10:01:53.861913Z"
+              },
+              {
+                "aktivitetIdentifikator": "489403",
+                "aktivitetstype": "proevingIdentifisereParter",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:45:23.345179Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": true,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingPartIdentifisert",
+                "endretTidspunkt": "2026-12-09T10:45:23.69484Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": null
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-12-09T10:45:23.33501Z"
+              },
+              {
+                "aktivitetIdentifikator": "489404",
+                "aktivitetstype": "proevingVurderePartenesAdresser",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:45:25.325656Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": true,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingPartenesAdresserVurdert",
+                "endretTidspunkt": "2026-12-09T10:45:25.457802Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": null
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-12-09T10:45:25.31657Z"
+              },
+              {
+                "aktivitetIdentifikator": "489405",
+                "aktivitetstype": "proevingProeveUtleggsbegjaering",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:45:27.798568Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": false,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingKorrigeres",
+                "endretTidspunkt": "2026-12-09T10:50:34.470613Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": "e76111e4-b959-494c-b5ff-88a4f93f18fe"
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-12-09T10:45:27.792112Z"
+              },
+              {
+                "aktivitetIdentifikator": "489406",
+                "aktivitetstype": "proevingRegistrereUtleggsbegjaering",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:50:35.866037Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": false,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingRegistrert",
+                "endretTidspunkt": "2026-12-09T10:52:04.468012Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": "e76111e4-b959-494c-b5ff-88a4f93f18fe"
+                },
+                "relatertSak": [],
+                "saksegenskap": [
+                  {
+                    "noekkel": "72F",
+                    "verdi": "true"
+                  }
+                ],
+                "opprettetTidspunktApp": "2026-12-09T10:50:35.853254Z"
+              },
+              {
+                "aktivitetIdentifikator": "489407",
+                "aktivitetstype": "proevingIdentifisereParter",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:52:05.341117Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": true,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingPartIdentifisert",
+                "endretTidspunkt": "2026-12-09T10:52:05.481338Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": null
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-12-09T10:52:05.331174Z"
+              },
+              {
+                "aktivitetIdentifikator": "489408",
+                "aktivitetstype": "proevingVurderePartenesAdresser",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:52:07.348775Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": true,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingPartenesAdresserVurdert",
+                "endretTidspunkt": "2026-12-09T10:52:07.508439Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": null
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-12-09T10:52:07.342417Z"
+              },
+              {
+                "aktivitetIdentifikator": "489409",
+                "aktivitetstype": "proevingProeveUtleggsbegjaering",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:52:09.781598Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": false,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingKorrigeres",
+                "endretTidspunkt": "2026-12-09T10:53:03.772932Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": "e76111e4-b959-494c-b5ff-88a4f93f18fe"
+                },
+                "relatertSak": [],
+                "saksegenskap": [],
+                "opprettetTidspunktApp": "2026-12-09T10:52:09.774751Z"
+              },
+              {
+                "aktivitetIdentifikator": "489410",
+                "aktivitetstype": "proevingRegistrereUtleggsbegjaering",
+                "aktivitetsstatus": "utført",
+                "opprettetTidspunktDb": "2026-12-09T10:53:05.356349Z",
+                "opprettetAvSystem": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                "maskineltUtfoert": false,
+                "partISak": [],
+                "opprettetAvSaksbehandler": null,
+                "utfall": "proevingRegistrert",
+                "endretTidspunkt": "2026-12-09T10:54:36.60372Z",
+                "fullfoertAv": {
+                  "system": "spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+                  "saksbehandlerId": "e76111e4-b959-494c-b5ff-88a4f93f18fe"
+                },
+                "relatertSak": [],
+                "saksegenskap": [
+                  {
+                    "noekkel": "72F",
+                    "verdi": "true"
+                  }
+                ],
+                "opprettetTidspunktApp": "2026-12-09T10:53:05.349417Z"
+              }
+            ],
+            "opprettetAvSaksbehandler": null,
+            "opprettetTidspunktApp": "2026-05-21T22:00:00Z"
+          }
+        ],
+        "partISak": [
+          {
+            "foedselsEllerOrgnummer": "24820399656",
+            "partsnummer": "3000655043",
+            "rollenavn": "innsender",
+            "opprettetTidspunkt": "2026-12-09T10:01:52.772285Z",
+            "rollekategori": "tredjepart",
+            "gjelderFraTidspunkt": null,
+            "gjelderTilTidspunkt": null,
+            "relatertPart": null
+          },
+          {
+            "foedselsEllerOrgnummer": "21844896074",
+            "partsnummer": "3000583006",
+            "rollenavn": "skyldner",
+            "opprettetTidspunkt": "2026-12-09T10:01:52.772285Z",
+            "rollekategori": "part",
+            "gjelderFraTidspunkt": null,
+            "gjelderTilTidspunkt": null,
+            "relatertPart": null
+          },
+          {
+            "foedselsEllerOrgnummer": "24820399656",
+            "partsnummer": "3000655043",
+            "rollenavn": "kreditor",
+            "opprettetTidspunkt": "2026-12-09T10:01:52.772285Z",
+            "rollekategori": "part",
+            "gjelderFraTidspunkt": null,
+            "gjelderTilTidspunkt": null,
+            "relatertPart": null
+          }
+        ],
+        "relatertSak": [],
+        "opprettetAvSaksbehandler": null,
+        "endretTidspunkt": "2026-12-09T10:54:36.630991Z",
+        "endretAv": "INTERNT_SYSTEM:spiffe://utv10/kl/synt/ns/ikutlegg-sit-synt/sa/utleggsbegjaering-backend",
+        "kravISak": [],
+        "tilhoerighet": {
+          "ansvarligMyndighet": "AN",
+          "behandlendeKontor": "988894907"
+        },
+        "saksegenskap": [
+          {
+            "noekkel": "72F",
+            "verdi": "true"
+          }
+        ],
+        "eksternReferanse": "de29a0a8-adf8-43ba-bd58-256a1728ed3a2026-05-22T00:00",
+        "fagsystemDato": "2026-05-21T22:00:00Z",
+        "opprettetTidspunktApp": "2026-05-21T22:00:00Z"
+      },
+      "endringsaarsak": "proevingRegistrert"
+    }
+  }
+]
