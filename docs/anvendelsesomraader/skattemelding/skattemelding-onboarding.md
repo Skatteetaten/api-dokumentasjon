@@ -310,4 +310,4 @@ Til slutt sendere dere skattemeldingen inn ved å følge prosessen i [Altinn3-ap
 # Sekvensdiagram for innsending av skattemelding med næringsspesifikasjon
 Dette sekvensdiagrammet illustrerer hovedflyten for bruk av de ulike API-ene for en
 [komplett innsending med integrert valideringstjeneste](#komplett-innsending-med-integrert-valideringstjeneste):
-[![Flytdiagram innrapportering av skattemelding næring.png](../../../static/download/skattemelding/Flytdiagram%20innrapportering%20av%20skattemelding%20næring.png)](../../../static/download/skattemeldingupersonlig/Flytdiagram%20innrapportering%20av%20skattemelding%20næring.png)
+[![Flytdiagram innrapportering av skattemelding næring.png](../../../static/download/skattemelding/Flytdiagram%20innrapportering%20av%20skattemelding%20næring.png)](../../../static/download/skattemelding/Flytdiagram%20innrapportering%20av%20skattemelding%20næring.png)
