@@ -116,6 +116,6 @@ Eksempel på et slikt token (dekodet vha. [jwt.io](https://jwt.io/) ) - *Token s
 8. **Bruke Skatteetatens API:** Når dette er gjort, kan du kalle Skatteeatens API med tokenet fra punkt 6. i `Authorization`-headeren. Merk at et Maskinporten kan gjenbrukes over utløpstiden (som oftest 2 min), 
 
 ## Nyttige ressurser i denne prosessen:
-* Logg inn på [Samarbeidsportalen](hhttps://samarbeid.digdir.no/digitalisering/kontakt-oss/1639) og opprett en sak om spørsmål og feilmeldinger knyttet til Maskinporten, IdPorten m.m. i Dirdir sin Servicedesk
+* Logg inn på [Samarbeidsportalen](https://samarbeid.digdir.no/digitalisering/kontakt-oss/1639) og opprett en sak om spørsmål og feilmeldinger knyttet til Maskinporten, IdPorten m.m. i Dirdir sin Servicedesk
 * Send e-post til [servicedesk@altinn.no](mailto:servicedesk@altinn.no) for spørsmål og feilmeldinger knyttet til Altinn autorisasjon, Dialogporten, Systemregister m.m. i Altinn service desk
 * [Systembruker for virksomheter](https://docs.altinn.studio/nb/authorization/guides/system-vendor/system-user/usetoken/) er beskrevet hos Digdir
