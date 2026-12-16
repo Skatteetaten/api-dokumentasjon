@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [Systembruker,Systemtilgang,Sikkerhet]
 keywords: [datatables, tables, grids, markdown, multimarkdown, jquery plugins]
-last_updated: Feb 28, 2025
+last_updated: Dec 16, 2026
 hide_table_of_contents: true
 ---
 <Summary> Bruk av systembruker for Sluttbrukersystemer.</Summary>
@@ -116,6 +116,6 @@ Eksempel på et slikt token (dekodet vha. [jwt.io](https://jwt.io/) ) - *Token s
 8. **Bruke Skatteetatens API:** Når dette er gjort, kan du kalle Skatteeatens API med tokenet fra punkt 6. i `Authorization`-headeren. Merk at et Maskinporten kan gjenbrukes over utløpstiden (som oftest 2 min), 
 
 ## Nyttige ressurser i denne prosessen:
-* [Digdirs service desk](https://samarbeid.digdir.no/digital-postkasse/kontakt-oss/83): - for spørsmål og feilmeldinger knyttet til Maskinporten, IdPorten m.m.
-* [Altinn service desk](mailto:servicedesk@altinn.no): - for spørsmål og feilmeldinger knyttet til Altinn autorisasjon, Dialogporten, Systemregister m.m.
-* [Systembruker for virksomheter](https://docs.altinn.studio/authentication/systemauthentication/) - overordnet beskrivelse av Systembruker
+* Logg inn på [Samarbeidsportalen](hhttps://samarbeid.digdir.no/digitalisering/kontakt-oss/1639) og opprett en sak om spørsmål og feilmeldinger knyttet til Maskinporten, IdPorten m.m. i Dirdir sin Servicedesk
+* Send e-post til [servicedesk@altinn.no](mailto:servicedesk@altinn.no) for spørsmål og feilmeldinger knyttet til Altinn autorisasjon, Dialogporten, Systemregister m.m. i Altinn service desk
+* [Systembruker for virksomheter](https://docs.altinn.studio/nb/authorization/guides/system-vendor/system-user/usetoken/) er beskrevet hos Digdir
