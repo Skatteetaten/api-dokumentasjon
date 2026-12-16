@@ -357,7 +357,7 @@ For å se hvilke data Skatteetaten deler med din virksomhet, så har Skatteetate
 
 ## Nye summerte skattegrunnlag for nytt inntektsår
 
-| Teknisk navn | Kategori | Blir tilgjengelig i rettighetspakker som fra før har tilgang til* |
+| Teknisk navn | Kategori | Blir tilgjengelig i rettighetspakker som fra før har tilgang til |
 |--------------|---------|---|
 | aktivitetspengerForUnge | inntekt | ungdomsprogramytelse |
 | arbeidsfradragForUnge | inntekt | fastloenn |
