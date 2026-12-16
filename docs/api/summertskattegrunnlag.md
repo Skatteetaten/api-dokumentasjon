@@ -345,56 +345,37 @@ Testdata for tjenesten kan finnes i [Tenor](../test/tenor.md) med søket for "Su
 
 | Dato          | Aktivitet                                                                |
 |---------------|--------------------------------------------------------------------------|
-| 09.12.2025    | Tidsplan for årsrevisjon distribuert |
-| 09.12.2025    | Første versjon av endringer i kodeliste |
-| 12.01.2026    | Oppdatert versjon av endringer i kodeliste (ingen endringer) |
-| 26.01.2026    | Oppdatert listen over utgåtte felt |
-| 18.02.2026    | Endelig versjon av kodeliste |
-| 18.02.2026    | Støtte for inntektsår i test og prod |
-| 12.03.2026    | Første utkast for inntektsår er tilgjengelig i delingstjenesten        |
-| 21.03.2026    | Første skatteoppgjør for nytt inntektsår er tilgjengelig i delingstjenesten |
+| 16.12.2026    | Tidsplan for årsrevisjon distribuert |
+| Medio desember  | Første versjon av endringer i kodeliste |
+| Medio januar    | Oppdatering ved ev. endringer |
+| Medio februar    | Endelig versjon av kodeliste |
+| Medio februar    | Støtte for inntektsår i test og prod |
+| 10.03.2027    | Første utkast for inntektsår er tilgjengelig i delingstjenesten        |
+| 01.04.2027    | Første skatteoppgjør for nytt inntektsår er tilgjengelig i delingstjenesten |
+
+For å se hvilke data Skatteetaten deler med din virksomhet, så har Skatteetaten gjort tilgjengelig en selvbetjent løsning som gir virksomheter innsyn i egne rettighetspakker hos Skatteetaten: [Les mer om dette på github](https://skatteetaten.github.io/api-dokumentasjon/anvendelsesomraader/deling-skatteetaten#innsyn-i-rettighetspakker)
 
 ## Nye summerte skattegrunnlag for nytt inntektsår
 
-| Teknisk navn | Kategori | SBL | Blir tilgjengelig i rettighetspakker som fra før har tilgang til* |
-|--------------|---------|---|---|
-| livsvarigAvtalefestetPensjonIOffentligSektor | inntekt | x |  Deles med konsumenter som mottar samletAvtalefestetPensjon. livsvarigAvtalefestetPensjonIOffentligSektor behandles skatterettslig på samme måte som avtalefestetPensjonIPrivatSektorFom2011 |
-| ungdomsprogramytelse | inntekt | x | Deles med konsumenter som mottar arbeidsavklaringspenger. ungdomsprogramytelse er en NAV-ytelse og skal skatterettslig behandles som arbeidsavklaringspenger (AAP) |
-| oppjustertTilleggTilLatentTapPaaAksjeAndelMvVedUtflyttingUtenUtsattBetalingAvSkatt | oppjusteringAvEierinntekter | x | Deles med konsumenter som mottar oppjusterte tillegg, og samtidig mottar latentTapPaaAksjeAndelMvVedUtflyttingUtenUtsattBetalingAvSkatt |
-| oppjustertTilleggTilLatentGevinstPaaAksjeAndelMvVedUtflyttingUtenUtsattBetalingAvSkatt | oppjusteringAvEierinntekter | x | Deles med konsumenter som mottar oppjusterte tillegg, og samtidig mottar latentGevinstPaaAksjeAndelMvVedUtflyttingUtenUtsattBetalingAvSkatt |
+| Teknisk navn | Kategori | Blir tilgjengelig i rettighetspakker som fra før har tilgang til* |
+|--------------|---------|---|
+| aktivitetspengerForUnge | inntekt | ungdomsprogramytelse |
+| arbeidsfradragForUnge | inntekt | fastloenn |
 
-SBL = samtykkebasert lånesøknad
+## Endrede SKVIS-felt for inntektsår 2026
 
-* Skatteetaten har gjort tilgjengelig en selvbetjent løsning som gir virksomheter innsyn i egne rettighetspakker hos Skatteetaten: [Les mer om dette på github](https://skatteetaten.github.io/api-dokumentasjon/anvendelsesomraader/deling-skatteetaten#innsyn-i-rettighetspakker)
-
-## Summerte skattegrunnlag som utgår i nytt inntektsår
-
-| Teknisk navn | Kommentar |
+| Teknisk navn 2025 | Teknisk navn 2026 |
 |--------------|-----------|
-| annenPensjonFoerAlderspensjon | |
-| gevinstVedSalgAvAndelINOKUS | |
-| inntektsfoeringAvNegativSaldo | Lagt til i listen 26.1 |
-| latentEllerRealisertGevinstPaaAksjeAndelMvVedUtflytting | |
-| latentEllerRealisertTapPaaAksjeAndelMvVedUtflytting | |
-| latentEllerRealisertGevinstPaaAnnetFinansproduktMvVedUtflytting | |
-| latentEllerRealisertTapPaaAnnetFinansproduktMvVedUtflytting | |
-| latentEllerRealisertGevinstPaaOpsjonerIArbeidsforholdVedUtflytting | |
-| latentEllerRealisertTapPaaOpsjonerIArbeidsforholdVedUtflytting | |
-| loennsinntektTilBarn | |
-| loennsinntektUtenTrygdeavgiftspliktOgMedTrekkplikt | |
-| oppjustertTilleggTilGevinstVedSalgAvAndelINOKUS | |
-| oppjustertTilleggTilLatentEllerRealisertGevinstPaaAksjeAndelMvVedUtflytting | |
-| oppjustertTilleggTilLatentEllerRealisertTapPaaAksjeAndelMvVedUtflytting | |
-| oppjustertTilleggTilTapVedSalgAvAndelINOKUS | Lagt til i listen 26.1 |
-| overskuddAvEnkeltpersonforetakInnenAnnenNaeringUtenTrygdeavgiftsplikt | Lagt til i listen 26.1 |
-| pensjonFraUtlandetSkattefriINorge | |
-| saerskiltInntektsfradragIBarnsInntekt | Lagt til i listen 26.1 |
-| samletBarnepensjonOgLivrente | |
-| tapVedSalgAvAndelINOKUS | Lagt til i listen 26.1 |
-| ufoeretrygdFoerAlderspensjon | Lagt til i listen 26.1 |
-| underskuddAvEnkeltpersonforetakFordeltFraEktefelle | |
-| verdiFoerVerdsettingsrabattForAndelINOKUS | |
-| verdsettingsrabattForAndelINOKUS | |
+| overskuddAvSDF | andelAvAlminneligInntektFraSDFMedArbeidsgodtgjoerelse </br> andelAlAlminneligInntektFraSDFUtenArbeidsgodtgjoerelsePaaSvalbard |
+| underskuddFraSDF | andelAvNegativAlminneligInntektFraSDFMedArbeidsgodtgjoerelse </br> andelAvNegativAlminneligInntektFraSDFUtenArbeidsgodtgjoerelsePaaSvalbard | 
+| gevinstVedRealisasjonAvAndelIAksjedelIVerdipapirfond | gevinstVedRealisasjonAvVerdipapirfondsandelKnyttetTilAksjedel |
+| oppjustertTilleggTilGevinstVedRealisasjonAvAndelIAksjedelIVerdipapirfond | oppjustertTilleggTilGevinstVedRealisasjonAvVerdipapirfondsandelKnyttetTilAksjedel | 
+| oppjustertTilleggTilTapVedRealisasjonAvAndelIAksjedelIVerdipapirfond | oppjustertTilleggTilTapVedRealisasjonAvVerdipapirfondsandelKnyttetTilAksjedel | 
+| oppjustertTilleggTilUtbytteFraVerdipapirfond | oppjustertTilleggTilSkattepliktUtbytteFraVerdiapirfondsandel |
+| tapVedRealisasjonAvAndelIAksjedelIVerdipapirfond | tapVedRealisasjonAvVerdipapirfondsandelKnyttetTilAksjedel |
+| utbytteFraVerdipapirfond | skattepliktigUtbytteFraVerdipapirfondsandel |
+| verdiFoerVerdsettingsrabattForAndelIAksjedelIVerdipapirfond | verdiFoerVerdsettingsrabattForVerdipapirfondsandelKnyttetTilAksjedel |
+| verdsettingsrabattForAndelIAksjedelIVerdipapirfond | verdsettingsrabattForVerdipapirfondsandelKnyttetTilAksjedel |
 
 </TabItem>
 </Tabs>
