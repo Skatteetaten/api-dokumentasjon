@@ -64,7 +64,7 @@ const sidebars = {
       ],
     },
      {
-      "API-er for å hente data": [
+      "API-er for å hente data (innhenting)": [
         "api/frister",
         "api/kravogbetalinger",
         "api/skattdialogdokumenter",
