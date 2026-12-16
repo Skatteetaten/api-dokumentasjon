@@ -366,8 +366,8 @@ For å se hvilke data Skatteetaten deler med din virksomhet, så har Skatteetate
 
 | Teknisk navn 2025 | Teknisk navn 2026 |
 |--------------|-----------|
-| overskuddAvSDF | andelAvAlminneligInntektFraSDFMedArbeidsgodtgjoerelse </br> andelAlAlminneligInntektFraSDFUtenArbeidsgodtgjoerelsePaaSvalbard |
-| underskuddFraSDF | andelAvNegativAlminneligInntektFraSDFMedArbeidsgodtgjoerelse </br> andelAvNegativAlminneligInntektFraSDFUtenArbeidsgodtgjoerelsePaaSvalbard | 
+| overskuddAvSDF | andelAvAlminneligInntektFraSDFMedArbeidsgodtgjoerelse <br/> andelAlAlminneligInntektFraSDFUtenArbeidsgodtgjoerelsePaaSvalbard |
+| underskuddFraSDF | andelAvNegativAlminneligInntektFraSDFMedArbeidsgodtgjoerelse <br/> andelAvNegativAlminneligInntektFraSDFUtenArbeidsgodtgjoerelsePaaSvalbard | 
 | gevinstVedRealisasjonAvAndelIAksjedelIVerdipapirfond | gevinstVedRealisasjonAvVerdipapirfondsandelKnyttetTilAksjedel |
 | oppjustertTilleggTilGevinstVedRealisasjonAvAndelIAksjedelIVerdipapirfond | oppjustertTilleggTilGevinstVedRealisasjonAvVerdipapirfondsandelKnyttetTilAksjedel | 
 | oppjustertTilleggTilTapVedRealisasjonAvAndelIAksjedelIVerdipapirfond | oppjustertTilleggTilTapVedRealisasjonAvVerdipapirfondsandelKnyttetTilAksjedel | 
