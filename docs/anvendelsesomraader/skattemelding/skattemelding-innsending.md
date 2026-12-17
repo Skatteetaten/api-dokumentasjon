@@ -54,6 +54,18 @@ Merk at skatteberegningen kun er en foreløpig beregning. Den endelige skatteber
 * Næringsspesifikasjon kan sendes inn sammen med skattemelding personlig når den skattepliktige ikke er definert som å ha
   enkeltpersonforetak for det året i skatteetatens systemer.
 
+## Validering ved endringsanmodning
+Når treårsfristen for å endre skattemeldingen er passert, skal dere fortsatt benytte innsendingsformål egenfastsetting
+ved nye endringer i skattemeldingen for inntektsåret. Den skattepliktige må da sende med et vedlegg med vedleggskategori
+_endringsanmodning_. Vedlegget skal inneholde en begrunnelse for å sende inn endringen.
+Hvis dette mangler, vil valideringsresultatet returneres med feil.
+
+Det er ikke forventet at dere håndterer endringsanmodningsfristen i sluttbrukersystemet, men dere kan benytte kontrollutslaget
+ved manglende vedlegg til endringsanmodningen for å informere den skattepliktige om at treårsfristen har passert
+og at den skattepliktige må sende inn et vedlegg som dokumentasjon på hvorfor skattemeldingen sendes inn etter fristen.
+
+Hvordan dere håndterer innsendingsformål og kontrollutslag ved endringsanmodning teknisk er nærmere beskrevet under [Informasjonsmodeller](?tab=Informasjonsmodeller).
+
 ## Avrundingsregler
 For å unngå avvik i beregnede beløp må SBS og Skatteetatens valideringstjeneste benytte de samme prinsippene for avrunding av beløp.
 
@@ -245,7 +257,8 @@ Objektet inneholder følgende informasjon som må fylles ut av sluttbrukersystem
   * `innsendingsformaal`: Innsendingens formål. Gyldige typer er:
     * `egenfastsetting`: Skattemeldingen fastsettes på grunnlag av opplysningene den skattepliktige har innrapportert.
       Dette er verdien som benyttes ved ordinær innsending av skattemeldingen.
-    * `endringsanmodning`: _Skal ikke benyttes_.
+    * `endringsanmodning`: _Skal ikke benyttes_. Ved endringsanmodning skal dere benytte innsendingsformål `egenfastsetting`.
+      Dere finner en beskrivelse av endringsanmodning under [validering ved endringsanmodning](#validering-ved-endringsanmodning).
     * `klage`: Les mer om klage i fanen [Innsending av klage](?tab=Innsending+av+klage).
 
 ## Respons-objekt
@@ -280,6 +293,7 @@ Eksempler på årsaker til validert med feil kan være:
 * Egenfastsatt informasjon som avviker fra tidligere myndighetsfastsatt informasjon
 * Innsendt skattemelding er ikke basert på gjeldende skattemelding (utkast eller fastsatt)
 * Parten har ikke tilgang den skattepliktiges skattemelding
+* Parten sender inn en [endringsanmodning](#validering-ved-endringsanmodning) uten vedlegg med vedleggskategori `endringsanmodning`
 
 En vesentlig forskjell i responsobjektet mellom valideringstjenesten og innsendingstjenesten er at 
 i valideringstjenesten vil objektet `avvikVedValidering` returneres ved eventuelle avvik,
@@ -297,13 +311,17 @@ kommer fra Skatteetatens saksbehandlingssystemer (SMIA), og er definert i JSON-f
 [`kontrollDefinisjoner_eksterne_{inntektsår}.json` på GitHub](https://github.com/Skatteetaten/skattemeldingen/tree/master/docs/kontroller)
 per inntektsår. Forekomstene inneholder følgende felter:
 * `veiledningsType`: identifikator for veiledningen, mapper til feltet `kontrollnavn` i JSON-filen.
+  
+  Veiledningstyper som starter med `UGYLDIG_ENDRINGSANMODNING` betyr ofte at det er sendt inn en endringsanmodning etter treårsfristen for å endre skattemelding uten vedlegg av typen endringsanmodning.
+  Les mer om dette under [endringsanmodning](#validering-ved-endringsanmodning).
 * `hjelpetekst`: veiledningstekst som kan vises i sluttbrukersystem. Ligger inne som `hjelpetekstSME` per språk i JSON-filen.
 * `forekomstidentifikator`: identifikator til felt i skattemeldingen
 * `sti`: stien til elementet med veiledning
 * `betjeningsstrategi`: strategi for hvordan veiledningen skal vises i sluttbrukersystem. Ettersom veiledningene kommer fra SMIA,
   listes ikke alle mulige strategier her. De ulike strategiene er derimot representert i JSON-filen.
   
-  Det er likevel er verdt å fremheve betjeningsstrategien `faktiskFeil`, da dette er en faktisk feil og forekomster av disse i responsen vil hindre innsending senere. <br/>
+  Det er likevel verdt å fremheve betjeningsstrategien `faktiskFeil`, da dette er en faktisk feil og forekomster av disse i responsen vil hindre innsending senere.
+  Ugyldig endringsanmodning er eksempel på veiledningstyper som vil returnere faktiskFeil. <br/>
   Forekomster av `merknadDokumentasjon` krever at det legges til dokumentasjon for forekomsten, og bør korrigeres i SBS for å unngå at innsendingen havner i kontroll senere. <br/>
   Øvrige betjeningsstrategier er kun merknader på formatet `merknad*`, eksempelvis `merknadStandard`, og vil ikke hindre innsending.
 
@@ -530,7 +548,10 @@ må det først finnes en fastsatt skattemelding for det aktuelle inntektsåret.
 
 En klage må skje innen klagefristen i [skatteforvaltningsloven § 13-4](https://lovdata.no/dokument/NL/lov/2016-05-27-14/KAPITTEL_13#%C2%A713-4).
 
-Ved klage på et myndighetsfastsatt vedtak, kreves det at det legges med vedlegg med vedleggskategori `klage`.
+Ved klage på et myndighetsfastsatt vedtak, kreves det at det legges med vedlegg med vedleggskategori `klage`
+som forklarer hvorfor den skattepliktige klager.
+Sender dere ikke med et slikt vedlegg, vil innsendingen bli avvist med feilmelding om ugyldig klage.
+
 Feltene som har blitt myndighetsfastsatt ligger som [låste felter](../../api/innrapportering-skattemelding-hent-gjeldende-skattemelding#låste-felter) ved uthenting av siste gjeldende skattemelding.
 Ved innsending av klage er det mulig å endre hele skattemeldingen med næringsspesifikasjon, inklusive låste felter.
 
