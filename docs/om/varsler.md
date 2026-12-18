@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [varsler,drift,nyhet]
 keywords: [varsel,drift,nyhet]
-last_updated: Nov 12, 2024
+last_updated: Dec 18, 2026
 hide_table_of_contents: true
 ---
 <Summary>Varsler om Skatteetatens eksterne API-er</Summary>
@@ -20,14 +20,6 @@ Varsler for Skatteetatens delings-API-er for skatt- og inntekt er flyttet til st
 
 ## Nyheter
 
-Vi legger ut nyheter om endringer i tekniske løsninger og i dokumentasjon på Github: [Nyheter](/nyheter-og-driftsvarsler)
+Se vår [fellesside for sluttbrukersystemer](https://www.skatteetaten.no/samarbeidspartnere/sluttbrukersystemer/) for andre nyheter.
 
-Nyhetene tagges slik at det skal være mulig for konsumenter og se om det er relevant. Se egen [oversikt over varsler for ulike tagger](/nyheter-og-driftsvarsler/tags).
-
-## Hvordan abonnere på nyheter på Github
-Vi publiserer en ATOM feed for nyheter på Github.
-
-- For å følge med på feeden i en nettleser må man installere en plugin/extension. Det finnes et stort utvalg, søk på ‘atom feed reader’ eller lignende.
-- For å følge med på feeden via epost, sms, etc kan man bruke online eller installert programvare som ordner dette. Det finnes et stort utvalg og det støttes i Outlook. Søk på ‘atom feed to email’ eller ‘atom feed to sms’.
-
-Adresse man må legge inn i feed plugin/verktøy: https://skatteetaten.github.io/api-dokumentasjon/nyheter-og-driftsvarsler/atom.xml
+Skatteetaten legger ikke lengre ut nyheter eller varsler på [Github](/nyheter-og-driftsvarsler).
