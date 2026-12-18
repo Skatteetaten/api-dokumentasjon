@@ -359,7 +359,7 @@ For å se hvilke data Skatteetaten deler med din virksomhet, så har Skatteetate
 | Teknisk navn | Kategori | Blir tilgjengelig i rettighetspakker som fra før har tilgang til |
 |--------------|---------|---|
 | aktivitetspengerForUnge | inntekt | ungdomsprogramytelse |
-| arbeidsfradragForUnge | inntekt | fastloenn |
+| arbeidsfradragForUnge | inntekt | annetInntektsfradrag |
 
 ## Endrede SKVIS-felt for inntektsår 2026
 
