@@ -345,7 +345,6 @@ Testdata for tjenesten kan finnes i [Tenor](../test/tenor.md) med søket for "Su
 
 | Dato          | Aktivitet                                                                |
 |---------------|--------------------------------------------------------------------------|
-| 16.12.2026    | Tidsplan for årsrevisjon distribuert |
 | Medio desember  | Første versjon av endringer i kodeliste |
 | Medio januar    | Oppdatering ved ev. endringer |
 | Medio februar    | Endelig versjon av kodeliste |
