@@ -6,7 +6,7 @@ sidebar: mydoc_sidebar
 datatable: true
 tags: [ API, Skatteoppgjør ]
 keywords: [ skattegrunnlag, skatteoppgjør ]
-last_updated: Oct 5, 2026
+last_updated: Dec 18, 2026
 hide_table_of_contents: true
 ---
 <Summary>Tjenesten leverer en oppsummering av grunnlag for skatt for en person, inkludert spesifisering av hvilke
@@ -339,7 +339,7 @@ Testdata for tjenesten kan finnes i [Tenor](../test/tenor.md) med søket for "Su
 </TabItem>
 <TabItem headerText="Årsrevisjon" itemKey="itemKey-6">
 
-Årsrevisjon for inntektsår 2025.
+Årsrevisjon for inntektsår 2026.
 ​
 ## Tidsplan
 
