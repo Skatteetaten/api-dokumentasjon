@@ -1,4 +1,7 @@
-Vi legger ut nyheter om endringer i tekniske løsninger og i dokumentasjon eller hendelser i driften av våre eksterne API-er på denne siden.
+Skatteetaten legger ikke lengre ut nyheter eller varsler på Github.
 
-Informasjon om [hvordan abonnere](/api-dokumentasjon/om/varsler) og [oversikt over tags](/api-dokumentasjon/nyheter-og-driftsvarsler/tags) på egne sider.
+- Se [Skatteetatens statusside](https://status.skatteetaten.no/) for tekniske varsler og oppdateringer
+- Se vår [fellesside sluttbrukersystemer](https://www.skatteetaten.no/samarbeidspartnere/sluttbrukersystemer/) for andre nyheter
+
+
 
