@@ -1,3 +1,4 @@
-We publish changes to documentation, technical solutions and news/alerts on this page.
+The Norwegian Tax Administration no longer uses GitHub to publish news or notifications.
 
-[How to subscribe](/api-dokumentasjon/om/varsler) and [tags](/api-dokumentasjon/nyheter-og-driftsvarsler/tags) are described on separate pages.
+- Please refer to our [status page](https://status.skatteetaten.no/) for service status and alerts
+- For other news and updates, please visit our [Third-party software providers page](https://www.skatteetaten.no/samarbeidspartnere/sluttbrukersystemer/)
